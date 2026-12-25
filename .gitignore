@@ -1,0 +1,14 @@
+# Derleme çıktısı
+build/
+build-*/
+*.obj
+*.pdb
+*.ilk
+*.exe
+__pycache__/
+
+# Dışa aktarılan sonuçlar
+cikti/
+
+# derle.bat'ın çektiği dış araçlar
+third_party/vmp-araclari/_bag/

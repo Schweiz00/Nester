@@ -1,0 +1,128 @@
+Neşter'in içindeki açık kaynak parçalar
+
+Hepsi kaynağından derlenir; depoda hazır derlenmiş dosya yoktur. Lisans metinlerinin tamamı data/lisanslar içindedir ve
+programla birlikte dağıtılır. x64dbg GPLv3 olduğu için Neşter'in tamamı GPLv3 ile dağıtılır (kökteki LICENSE).
+Aşağıdaki değişiklikler Aralık 2026'da yapıldı.
+
+
+GHIDRA  (ghidra/)  Apache 2.0; ghidra/zlib zlib lisansı
+  https://github.com/NationalSecurityAgency/ghidra  f1a091f8f06510be8fd8c8173d24d64bdb7e7463
+
+  decompile/, sleighc/, zlib/     Ghidra/Features/Decompiler/src/decompile (konsol ve Java bağlantısı alınmadı)
+  data/islemci/                   Ghidra/Processors/x86/data/languages, tools/islemci_derle.py ile derlenmiş
+  data/mfc.dat                    Ghidra/Features/Base/data/symbols: MFC sıra numaraları, tools/mfc_uret.py ile
+  core/src/pe.cpp                 RichItem::tool ve studio: ms_pe_rich_products.xml
+  core/src/analysis.cpp           isNoReturnApi listesindeki bazı adlar: ...FunctionsThatDoNotReturn
+  core/src/gcc.cpp                GCC istisna tablolarının okunuşu: exceptionhandlers/gcc
+  core/src/classes.cpp            GCC tür bilgisinin yerleşimi: ghidra_scripts/classrecovery
+  core/src/toolchain.cpp, golang.cpp   Go tablolarının yerleşimi: app/util/bin/format/golang
+  core/src/itanium.cpp            Rust adlarındaki sabitler ve desenler: RustDemanglerV0.java
+  tests/adlar/rust.txt            RustDemanglerV0Test, RustDemanglerLegacyTest
+
+  Değiştirilenler (her birinin başında "Modified for Nester" yazar):
+    decompile/sleigh.cc           .sla dosyası UTF-8 yoldan açılır
+    decompile/prettyprint.hh/.cc  TokenSplit::countbase iş parçacığına özel; EmitPrettyPrint::setLowLevel eklendi
+    decompile/printlanguage.hh    PrintLanguage::getEmit eklendi
+    decompile/action.hh/.cc       nesterCheck kancası: süre sınırı ve vazgeçme
+    decompile/type.hh             TypeFactory::setFields dışarıya açıldı
+    sleighc/slghscan.cc           64 bit sabitler std::stoull ile okunur
+
+
+X64DBG  (x64dbg/)
+  bridge/, dbg/, dbg_types.h, dbg_assert.h   GPLv3
+      https://github.com/x64dbg/x64dbg  e77968e1d34efdda59ca50260a4d1dcfdfbca5fa  (src/)
+  titan/                  LGPLv3      https://github.com/x64dbg/TitanEngine  947ad6107f348489350838470d5a69394e1c5f13
+  titan/distorm/          BSD         https://github.com/gdabah/distorm (TitanEngine'in kopyası)
+  btparser/               MPL 2.0     https://github.com/x64dbg/btparser  6daea14014e4c07b70a7d4ee14eca997a05576b3
+  zydis/                  MIT         https://github.com/zyantific/zydis (x64dbg'nin kullandığı tek dosyalık sürüm)
+  jansson/                MIT         https://github.com/akheron/jansson  2.14, 684e18c927e89615c2d501737e90018f4930d6c5
+  dbg/concurrentqueue/    BSD/Boost   https://github.com/cameron314/concurrentqueue (x64dbg'nin kopyası)
+
+  Alınmayanlar: x64dbg'nin penceresi; XEDParse, LLVMDemangle, DeviceNameResolver ve LZ4 (yerlerine geçenler
+  ayikla/yerine.cpp ve ayikla/cekirdek.cpp içinde); Microsoft'un dia2.h, cvconst.h, dbghelp.h dosyaları (Visual Studio'nun ve
+  Windows SDK'nın içindekiler kullanılır); TitanEngine/aplib.h (özgür yazılım değil).
+
+  Değiştirilenler:
+    titan/TitanEngine/TitanEngine.Static.cpp, stdafx.h    aPLib çıkarıldı: StaticMemoryDecompress yalnız LZMA açar
+    titan/TitanEngine/TitanEngine.Debugger.DebugLoop.cpp  NesterSetEventHandler: olay önce Neşter'in toplayıcısına sorulur.
+                                                          NesterStepOverBreak: ödünç alınan iş parçacığı durduğu yere dönünce
+                                                          oradaki durma noktası yeniden vurmaz. Önceki olaya verilen yanıt
+                                                          sonrakine kalmaz; her iş parçacığı listede bir kez durur
+    titan/TitanEngine/TitanEngine.Breakpoints.cpp         NesterSetBreakHandler: durma noktası konmadan önce aynı yerdeki
+                                                          toplayıcı noktası geri çekilir
+    titan/TitanEngine/TitanEngine.Debugger.cpp            NesterSetStdHandles: programın girdisi ve çıktısı Neşter'in borularına
+    titan/TitanEngine/Global.Engine.Context.cpp           okunamayan iş parçacığı fazladan bir kez sürdürülmez
+    titan/TitanEngine/TitanEngine.def                     yukarıdaki işlevler dışa aktarıldı
+    dbg/debugger.cpp, debugger.h, commands/cmd-debug-control.cpp
+                                                          yönetici izni isteyen programda soru kutusu açılmaz; "yalnız programın
+                                                          kodu" süzgeciyle yürüyen kayıt her adımda süzülür, sistem kodu dönüş
+                                                          adresine kadar koşar (NesterSetSkipCode, NesterSetTracePoints);
+                                                          NesterPauseHere
+    dbg/stackinfo.cpp                                     yığın okunurken etkin iş parçacığı değişse de aynısı sürdürülür
+    dbg/database.cpp                                      pencere yokken eski durma noktaları kayıttan geri yüklenmez
+    dbg/pdbdiafile.cpp                                    DIA başlıkları Visual Studio'dan
+    dbg/jansson/jansson.h, jansson_config.h               2.14'ün başlığı; ayarlar MSVC'ye göre
+    jansson/jansson_private_config.h                      bizim: MSVC ayarları
+
+  Günlük yazıları ayikla/ceviri.h ile çevrilir; x64dbg yenilenince tools/ceviri_denetle.py çevirileri kaynağa göre denetler.
+
+
+X64DBG EKLENTİLERİ  (x64dbg-eklentiler/)
+  rtti/                    GPLv3; Lib/ini.* MIT (https://github.com/ThunderCls/xAnalyzer)
+      https://github.com/colinsenner/rtti-plugin-x64dbg  63c4e89c0824264160f94f7cae8f1278f73c40e4
+  LabelPEB/                MIT        https://github.com/x64dbg/LabelPEB  dfe8f558a86d59fb34a7e22b1c7ae74740b70fb5
+  PEHeaderDumpUtilities/   GPLv3
+      https://github.com/changeofpace/PE-Header-Dump-Utilities  0b603e43abf407d9d64acf5cc0e6afefa75962b6
+  StackContains/           MIT        https://github.com/mrexodia/StackContains  315c55381676201ace4cf88bfcb684e62489b129
+  TimeStampFormat/         MIT        https://github.com/mrexodia/TimeStampFormat  84b5d7f393e65f8bb8ddd5c79d0567e8deff198d
+  regstep/                 MIT        https://github.com/mrexodia/regstep  d06387d5b2d252b0cfaa6e074435699cb436f222
+  ScyllaHide/              GPLv3; 3rdparty/distorm/ BSD (https://github.com/gdabah/distorm)
+      https://github.com/x64dbg/ScyllaHide  baa5c8e853ace2bee752631f27fdfe5b271d92f6
+  TitanHide/               MIT        https://github.com/mrexodia/TitanHide  14aee055b1fc0afef3e710b7ed8c1912b6cb3347
+
+  Değiştirilenler:
+    hepsinde                 pluginmain.h yalnız gereken başlıkları alır, hazır .lib dosyalarına bağlanmaz; yazılar Türkçe
+    StackContains, regstep   x64dbg'nin bugünkü eklenti arabirimine uyduruldu
+    LabelPEB                 TitanEngine başlığı dbg/ altından alınır
+    PEHeaderDumpUtilities    bozuk başlıkta sınır dışına çıkmaz; modülün içinden her adres verilebilir; iki komutunun menüsü var
+    rtti                     komut her ifadeyi kabul eder; ayar dosyası x64dbg'nin kullanıcı klasöründe
+    ScyllaHide               yalnız x64dbg eklentisi, kanca DLL'i ve ortak kodu alındı; hazır ntdll kitaplıkları yerine Windows
+                             SDK'nınki ve HookLibrary/ntdll_crt.def kullanılır; x64dbg başlıkları Neşter'dekilere yönlendirilir;
+                             SCMRevGen/scmrev.h sabit yazıldı; Nester/ klasörü bizim; ayarlar penceresi özgün haliyle İngilizce
+    TitanHide                yalnız x64dbg eklentisi derlenir. surucu/ sürücünün kaynağıdır: derlemesi WDK ister, derleme
+                             betiğinde yoktur ve pakete girmez
+
+
+DETECT IT EASY  (detect-it-easy/)  MIT
+  https://github.com/horsicq/Detect-It-Easy  39d4042472b16a56aac8079dd1897ebd8a2e7516  (db/)
+  PE kuralları ve kullandıkları ortak betikler; değiştirilmedi. __GenericHeuristicAnalysis_By_DosX.7.sg alınmadı. Kuralların
+  çağırdığı işlevler kural/ klasöründe yeniden yazıldı. tools/kural_paketle.cpp kuralları data/kurallar.dat içinde toplar.
+
+
+QUICKJS-NG  (quickjs/)  MIT
+  https://github.com/quickjs-ng/quickjs  d1593db5c1a9da7dd94911eaddfb91006b26fe42
+  Yalnız motor alındı, değiştirilmedi. Dosya, süreç ve ağ işlevleri (quickjs-libc) alınmadı.
+
+
+PE-SIEVE  (pe-sieve/)  BSD 2-Clause
+  https://github.com/hasherezade/pe-sieve  v0.4.1.1, d5a69e88d442484d653e7fcc5e27331f9c504832
+  libpeconv/     https://github.com/hasherezade/libpeconv   7083def3d43f19245b9d7310939f18c01ac4c004
+  sig_finder/    https://github.com/hasherezade/sig_finder  f1d726d2ba645d5307766346af572a6667010340
+  Tarayıcılar alındı, değiştirilmedi. Giriş noktası, komut satırı ve HollowsHunter alınmadı; bütün sistemi tarayan kısım
+  suzgec/ana.cpp içinde yeniden yazıldı.
+
+
+DEAR IMGUI  (imgui/)  MIT
+  https://github.com/ocornut/imgui
+
+
+VMPROTECT ARAÇLARI  (vmp-araclari/)
+  Kaynakları depoda yoktur: derle.bat sabit sürümlerini çeker, yanındaki .patch dosyalarını uygular ve derler.
+  NoVmp        GPLv3       https://github.com/can1357/NoVmp        VTIL-Core ve linux-pe BSD 3-Clause
+  VMPAttack    GPLv3       https://github.com/0xnobody/vmpattack
+  VMPDump      GPLv3       https://github.com/0xnobody/vmpdump
+  vmpfix       Unlicense   https://github.com/archercreat/vmpfix   Blackbone MIT
+  Mergen       GPLv3       https://github.com/NaC-L/Mergen         yalnız LLVM_DIR tanımlıysa
+
+  NoVmp, VMPAttack ve VMPDump, keystone'u (yalnız GPL-2.0) içlerine bağlar; bu ikili dosyalar GPLv3 ile birlikte
+  dağıtılamaz. Bu yüzden pakete girmezler, her makinede yerel derlenirler. Pakete yalnız vmpfix girebilir.

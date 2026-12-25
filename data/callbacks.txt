@@ -1,0 +1,677 @@
+ABORTPROC||s|b4:BOOL|h:HDC hdc|i4:int a2
+ACCEPT_SECURITY_CONTEXT_FN||s|i4:SECURITY_STATUS|pz:PCredHandle a1|pz:PCtxtHandle a2|pz:PSecBufferDesc a3|u4:unsigned long a4|u4:unsigned long a5|pz:PCtxtHandle a6|pz:PSecBufferDesc a7|pu4:unsigned long* a8|pz:PTimeStamp a9
+ACMDRIVERENUMCB||s|b4:BOOL|h:HACMDRIVERID hadid|un:DWORD_PTR dwInstance|u4:DWORD fdwSupport
+ACMDRIVERPROC|LPACMDRIVERPROC|s|in:LRESULT|un:DWORD_PTR a1|h:HACMDRIVERID a2|u4:UINT uMsg|in:LPARAM lParam|in:LPARAM a5
+ACMFILTERCHOOSEHOOKPROCA||s|u4:UINT|h:HWND hwnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+ACMFILTERCHOOSEHOOKPROCW||s|u4:UINT|h:HWND hwnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+ACMFILTERENUMCBA||s|b4:BOOL|h:HACMDRIVERID hadid|pz:LPACMFILTERDETAILSA pafd|un:DWORD_PTR dwInstance|u4:DWORD fdwSupport
+ACMFILTERENUMCBW||s|b4:BOOL|h:HACMDRIVERID hadid|pz:LPACMFILTERDETAILSW pafd|un:DWORD_PTR dwInstance|u4:DWORD fdwSupport
+ACMFILTERTAGENUMCBA||s|b4:BOOL|h:HACMDRIVERID hadid|pz:LPACMFILTERTAGDETAILSA paftd|un:DWORD_PTR dwInstance|u4:DWORD fdwSupport
+ACMFILTERTAGENUMCBW||s|b4:BOOL|h:HACMDRIVERID hadid|pz:LPACMFILTERTAGDETAILSW paftd|un:DWORD_PTR dwInstance|u4:DWORD fdwSupport
+ACMFORMATCHOOSEHOOKPROCA||s|u4:UINT|h:HWND hwnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+ACMFORMATCHOOSEHOOKPROCW||s|u4:UINT|h:HWND hwnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+ACMFORMATENUMCBA||s|b4:BOOL|h:HACMDRIVERID hadid|pz:LPACMFORMATDETAILSA pafd|un:DWORD_PTR dwInstance|u4:DWORD fdwSupport
+ACMFORMATENUMCBW||s|b4:BOOL|h:HACMDRIVERID hadid|pz:LPACMFORMATDETAILSW pafd|un:DWORD_PTR dwInstance|u4:DWORD fdwSupport
+ACMFORMATTAGENUMCBA||s|b4:BOOL|h:HACMDRIVERID hadid|pz:LPACMFORMATTAGDETAILSA paftd|un:DWORD_PTR dwInstance|u4:DWORD fdwSupport
+ACMFORMATTAGENUMCBW||s|b4:BOOL|h:HACMDRIVERID hadid|pz:LPACMFORMATTAGDETAILSW paftd|un:DWORD_PTR dwInstance|u4:DWORD fdwSupport
+ACQUIRE_CREDENTIALS_HANDLE_FN_A||s|i4:SECURITY_STATUS|pc1:SEC_CHAR* a1|pc1:SEC_CHAR* a2|u4:unsigned long a3|pv:void* a4|pv:void* a5|pf:SEC_GET_KEY_FN a6|pv:void* a7|pz:PCredHandle a8|pz:PTimeStamp a9
+ACQUIRE_CREDENTIALS_HANDLE_FN_W||s|i4:SECURITY_STATUS|pw2:SEC_WCHAR* a1|pw2:SEC_WCHAR* a2|u4:unsigned long a3|pv:void* a4|pv:void* a5|pf:SEC_GET_KEY_FN a6|pv:void* a7|pz:PCredHandle a8|pz:PTimeStamp a9
+ADD_CREDENTIALS_FN_A||s|i4:SECURITY_STATUS|pz:PCredHandle a1|pc1:SEC_CHAR* a2|pc1:SEC_CHAR* a3|u4:unsigned long a4|pv:void* a5|pf:SEC_GET_KEY_FN a6|pv:void* a7|pz:PTimeStamp a8
+ADD_CREDENTIALS_FN_W||s|i4:SECURITY_STATUS|pz:PCredHandle a1|pw2:SEC_WCHAR* a2|pw2:SEC_WCHAR* a3|u4:unsigned long a4|pv:void* a5|pf:SEC_GET_KEY_FN a6|pv:void* a7|pz:PTimeStamp a8
+APC_CALLBACK_FUNCTION||s|v:void|u4:DWORD dwTime|pv:PVOID lpParameter|pv:PVOID a3
+APPLICATION_RECOVERY_CALLBACK||s|u4:DWORD|pv:PVOID pvParameter
+APPLY_CONTROL_TOKEN_FN||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|pz:PSecBufferDesc a2
+AVISAVECALLBACK||s|b4:BOOL|i4:int a1
+BAD_MEMORY_CALLBACK_ROUTINE|PBAD_MEMORY_CALLBACK_ROUTINE|s|v:void
+BFFCALLBACK||s|i4:int|h:HWND hwnd|u4:UINT uMsg|in:LPARAM lParam|in:LPARAM lpData
+CALINFO_ENUMPROCA||s|b4:BOOL|pc1:LPSTR a1
+CALINFO_ENUMPROCEXA||s|b4:BOOL|pc1:LPSTR a1|u4:CALID a2
+CALINFO_ENUMPROCEXEX||s|b4:BOOL|pw2:LPWSTR a1|u4:CALID a2|pw2:LPWSTR a3|in:LPARAM lParam
+CALINFO_ENUMPROCEXW||s|b4:BOOL|pw2:LPWSTR a1|u4:CALID a2
+CALINFO_ENUMPROCW||s|b4:BOOL|pw2:LPWSTR a1
+CAPCONTROLCALLBACK||s|in:LRESULT|h:HWND hWnd|i4:int nState
+CAPERRORCALLBACKA||s|in:LRESULT|h:HWND hWnd|i4:int nID|pc1:LPCSTR lpsz
+CAPERRORCALLBACKW||s|in:LRESULT|h:HWND hWnd|i4:int nID|pw2:LPCWSTR lpsz
+CAPSTATUSCALLBACKA||s|in:LRESULT|h:HWND hWnd|i4:int nID|pc1:LPCSTR lpsz
+CAPSTATUSCALLBACKW||s|in:LRESULT|h:HWND hWnd|i4:int nID|pw2:LPCWSTR lpsz
+CAPVIDEOCALLBACK||s|in:LRESULT|h:HWND hWnd|pz:LPVIDEOHDR lpVHdr
+CAPWAVECALLBACK||s|in:LRESULT|h:HWND hWnd|pz:LPWAVEHDR lpWHdr
+CAPYIELDCALLBACK||s|in:LRESULT|h:HWND hWnd
+CHANGE_PASSWORD_FN_A||s|i4:SECURITY_STATUS|pc1:SEC_CHAR* a1|pc1:SEC_CHAR* a2|pc1:SEC_CHAR* a3|pc1:SEC_CHAR* a4|pc1:SEC_CHAR* a5|b1:BOOLEAN timerOrWaitFired|u4:unsigned long a7|pz:PSecBufferDesc a8
+CHANGE_PASSWORD_FN_W||s|i4:SECURITY_STATUS|pw2:SEC_WCHAR* a1|pw2:SEC_WCHAR* a2|pw2:SEC_WCHAR* a3|pw2:SEC_WCHAR* a4|pw2:SEC_WCHAR* a5|b1:BOOLEAN timerOrWaitFired|u4:unsigned long a7|pz:PSecBufferDesc a8
+CODEPAGE_ENUMPROCA||s|b4:BOOL|pc1:LPSTR a1
+CODEPAGE_ENUMPROCW||s|b4:BOOL|pw2:LPWSTR a1
+COMPLETE_AUTH_TOKEN_FN||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|pz:PSecBufferDesc a2
+CS_TAG_GETTING_ROUTINE||s|v:void|pv:RPC_BINDING_HANDLE hBinding|i4:int fServerSide|pu4:unsigned long* pulSendingTag|pu4:unsigned long* pulDesiredReceivingTag|pu4:unsigned long* pulReceivingTag|pu4:error_status_t* pStatus
+CS_TYPE_FROM_NETCS_ROUTINE||s|v:void|pv:RPC_BINDING_HANDLE hBinding|u4:unsigned long ulNetworkCodeSet|pu1:byte* pNetworkData|u4:unsigned long ulNetworkDataLength|u4:unsigned long ulLocalBufferSize|pv:void* pLocalData|pu4:unsigned long* pulLocalDataLength|pu4:error_status_t* pStatus
+CS_TYPE_LOCAL_SIZE_ROUTINE||s|v:void|pv:RPC_BINDING_HANDLE hBinding|u4:unsigned long ulNetworkCodeSet|u4:unsigned long ulNetworkBufferSize|pi4:IDL_CS_CONVERT* conversionType|pu4:unsigned long* pulLocalBufferSize|pu4:error_status_t* pStatus
+CS_TYPE_NET_SIZE_ROUTINE||s|v:void|pv:RPC_BINDING_HANDLE hBinding|u4:unsigned long ulNetworkCodeSet|u4:unsigned long ulLocalBufferSize|pi4:IDL_CS_CONVERT* conversionType|pu4:unsigned long* pulNetworkBufferSize|pu4:error_status_t* pStatus
+CS_TYPE_TO_NETCS_ROUTINE||s|v:void|pv:RPC_BINDING_HANDLE hBinding|u4:unsigned long ulNetworkCodeSet|pv:void* pLocalData|u4:unsigned long ulLocalDataLength|pu1:byte* pNetworkData|pu4:unsigned long* pulNetworkDataLength|pu4:error_status_t* pStatus
+D3D12MessageFunc||s|v:void|i4:D3D12_MESSAGE_CATEGORY Category|i4:D3D12_MESSAGE_SEVERITY Severity|i4:D3D12_MESSAGE_ID ID|pc1:LPCSTR pDescription|pv:void* pContext
+DATEFMT_ENUMPROCA||s|b4:BOOL|pc1:LPSTR a1
+DATEFMT_ENUMPROCEXA||s|b4:BOOL|pc1:LPSTR a1|u4:CALID a2
+DATEFMT_ENUMPROCEXEX||s|b4:BOOL|pw2:LPWSTR a1|u4:CALID a2|in:LPARAM lParam
+DATEFMT_ENUMPROCEXW||s|b4:BOOL|pw2:LPWSTR a1|u4:CALID a2
+DATEFMT_ENUMPROCW||s|b4:BOOL|pw2:LPWSTR a1
+DECRYPT_MESSAGE_FN||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|pz:PSecBufferDesc a2|u4:unsigned long a3|pu4:unsigned long* a4
+DELETE_SECURITY_CONTEXT_FN||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1
+DEVICE_NOTIFY_CALLBACK_ROUTINE|PDEVICE_NOTIFY_CALLBACK_ROUTINE|s|u4:ULONG|pv:PVOID Context|u4:ULONG Type|pv:PVOID Setting
+DLGPROC||s|in:INT_PTR|h:HWND hWnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+DLLGETVERSIONPROC||s|i4:HRESULT|pz:DLLVERSIONINFO* a1
+DNS_PROXY_COMPLETION_ROUTINE||s|v:void|pv:void* completionContext|i4:DNS_STATUS status
+DNS_QUERY_COMPLETION_ROUTINE|PDNS_QUERY_COMPLETION_ROUTINE|s|v:void|pv:PVOID pQueryContext|&pz:PDNS_QUERY_RESULT pQueryResults
+DNS_QUERY_RAW_COMPLETION_ROUTINE||s|v:void|pv:void* queryContext|pz:DNS_QUERY_RAW_RESULT* queryResults
+DNS_SERVICE_BROWSE_CALLBACK|PDNS_SERVICE_BROWSE_CALLBACK|s|v:void|u4:DWORD Status|pv:PVOID pQueryContext|pz:PDNS_RECORD pDnsRecord
+DNS_SERVICE_REGISTER_COMPLETE|PDNS_SERVICE_REGISTER_COMPLETE|s|v:void|u4:DWORD Status|pv:PVOID pQueryContext|pz:PDNS_SERVICE_INSTANCE pInstance
+DNS_SERVICE_RESOLVE_COMPLETE|PDNS_SERVICE_RESOLVE_COMPLETE|s|v:void|u4:DWORD Status|pv:PVOID pQueryContext|pz:PDNS_SERVICE_INSTANCE pInstance
+DRAWSTATEPROC||s|b4:BOOL|h:HDC hdc|in:LPARAM lData|un:WPARAM wData|i4:int cx|i4:int cy
+DRIVERMSGPROC||s|u4:DWORD|u4:DWORD dwTime|u4:DWORD a2|un:DWORD_PTR a3|un:DWORD_PTR a4|un:DWORD_PTR a5
+DRIVERPROC||s|in:LRESULT|un:DWORD_PTR a1|h:HDRVR a2|u4:UINT uMsg|in:LPARAM lParam|in:LPARAM a5
+DRVCALLBACK|LPDRVCALLBACK LPMIDICALLBACK LPWAVECALLBACK MIDICALLBACK PDRVCALLBACK WAVECALLBACK|s|v:void|h:HDRVR hdrvr|u4:UINT uMsg|un:DWORD_PTR dwUser|un:DWORD_PTR dw1|un:DWORD_PTR dw2
+DTT_CALLBACK_PROC||s|i4:int|h:HDC hdc|&{2*2}pw2:LPWSTR pszText|i4:int cchText|&pz:LPRECT prc|u4:UINT dwFlags|in:LPARAM lParam
+EDITWORDBREAKPROCA||s|i4:int|pc1:LPSTR lpch|i4:int ichCurrent|i4:int cch|i4:int code
+EDITWORDBREAKPROCW|EDITWORDBREAKPROC|s|i4:int|pw2:LPWSTR lpch|i4:int ichCurrent|i4:int cch|i4:int code
+EFFECTIVE_POWER_MODE_CALLBACK||s|v:void|i4:EFFECTIVE_POWER_MODE Mode|pv:void* Context
+ENCLAVE_TARGET_FUNCTION||c|pv:PVOID|pv:PVOID lpParameter
+ENCRYPT_MESSAGE_FN||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|u4:unsigned long a2|pz:PSecBufferDesc a3|u4:unsigned long a4
+ENHMFENUMPROC||s|i4:int|h:HDC hdc|pz:HANDLETABLE* lpht|pz:const ENHMETARECORD* lpmr|i4:int nHandles|in:LPARAM data
+ENUMERATE_SECURITY_PACKAGES_FN_A||s|i4:SECURITY_STATUS|pu4:unsigned long* a1|ppz:PSecPkgInfoA* a2
+ENUMERATE_SECURITY_PACKAGES_FN_W||s|i4:SECURITY_STATUS|pu4:unsigned long* a1|ppz:PSecPkgInfoW* a2
+ENUMRESLANGPROCA||s|b4:BOOL|h:HMODULE hModule|pc1:LPCSTR lpType|pc1:LPCSTR lpName|u2:WORD wLanguage|in:LONG_PTR lParam
+ENUMRESLANGPROCW||s|b4:BOOL|h:HMODULE hModule|pw2:LPCWSTR lpType|pw2:LPCWSTR lpName|u2:WORD wLanguage|in:LONG_PTR lParam
+ENUMRESNAMEPROCA||s|b4:BOOL|h:HMODULE hModule|pc1:LPCSTR lpType|pc1:LPSTR lpName|in:LONG_PTR lParam
+ENUMRESNAMEPROCW||s|b4:BOOL|h:HMODULE hModule|pw2:LPCWSTR lpType|pw2:LPWSTR lpName|in:LONG_PTR lParam
+ENUMRESTYPEPROCA||s|b4:BOOL|h:HMODULE hModule|pc1:LPSTR lpType|in:LONG_PTR lParam
+ENUMRESTYPEPROCW||s|b4:BOOL|h:HMODULE hModule|pw2:LPWSTR lpType|in:LONG_PTR lParam
+EXCEPTION_ROUTINE|PEXCEPTION_ROUTINE|s|i4:EXCEPTION_DISPOSITION|&pz:_EXCEPTION_RECORD* ExceptionRecord|pv:PVOID EstablisherFrame|&pz:_CONTEXT* ContextRecord|pv:PVOID DispatcherContext
+EXPORT_SECURITY_CONTEXT_FN||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|u4:ULONG a2|pz:PSecBuffer a3|ppv:void** a4
+EXPR_EVAL||s|v:void|pz:_MIDL_STUB_MESSAGE* a1
+FARPROC||s|in:INT_PTR
+FNCALLBACK||s|h:HDDEDATA|u4:UINT wType|u4:UINT wFmt|h:HCONV hConv|h:HSZ hsz1|h:HSZ hsz2|h:HDDEDATA hData|un:ULONG_PTR dwData1|un:ULONG_PTR dwData2
+FN_HANDLE_CMD|PFN_HANDLE_CMD|c|u4:DWORD|pw2:LPCWSTR pwszMachine|&ppw2:LPWSTR* ppwcArguments|u4:DWORD dwCurrentIndex|u4:DWORD dwArgCount|u4:DWORD dwFlags|pv:LPCVOID pvData|pb4:BOOL* pbDone
+FN_PROGRESS||s|v:void|pw2:LPWSTR pObjectName|u4:DWORD Status|&pi4:PPROG_INVOKE_SETTING pInvokeSetting|pv:PVOID Args|b4:BOOL SecuritySet
+FREE_CONTEXT_BUFFER_FN||s|i4:SECURITY_STATUS|&pv:PVOID lpParameter
+FREE_CREDENTIALS_HANDLE_FN||s|i4:SECURITY_STATUS|pz:PCredHandle a1
+GENERIC_BINDING_ROUTINE||s|pv:void*|pv:void* a1
+GENERIC_UNBIND_ROUTINE||s|v:void|pv:void* a1|pu1:unsigned char* a2
+GEO_ENUMNAMEPROC||s|b4:BOOL|pw2:PWSTR a1|in:LPARAM lParam
+GEO_ENUMPROC||s|b4:BOOL|i4:GEOID a1
+GET_RESOURCE_STRING_FN|PGET_RESOURCE_STRING_FN|s|u4:DWORD|u4:DWORD dwMsgID|pw2:LPWSTR lpBuffer|u4:DWORD nBufferMax
+GOBJENUMPROC||s|i4:int|pv:LPVOID lpParameter|in:LPARAM lParam
+GOPHER_ATTRIBUTE_ENUMERATOR||s|b4:BOOL|pz:LPGOPHER_ATTRIBUTE_TYPE lpAttributeInfo|u4:DWORD dwError
+GRAYSTRINGPROC||s|b4:BOOL|h:HDC hdc|in:LPARAM lParam|i4:int a3
+HANDLER_FUNCTION||s|v:void|u4:DWORD dwControl
+HANDLER_FUNCTION_EX||s|u4:DWORD|u4:DWORD dwControl|u4:DWORD dwEventType|pv:LPVOID lpEventData|pv:LPVOID lpContext
+HOOKPROC||s|in:LRESULT|i4:int code|un:WPARAM wParam|in:LPARAM lParam
+ICMENUMPROCA||s|i4:int|pc1:LPSTR a1|in:LPARAM lParam
+ICMENUMPROCW||s|i4:int|pw2:LPWSTR a1|in:LPARAM lParam
+IMCENUMPROC||s|b4:BOOL|h:HIMC a1|in:LPARAM lParam
+IMPERSONATE_SECURITY_CONTEXT_FN||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1
+IMPORT_SECURITY_CONTEXT_FN_A||s|i4:SECURITY_STATUS|pc1:SEC_CHAR* a1|pz:PSecBuffer a2|pv:void* a3|pz:PCtxtHandle a4
+IMPORT_SECURITY_CONTEXT_FN_W||s|i4:SECURITY_STATUS|pw2:SEC_WCHAR* a1|pz:PSecBuffer a2|pv:void* a3|pz:PCtxtHandle a4
+INITIALIZE_SECURITY_CONTEXT_FN_A||s|i4:SECURITY_STATUS|pz:PCredHandle a1|pz:PCtxtHandle a2|pc1:SEC_CHAR* a3|u4:unsigned long a4|u4:unsigned long a5|u4:unsigned long a6|pz:PSecBufferDesc a7|u4:unsigned long a8|pz:PCtxtHandle a9|pz:PSecBufferDesc a10|pu4:unsigned long* a11|pz:PTimeStamp a12
+INITIALIZE_SECURITY_CONTEXT_FN_W||s|i4:SECURITY_STATUS|pz:PCredHandle a1|pz:PCtxtHandle a2|pw2:SEC_WCHAR* a3|u4:unsigned long a4|u4:unsigned long a5|u4:unsigned long a6|pz:PSecBufferDesc a7|u4:unsigned long a8|pz:PCtxtHandle a9|pz:PSecBufferDesc a10|pu4:unsigned long* a11|pz:PTimeStamp a12
+INIT_SECURITY_INTERFACE_A||s|pz:PSecurityFunctionTableA
+INIT_SECURITY_INTERFACE_W||s|pz:PSecurityFunctionTableW
+INSTALLUI_HANDLERA||s|i4:int|pv:LPVOID pvContext|u4:UINT iMessageType|pc1:LPCSTR szMessage
+INSTALLUI_HANDLERW||s|i4:int|pv:LPVOID pvContext|u4:UINT iMessageType|pw2:LPCWSTR szMessage
+INSTALLUI_HANDLER_RECORD|PINSTALLUI_HANDLER_RECORD|s|i4:int|pv:LPVOID pvContext|u4:UINT iMessageType|u4:MSIHANDLE hRecord
+INTERFACE_TIMESTAMP_CONFIG_CHANGE_CALLBACK|PINTERFACE_TIMESTAMP_CONFIG_CHANGE_CALLBACK|s|v:void|pv:PVOID CallerContext
+INTERNET_STATUS_CALLBACK|LPINTERNET_STATUS_CALLBACK|s|v:void|pv:HINTERNET hInternet|un:DWORD_PTR dwContext|u4:DWORD dwInternetStatus|pv:LPVOID lpvStatusInformation|u4:DWORD dwStatusInformationLength
+I_RpcFreeCalloutStateFn||s|v:void|pz:RDR_CALLOUT_STATE* CallOutState
+I_RpcPerformCalloutFn||s|i4:RPC_STATUS|pv:void* Context|pz:RDR_CALLOUT_STATE* CallOutState|i4:RPC_HTTP_REDIRECTOR_STAGE Stage
+I_RpcProxyFilterIfFn||s|i4:RPC_STATUS|pv:void* Context|pz:UUID* IfUuid|u2:unsigned short IfMajorVersion|>pi4:int* fAllow
+I_RpcProxyGetClientAddressFn||s|i4:RPC_STATUS|pv:void* Context|pc1:char* Buffer|pu4:unsigned long* BufferLength
+I_RpcProxyGetClientSessionAndResourceUUID||s|i4:RPC_STATUS|pv:void* Context|>pi4:int* SessionIdPresent|>pz:UUID* SessionId|>pi4:int* ResourceIdPresent|>pz:UUID* ResourceId
+I_RpcProxyGetConnectionTimeoutFn||s|i4:RPC_STATUS|pu4:unsigned long* ConnectionTimeout
+I_RpcProxyIsValidMachineFn||s|i4:RPC_STATUS|pu2:RPC_WSTR Machine|pu2:RPC_WSTR DotMachine|u4:unsigned long PortNumber
+I_RpcProxyUpdatePerfCounterBackendServerFn||s|v:void|pu2:unsigned short* MachineName|i4:int IsConnectEvent
+I_RpcProxyUpdatePerfCounterFn||s|v:void|i4:RpcPerfCounters Counter|i4:int ModifyTrend|u4:unsigned long Size
+LANGGROUPLOCALE_ENUMPROCA||s|b4:BOOL|u4:LGRPID a1|u4:LCID a2|pc1:LPSTR a3|in:LONG_PTR a4
+LANGGROUPLOCALE_ENUMPROCW||s|b4:BOOL|u4:LGRPID a1|u4:LCID a2|pw2:LPWSTR a3|in:LONG_PTR a4
+LANGUAGEGROUP_ENUMPROCA||s|b4:BOOL|u4:LGRPID a1|pc1:LPSTR a2|pc1:LPSTR a3|u4:DWORD dwTime|in:LONG_PTR a5
+LANGUAGEGROUP_ENUMPROCW||s|b4:BOOL|u4:LGRPID a1|pw2:LPWSTR a2|pw2:LPWSTR a3|u4:DWORD dwTime|in:LONG_PTR a5
+LINEDDAPROC||s|v:void|i4:int a1|i4:int a2|in:LPARAM lParam
+LOCALE_ENUMPROCA||s|b4:BOOL|pc1:LPSTR a1
+LOCALE_ENUMPROCEX||s|b4:BOOL|pw2:LPWSTR a1|u4:DWORD dwTime|in:LPARAM lParam
+LOCALE_ENUMPROCW||s|b4:BOOL|pw2:LPWSTR a1
+LPCALL_BACK_USER_INTERRUPT_ROUTINE||s|u4:ULONG
+LPCCHOOKPROC||s|un:UINT_PTR|h:HWND hWnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+LPCFHOOKPROC||s|un:UINT_PTR|h:HWND hWnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+LPCONDITIONPROC||s|i4:int|pz:LPWSABUF lpCallerId|pz:LPWSABUF lpCallerData|pz:LPQOS lpSQOS|pz:LPQOS lpGQOS|pz:LPWSABUF lpCalleeId|pz:LPWSABUF lpCalleeData|pu4:GROUP* g|un:DWORD_PTR dwCallbackData
+LPDICONFIGUREDEVICESCALLBACK||s|b4:BOOL|pz:IUnknown* a1|pv:LPVOID lpParameter
+LPDIENUMCREATEDEFFECTOBJECTSCALLBACK||s|b4:BOOL|pz:LPDIRECTINPUTEFFECT a1|pv:LPVOID lpParameter
+LPDIENUMDEVICEOBJECTSCALLBACKA||s|b4:BOOL|pz:LPCDIDEVICEOBJECTINSTANCEA a1|pv:LPVOID lpParameter
+LPDIENUMDEVICEOBJECTSCALLBACKW||s|b4:BOOL|pz:LPCDIDEVICEOBJECTINSTANCEW a1|pv:LPVOID lpParameter
+LPDIENUMDEVICESBYSEMANTICSCBA||s|b4:BOOL|pz:LPCDIDEVICEINSTANCEA a1|pz:LPDIRECTINPUTDEVICE8A a2|u4:DWORD dwTime|u4:DWORD a4|pv:LPVOID lpParameter
+LPDIENUMDEVICESBYSEMANTICSCBW||s|b4:BOOL|pz:LPCDIDEVICEINSTANCEW a1|pz:LPDIRECTINPUTDEVICE8W a2|u4:DWORD dwTime|u4:DWORD a4|pv:LPVOID lpParameter
+LPDIENUMDEVICESCALLBACKA||s|b4:BOOL|pz:LPCDIDEVICEINSTANCEA a1|pv:LPVOID lpParameter
+LPDIENUMDEVICESCALLBACKW||s|b4:BOOL|pz:LPCDIDEVICEINSTANCEW a1|pv:LPVOID lpParameter
+LPDIENUMEFFECTSCALLBACKA||s|b4:BOOL|pz:LPCDIEFFECTINFOA a1|pv:LPVOID lpParameter
+LPDIENUMEFFECTSCALLBACKW||s|b4:BOOL|pz:LPCDIEFFECTINFOW a1|pv:LPVOID lpParameter
+LPDIENUMEFFECTSINFILECALLBACK||s|b4:BOOL|pz:LPCDIFILEEFFECT a1|pv:LPVOID lpParameter
+LPDSENUMCALLBACKA||s|b4:BOOL|pz:LPGUID a1|pc1:LPCSTR a2|pc1:LPCSTR a3|pv:LPVOID lpParameter
+LPDSENUMCALLBACKW||s|b4:BOOL|pz:LPGUID a1|pw2:LPCWSTR a2|pw2:LPCWSTR a3|pv:LPVOID lpParameter
+LPFNADDPROPSHEETPAGE|LPFNSVADDPROPSHEETPAGE|s|b4:BOOL|pz:HPROPSHEETPAGE a1|in:LPARAM lParam
+LPFNADDPROPSHEETPAGES||s|b4:BOOL|pv:LPVOID lpParameter|pf:LPFNADDPROPSHEETPAGE a2|in:LPARAM lParam
+LPFNCANUNLOADNOW||s|i4:HRESULT
+LPFNDEVCAPS||s|u4:DWORD|pc1:LPSTR a1|pc1:LPSTR a2|u4:UINT uMsg|pc1:LPSTR a4|pz:LPDEVMODE a5
+LPFNDEVMODE||s|u4:UINT|h:HWND hWnd|h:HMODULE hModule|pz:LPDEVMODE a3|pc1:LPSTR a4|pc1:LPSTR a5|pz:LPDEVMODE a6|pc1:LPSTR a7|u4:UINT uMsg
+LPFNDFMCALLBACK||s|i4:HRESULT|pz:IShellFolder* psf|h:HWND hwnd|pz:IDataObject* pdtobj|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+LPFNGETCLASSOBJECT||s|i4:HRESULT|pz:const IID* a1|pz:const IID* a2|ppv:LPVOID* a3
+LPFNPSPCALLBACKA||s|u4:UINT|h:HWND hwnd|u4:UINT uMsg|pz:_PROPSHEETPAGEA* ppsp
+LPFNPSPCALLBACKW||s|u4:UINT|h:HWND hwnd|u4:UINT uMsg|pz:_PROPSHEETPAGEW* ppsp
+LPFNSHOWJOYCPL||s|v:void|h:HWND hWnd
+LPFNVIEWCALLBACK||s|i4:HRESULT|pz:IShellView* psvOuter|pz:IShellFolder* psf|h:HWND hwndMain|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+LPFN_ACCEPTEX||s|b4:BOOL|un:SOCKET sListenSocket|un:SOCKET sAcceptSocket|>pv:PVOID lpOutputBuffer|u4:DWORD dwReceiveDataLength|u4:DWORD dwLocalAddressLength|u4:DWORD dwRemoteAddressLength|>pu4:LPDWORD lpdwBytesReceived|&pz:LPOVERLAPPED lpOverlapped
+LPFN_CONNECTEX||s|b4:BOOL|un:SOCKET s|<{2*1}pz:const sockaddr* name|i4:int namelen|<{4*1}pv:PVOID lpSendBuffer|u4:DWORD dwSendDataLength|>pu4:LPDWORD lpdwBytesSent|&pz:LPOVERLAPPED lpOverlapped
+LPFN_DISCONNECTEX||s|b4:BOOL|un:SOCKET s|&pz:LPOVERLAPPED lpOverlapped|u4:DWORD dwFlags|u4:DWORD dwReserved
+LPFN_GETACCEPTEXSOCKADDRS||s|v:void|pv:PVOID lpOutputBuffer|u4:DWORD dwReceiveDataLength|u4:DWORD dwLocalAddressLength|u4:DWORD dwRemoteAddressLength|ppz:sockaddr** LocalSockaddr|>pi4:LPINT LocalSockaddrLength|ppz:sockaddr** RemoteSockaddr|>pi4:LPINT RemoteSockaddrLength
+LPFN_RIOCLOSECOMPLETIONQUEUE||s|v:void|pz:RIO_CQ CQ
+LPFN_RIOCREATECOMPLETIONQUEUE||s|pz:RIO_CQ|u4:DWORD QueueSize|pz:PRIO_NOTIFICATION_COMPLETION NotificationCompletion
+LPFN_RIOCREATEREQUESTQUEUE||s|pz:RIO_RQ|un:SOCKET Socket|u4:ULONG MaxOutstandingReceive|u4:ULONG MaxReceiveDataBuffers|u4:ULONG MaxOutstandingSend|u4:ULONG MaxSendDataBuffers|pz:RIO_CQ ReceiveCQ|pz:RIO_CQ SendCQ|pv:PVOID SocketContext
+LPFN_RIODEQUEUECOMPLETION||s|u4:ULONG|pz:RIO_CQ CQ|>pz:PRIORESULT Array|u4:ULONG ArraySize
+LPFN_RIODEREGISTERBUFFER||s|v:void|pz:RIO_BUFFERID BufferId
+LPFN_RIONOTIFY||s|i4:INT|pz:RIO_CQ CQ
+LPFN_RIORECEIVE||s|b4:BOOL|pz:RIO_RQ SocketQueue|pz:PRIO_BUF pData|u4:ULONG DataBufferCount|u4:DWORD Flags|pv:PVOID RequestContext
+LPFN_RIORECEIVEEX||s|i4:int|pz:RIO_RQ SocketQueue|pz:PRIO_BUF pData|u4:ULONG DataBufferCount|pz:PRIO_BUF pLocalAddress|pz:PRIO_BUF pRemoteAddress|pz:PRIO_BUF pControlContext|pz:PRIO_BUF pFlags|u4:DWORD Flags|pv:PVOID RequestContext
+LPFN_RIOREGISTERBUFFER||s|pz:RIO_BUFFERID|pc1:PCHAR DataBuffer|u4:DWORD DataLength
+LPFN_RIORESIZECOMPLETIONQUEUE||s|b4:BOOL|pz:RIO_CQ CQ|u4:DWORD QueueSize
+LPFN_RIORESIZEREQUESTQUEUE||s|b4:BOOL|pz:RIO_RQ RQ|u4:DWORD MaxOutstandingReceive|u4:DWORD MaxOutstandingSend
+LPFN_RIOSEND||s|b4:BOOL|pz:RIO_RQ SocketQueue|pz:PRIO_BUF pData|u4:ULONG DataBufferCount|u4:DWORD Flags|pv:PVOID RequestContext
+LPFN_RIOSENDEX||s|b4:BOOL|pz:RIO_RQ SocketQueue|pz:PRIO_BUF pData|u4:ULONG DataBufferCount|pz:PRIO_BUF pLocalAddress|pz:PRIO_BUF pRemoteAddress|pz:PRIO_BUF pControlContext|pz:PRIO_BUF pFlags|u4:DWORD Flags|pv:PVOID RequestContext
+LPFN_TRANSMITFILE||s|b4:BOOL|un:SOCKET hSocket|h:HANDLE hFile|u4:DWORD nNumberOfBytesToWrite|u4:DWORD nNumberOfBytesPerSend|&pz:LPOVERLAPPED lpOverlapped|pz:LPTRANSMIT_FILE_BUFFERS lpTransmitBuffers|u4:DWORD dwReserved
+LPFN_TRANSMITPACKETS||s|b4:BOOL|un:SOCKET hSocket|pz:LPTRANSMIT_PACKETS_ELEMENT lpPacketArray|u4:DWORD nElementCount|u4:DWORD nSendSize|&pz:LPOVERLAPPED lpOverlapped|u4:DWORD dwFlags
+LPFN_WSAPOLL||s|i4:INT|&pz:LPWSAPOLLFD fdarray|u4:ULONG nfds|i4:INT timeout
+LPFN_WSARECVMSG||s|i4:INT|un:SOCKET s|&pz:LPWSAMSG lpMsg|>pu4:LPDWORD lpdwNumberOfBytesRecvd|&pz:LPWSAOVERLAPPED lpOverlapped|pf:LPWSAOVERLAPPED_COMPLETION_ROUTINE lpCompletionRoutine
+LPFN_WSASENDMSG||s|i4:INT|un:SOCKET s|pz:LPWSAMSG lpMsg|u4:DWORD dwFlags|>pu4:LPDWORD lpNumberOfBytesSent|&pz:LPWSAOVERLAPPED lpOverlapped|pf:LPWSAOVERLAPPED_COMPLETION_ROUTINE lpCompletionRoutine
+LPFRHOOKPROC||s|un:UINT_PTR|h:HWND hWnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+LPHANDLER_FUNCTION||s|v:void|u4:DWORD dwControl
+LPHANDLER_FUNCTION_EX||s|u4:DWORD|u4:DWORD dwControl|u4:DWORD dwEventType|pv:LPVOID lpEventData|pv:LPVOID lpContext
+LPLOOKUPSERVICE_COMPLETION_ROUTINE||s|v:void|u4:DWORD dwError|u4:DWORD dwBytes|pz:LPWSAOVERLAPPED lpOverlapped
+LPOCNCHKPROC||s|b4:BOOL|un:SCARDCONTEXT a1|un:SCARDHANDLE a2|pv:PVOID lpParameter
+LPOCNCONNPROCA||s|un:SCARDHANDLE|un:SCARDCONTEXT a1|pc1:LPSTR a2|pc1:LPSTR a3|pv:PVOID lpParameter
+LPOCNCONNPROCW||s|un:SCARDHANDLE|un:SCARDCONTEXT a1|pw2:LPWSTR a2|pw2:LPWSTR a3|pv:PVOID lpParameter
+LPOCNDSCPROC||s|v:void|un:SCARDCONTEXT a1|un:SCARDHANDLE a2|pv:PVOID lpParameter
+LPOFNHOOKPROC||s|un:UINT_PTR|h:HWND hWnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+LPOVERLAPPED_COMPLETION_ROUTINE||s|v:void|u4:DWORD dwErrorCode|u4:DWORD dwNumberOfBytesTransfered|&pz:LPOVERLAPPED lpOverlapped
+LPPAGEPAINTHOOK||s|un:UINT_PTR|h:HWND hWnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+LPPAGESETUPHOOK||s|un:UINT_PTR|h:HWND hWnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+LPPRINTHOOKPROC||s|un:UINT_PTR|h:HWND hWnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+LPPROGRESS_ROUTINE||s|u4:DWORD|z:LARGE_INTEGER TotalFileSize|z:LARGE_INTEGER TotalBytesTransferred|z:LARGE_INTEGER StreamSize|z:LARGE_INTEGER StreamBytesTransferred|u4:DWORD dwStreamNumber|u4:DWORD dwCallbackReason|h:HANDLE hSourceFile|h:HANDLE hDestinationFile|pv:LPVOID lpData
+LPSERVICE_MAIN_FUNCTIONA||s|v:void|u4:DWORD dwNumServicesArgs|ppc1:LPSTR* lpServiceArgVectors
+LPSERVICE_MAIN_FUNCTIONW||s|v:void|u4:DWORD dwNumServicesArgs|ppw2:LPWSTR* lpServiceArgVectors
+LPSETUPHOOKPROC||s|un:UINT_PTR|h:HWND hWnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+LPWSAOVERLAPPED_COMPLETION_ROUTINE||s|v:void|u4:DWORD dwError|u4:DWORD cbTransferred|pz:LPWSAOVERLAPPED lpOverlapped|u4:DWORD dwFlags
+MAKE_SIGNATURE_FN||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|u4:unsigned long a2|pz:PSecBufferDesc a3|u4:unsigned long a4
+MDNS_QUERY_CALLBACK|PMDNS_QUERY_CALLBACK|s|v:void|pv:PVOID pQueryContext|&pz:PMDNS_QUERY_HANDLE pQueryHandle|&pz:PDNS_QUERY_RESULT pQueryResults
+MFENUMPROC||s|i4:int|h:HDC hdc|pz:HANDLETABLE* lpht|pz:METARECORD* lpMR|i4:int nObj|in:LPARAM param
+MINIDUMP_CALLBACK_ROUTINE||s|b4:BOOL|&pv:PVOID CallbackParam|pz:PMINIDUMP_CALLBACK_INPUT CallbackInput|&pz:PMINIDUMP_CALLBACK_OUTPUT CallbackOutput
+MMIOPROC|LPMMIOPROC|s|in:LRESULT|pc1:LPSTR lpmmioinfo|u4:UINT uMsg|in:LPARAM lParam1|in:LPARAM lParam2
+MONITORENUMPROC||s|b4:BOOL|h:HMONITOR hMonitor|h:HDC hdc|pz:LPRECT lpRect|in:LPARAM lParam
+MSGBOXCALLBACK||s|v:void|pz:LPHELPINFO lpHelpInfo
+NAMEENUMPROCA|DESKTOPENUMPROCA WINSTAENUMPROCA|s|b4:BOOL|pc1:LPSTR a1|in:LPARAM lParam
+NAMEENUMPROCW|DESKTOPENUMPROC DESKTOPENUMPROCW WINSTAENUMPROC WINSTAENUMPROCW|s|b4:BOOL|pw2:LPWSTR a1|in:LPARAM lParam
+NDR_NOTIFY2_ROUTINE||s|v:void|u1:boolean flag
+NDR_NOTIFY_ROUTINE||s|v:void
+NDR_RUNDOWN||s|v:void|pv:void* context
+NEARPROC||s|in:INT_PTR
+NS_CONTEXT_COMMIT_FN|PNS_CONTEXT_COMMIT_FN|s|u4:DWORD|u4:DWORD dwAction
+NS_CONTEXT_CONNECT_FN|PNS_CONTEXT_CONNECT_FN|s|u4:DWORD|pw2:LPCWSTR pwszMachine
+NS_CONTEXT_DUMP_FN|PNS_CONTEXT_DUMP_FN|s|u4:DWORD|pw2:LPCWSTR pwszRouter|ppw2:LPWSTR* ppwcArguments|u4:DWORD dwArgCount|pv:LPCVOID pvData
+NS_DLL_INIT_FN|PNS_DLL_INIT_FN|c|u4:DWORD|u4:DWORD dwNetshVersion|pv:PVOID pReserved
+NS_DLL_STOP_FN|PNS_DLL_STOP_FN|s|u4:DWORD|u4:DWORD dwReserved
+NS_HELPER_START_FN|PNS_HELPER_START_FN|s|u4:DWORD|pz:const GUID* pguidParent|u4:DWORD dwVersion
+NS_HELPER_STOP_FN|PNS_HELPER_STOP_FN|s|u4:DWORD|u4:DWORD dwReserved
+NS_OSVERSIONCHECK|PNS_OSVERSIONCHECK|s|b4:BOOL|u4:UINT CIMOSType|u4:UINT CIMOSProductSuite|pw2:LPCWSTR CIMOSVersion|pw2:LPCWSTR CIMOSBuildNumber|pw2:LPCWSTR CIMServicePackMajorVersion|pw2:LPCWSTR CIMServicePackMinorVersion|u4:UINT uiReserved|u4:DWORD dwReserved
+OLDFONTENUMPROCA|FONTENUMPROCA|s|i4:int|pz:const LOGFONTA* a1|pz:const TEXTMETRICA* a2|u4:DWORD dwTime|in:LPARAM lParam
+OLDFONTENUMPROCW|FONTENUMPROC FONTENUMPROCW|s|i4:int|pz:const LOGFONTW* a1|pz:const TEXTMETRICW* a2|u4:DWORD dwTime|in:LPARAM lParam
+OLESTREAMQUERYCONVERTOLELINKCALLBACK||s|i4:HRESULT|pz:LPCLSID pClsid|pw2:LPOLESTR szClass|pw2:LPOLESTR szTopicName|pw2:LPOLESTR szItemName|pw2:LPOLESTR szUNCName|u4:ULONG linkUpdatingOption|pv:PVOID pvContext
+ORASADFUNC||s|b4:BOOL|h:HWND hWnd|pc1:LPSTR a2|u4:DWORD dwTime|pu4:LPDWORD a4
+PAPCFUNC||s|v:void|un:ULONG_PTR Parameter
+PCM_NOTIFY_CALLBACK||s|u4:DWORD|h:HCMNOTIFICATION hNotify|pv:PVOID Context|i4:CM_NOTIFY_ACTION Action|<{4*1}pz:PCM_NOTIFY_EVENT_DATA EventData|u4:DWORD EventDataSize
+PCOPYFILE2_PROGRESS_ROUTINE||s|i4:COPYFILE2_MESSAGE_ACTION|pz:const COPYFILE2_MESSAGE* pMessage|pv:PVOID pvCallbackContext
+PCRYPT_DECRYPT_PRIVATE_KEY_FUNC||s|b4:BOOL|z:CRYPT_ALGORITHM_IDENTIFIER Algorithm|z:CRYPT_DATA_BLOB EncryptedPrivateKey|>{*3*1}pu1:BYTE* pbClearTextKey|&pu4:DWORD* pcbClearTextKey|pv:LPVOID pVoidDecryptFunc
+PCRYPT_ENCRYPT_PRIVATE_KEY_FUNC||s|b4:BOOL|>pz:CRYPT_ALGORITHM_IDENTIFIER* pAlgorithm|pz:CRYPT_DATA_BLOB* pClearTextPrivateKey|>{*3*1}pu1:BYTE* pbEncryptedKey|&pu4:DWORD* pcbEncryptedKey|pv:LPVOID pVoidEncryptFunc
+PCRYPT_RESOLVE_HCRYPTPROV_FUNC||s|b4:BOOL|pz:CRYPT_PRIVATE_KEY_INFO* pPrivateKeyInfo|pun:HCRYPTPROV* phCryptProv|pv:LPVOID pVoidResolveFunc
+PDBGHELP_CREATE_USER_DUMP_CALLBACK||s|b4:BOOL|u4:DWORD DataType|ppv:PVOID* Data|>pu4:LPDWORD DataLength|pv:PVOID UserData
+PDETECT_PROGRESS_NOTIFY||s|b4:BOOL|pv:PVOID ProgressNotifyParam|u4:DWORD DetectComplete
+PENABLECALLBACK||s|v:void|pz:LPCGUID SourceId|u4:ULONG IsEnabled|u1:UCHAR Level|u8:ULONGLONG MatchAnyKeyword|u8:ULONGLONG MatchAllKeyword|pz:PEVENT_FILTER_DESCRIPTOR FilterData|&pv:PVOID CallbackContext
+PENCLAVE_ROUTINE|LPENCLAVE_ROUTINE|s|pv:LPVOID|pv:LPVOID lpThreadParameter
+PENUMDIRTREE_CALLBACK||s|b4:BOOL|pc1:PCSTR FilePath|pv:PVOID CallerData
+PENUMDIRTREE_CALLBACKW||s|b4:BOOL|pw2:PCWSTR FilePath|pv:PVOID CallerData
+PENUMLOADED_MODULES_CALLBACK64||s|b4:BOOL|pc1:PCSTR ModuleName|u8:DWORD64 ModuleBase|u4:ULONG ModuleSize|pv:PVOID UserContext
+PENUMLOADED_MODULES_CALLBACKW64||s|b4:BOOL|pw2:PCWSTR ModuleName|u8:DWORD64 ModuleBase|u4:ULONG ModuleSize|pv:PVOID UserContext
+PENUMSOURCEFILETOKENSCALLBACK||s|b4:BOOL|pv:PVOID token|un:size_t size
+PENUM_PAGE_FILE_CALLBACKA||s|b4:BOOL|pv:LPVOID pContext|pz:PENUM_PAGE_FILE_INFORMATION pPageFileInfo|pc1:LPCSTR lpFilename
+PENUM_PAGE_FILE_CALLBACKW||s|b4:BOOL|pv:LPVOID pContext|pz:PENUM_PAGE_FILE_INFORMATION pPageFileInfo|pw2:LPCWSTR lpFilename
+PETW_BUFFER_CALLBACK||s|b4:BOOL|<{1*1}pz:const ETW_BUFFER_HEADER* Buffer|u4:ULONG BufferSize|pz:const ETW_BUFFER_CALLBACK_INFORMATION* ConsumerInfo|pv:void* CallbackContext
+PETW_BUFFER_COMPLETION_CALLBACK||s|v:void|pz:const ETW_BUFFER_HEADER* Buffer|pv:void* CallbackContext
+PEVENT_CALLBACK||s|v:void|pz:PEVENT_TRACE pEvent
+PEVENT_RECORD_CALLBACK||s|v:void|pz:PEVENT_RECORD EventRecord
+PEVENT_TRACE_BUFFER_CALLBACKA||s|u4:ULONG|pz:PEVENT_TRACE_LOGFILEA Logfile
+PEVENT_TRACE_BUFFER_CALLBACKW||s|u4:ULONG|pz:PEVENT_TRACE_LOGFILEW Logfile
+PEXCEPTION_FILTER||c|i4:LONG|pz:_EXCEPTION_POINTERS* ExceptionPointers|pv:PVOID EstablisherFrame
+PFE_EXPORT_FUNC||s|u4:DWORD|<{2*1}pu1:PBYTE pbData|pv:PVOID pvCallbackContext|u4:ULONG ulLength
+PFE_IMPORT_FUNC||s|u4:DWORD|>{*2*1}pu1:PBYTE pbData|pv:PVOID pvCallbackContext|&pu4:PULONG ulLength
+PFIBER_CALLOUT_ROUTINE||s|pv:LPVOID|pv:LPVOID lpParameter
+PFIBER_START_ROUTINE|LPFIBER_START_ROUTINE|s|v:void|pv:LPVOID lpFiberParameter
+PFINDFILEINPATHCALLBACK||s|b4:BOOL|pc1:PCSTR filename|pv:PVOID context
+PFINDFILEINPATHCALLBACKW||s|b4:BOOL|pw2:PCWSTR filename|pv:PVOID context
+PFIND_DEBUG_FILE_CALLBACK||s|b4:BOOL|h:HANDLE FileHandle|pc1:PCSTR FileName|pv:PVOID CallerData
+PFIND_DEBUG_FILE_CALLBACKW||s|b4:BOOL|h:HANDLE FileHandle|pw2:PCWSTR FileName|pv:PVOID CallerData
+PFIND_EXE_FILE_CALLBACK||s|b4:BOOL|h:HANDLE FileHandle|pc1:PCSTR FileName|pv:PVOID CallerData
+PFIND_EXE_FILE_CALLBACKW||s|b4:BOOL|h:HANDLE FileHandle|pw2:PCWSTR FileName|pv:PVOID CallerData
+PFLS_CALLBACK_FUNCTION||s|v:void|pv:PVOID lpFlsData
+PFNALLOC||c|pv:void*|u4:ULONG cb
+PFNCALLBACK||s|h:HDDEDATA|u4:UINT wType|u4:UINT wFmt|h:HCONV hConv|h:HSZ hsz1|h:HSZ hsz2|h:HDDEDATA hData|un:ULONG_PTR dwData1|un:ULONG_PTR dwData2
+PFNCANSHAREFOLDERW||s|i4:HRESULT|pw2:PCWSTR pszPath
+PFNCLOSE||c|i4:int|in:INT_PTR hf
+PFNDACOMPARE||s|i4:int|pv:void* p1|pv:void* p2|in:LPARAM lParam
+PFNDACOMPARECONST||s|i4:int|pv:const void* p1|pv:const void* p2|in:LPARAM lParam
+PFNDAENUMCALLBACK||s|i4:int|pv:void* p|pv:void* pData
+PFNDAENUMCALLBACKCONST||s|i4:int|pv:const void* p|pv:void* pData
+PFNDPAMERGE||s|pv:void*|u4:UINT uMsg|pv:void* pvDest|pv:void* pvSrc|in:LPARAM lParam
+PFNDPAMERGECONST||s|pv:void*|u4:UINT uMsg|pv:const void* pvDest|pv:const void* pvSrc|in:LPARAM lParam
+PFNDPASTREAM||s|i4:HRESULT|pz:DPASTREAMINFO* pinfo|pz:IStream* pstream|pv:void* pvInstData
+PFNFCIALLOC||c|pv:void*|u4:ULONG cb
+PFNFCICLOSE||c|i4:int|in:INT_PTR hf|pi4:int* err|pv:void* pv
+PFNFCIDELETE||c|i4:int|pc1:LPSTR pszFile|pi4:int* err|pv:void* pv
+PFNFCIFILEPLACED||c|i4:int|pz:PCCAB pccab|pc1:LPSTR pszFile|i4:long cbFile|b4:BOOL fContinuation|pv:void* pv
+PFNFCIFREE||c|v:void|pv:void* memory
+PFNFCIGETNEXTCABINET||c|b4:BOOL|pz:PCCAB pccab|u4:ULONG cbPrevCab|pv:void* pv
+PFNFCIGETOPENINFO||c|in:INT_PTR|pc1:LPSTR pszName|pu2:USHORT* pdate|pu2:USHORT* ptime|pu2:USHORT* pattribs|pi4:int* err|pv:void* pv
+PFNFCIGETTEMPFILE||c|b4:BOOL|>{1*1}pc1:char* pszTempName|i4:int cbTempName|pv:void* pv
+PFNFCIOPEN||c|in:INT_PTR|pc1:LPSTR pszFile|i4:int oflag|i4:int pmode|pi4:int* err|pv:void* pv
+PFNFCIREAD||c|u4:UINT|in:INT_PTR hf|pv:void* memory|u4:UINT cb|pi4:int* err|pv:void* pv
+PFNFCISEEK||c|i4:long|in:INT_PTR hf|i4:long dist|i4:int seektype|pi4:int* err|pv:void* pv
+PFNFCISTATUS||c|i4:long|u4:UINT typeStatus|u4:ULONG cb1|u4:ULONG cb2|pv:void* pv
+PFNFCIWRITE||c|u4:UINT|in:INT_PTR hf|pv:void* memory|u4:UINT cb|pi4:int* err|pv:void* pv
+PFNFDIDECRYPT||c|i4:int|pz:PFDIDECRYPT pfdid
+PFNFDINOTIFY||c|in:INT_PTR|i4:FDINOTIFICATIONTYPE fdint|pz:PFDINOTIFICATION pfdin
+PFNFREE||c|v:void|pv:void* pv
+PFNGENERATEGROUPPOLICY||c|u4:DWORD|u4:DWORD dwFlags|&pb4:BOOL* pbAbort|pw2:WCHAR* pwszSite|pz:PRSOP_TARGET pComputerTarget|pz:PRSOP_TARGET pUserTarget
+PFNLVCOMPARE||s|i4:int|in:LPARAM lParam|in:LPARAM a2|in:LPARAM a3
+PFNLVGROUPCOMPARE||s|i4:int|i4:int a1|i4:int a2|pv:void* a3
+PFNOPEN||c|in:INT_PTR|pc1:LPSTR pszFile|i4:int oflag|i4:int pmode
+PFNPROCESSGROUPPOLICY||c|u4:DWORD|u4:DWORD dwFlags|h:HANDLE hToken|h:HKEY hKeyRoot|pz:PGROUP_POLICY_OBJECT pDeletedGPOList|pz:PGROUP_POLICY_OBJECT pChangedGPOList|un:ASYNCCOMPLETIONHANDLE pHandle|&pb4:BOOL* pbAbort|pf:PFNSTATUSMESSAGECALLBACK pStatusCallback
+PFNPROCESSGROUPPOLICYEX||c|u4:DWORD|u4:DWORD dwFlags|h:HANDLE hToken|h:HKEY hKeyRoot|pz:PGROUP_POLICY_OBJECT pDeletedGPOList|pz:PGROUP_POLICY_OBJECT pChangedGPOList|un:ASYNCCOMPLETIONHANDLE pHandle|&pb4:BOOL* pbAbort|pf:PFNSTATUSMESSAGECALLBACK pStatusCallback|pz:IWbemServices* pWbemServices|>pi4:HRESULT* pRsopStatus
+PFNPROPSHEETCALLBACK||s|i4:int|h:HWND hWnd|u4:UINT uMsg|in:LPARAM lParam
+PFNRASFREEBUFFER||s|u4:DWORD|pu1:PBYTE pBufer
+PFNRASGETBUFFER||s|u4:DWORD|ppu1:PBYTE* ppBuffer|pu4:PDWORD pdwSize
+PFNRASRECEIVEBUFFER||s|u4:DWORD|h:HANDLE hPort|pu1:PBYTE pBuffer|pu4:PDWORD pdwSize|u4:DWORD dwTimeOut|h:HANDLE hEvent
+PFNRASRETRIEVEBUFFER||s|u4:DWORD|h:HANDLE hPort|pu1:PBYTE pBuffer|pu4:PDWORD pdwSize
+PFNRASSENDBUFFER||s|u4:DWORD|h:HANDLE hPort|pu1:PBYTE pBuffer|u4:DWORD dwSize
+PFNRASSETCOMMSETTINGS||s|u4:DWORD|h:HANDLE hPort|pz:tagRASCOMMSETTINGS* pRasCommSettings|pv:PVOID pvReserved
+PFNREAD||c|u4:UINT|in:INT_PTR hf|>{2*1}pv:void* pv|u4:UINT cb
+PFNSEEK||c|i4:long|in:INT_PTR hf|i4:long dist|i4:int seektype
+PFNSHOWSHAREFOLDERUIW||s|i4:HRESULT|h:HWND hwndParent|pw2:PCWSTR pszPath
+PFNSNMPEXTENSIONCLOSE||s|v:void
+PFNSNMPEXTENSIONINIT||s|b4:BOOL|u4:DWORD dwUpTimeReference|ph:HANDLE* phSubagentTrapEvent|pz:AsnObjectIdentifier* pFirstSupportedRegion
+PFNSNMPEXTENSIONINITEX||s|b4:BOOL|pz:AsnObjectIdentifier* pNextSupportedRegion
+PFNSNMPEXTENSIONMONITOR||s|b4:BOOL|pv:LPVOID pAgentMgmtData
+PFNSNMPEXTENSIONQUERY||s|b4:BOOL|u1:BYTE bPduType|pz:SnmpVarBindList* pVarBindList|pi4:AsnInteger32* pErrorStatus|pi4:AsnInteger32* pErrorIndex
+PFNSNMPEXTENSIONQUERYEX||s|b4:BOOL|u4:UINT nRequestType|u4:UINT nTransactionId|pz:SnmpVarBindList* pVarBindList|pz:AsnOctetString* pContextInfo|pi4:AsnInteger32* pErrorStatus|pi4:AsnInteger32* pErrorIndex
+PFNSNMPEXTENSIONTRAP||s|b4:BOOL|pz:AsnObjectIdentifier* pEnterpriseOid|pi4:AsnInteger32* pGenericTrapId|pi4:AsnInteger32* pSpecificTrapId|pu4:AsnTimeticks* pTimeStamp|pz:SnmpVarBindList* pVarBindList
+PFNSTATUSMESSAGECALLBACK||c|u4:DWORD|b4:BOOL bVerbose|pw2:LPWSTR lpMessage
+PFNTVCOMPARE||s|i4:int|in:LPARAM lParam1|in:LPARAM lParam2|in:LPARAM lParamSort
+PFNWRITE||c|u4:UINT|in:INT_PTR hf|<{2*1}pv:void* pv|u4:UINT cb
+PFN_ALLOCANDFILLDEFUSAGE||c|b4:BOOL|pc1:const char* pszUsageOID|pz:_CRYPT_PROVIDER_DEFUSAGE* psDefUsage
+PFN_AUTHENTICATION_CALLBACK||s|b4:BOOL|pv:LPVOID pvParam|pz:PBLUETOOTH_DEVICE_INFO pDevice
+PFN_AUTHENTICATION_CALLBACK_EX||s|b4:BOOL|pv:LPVOID pvParam|pz:PBLUETOOTH_AUTHENTICATION_CALLBACK_PARAMS pAuthCallbackParams
+PFN_AUTH_NOTIFY||s|u4:DWORD|un:DWORD_PTR a1|u4:DWORD dwTime|pv:LPVOID lpParameter
+PFN_BLUETOOTH_ENUM_ATTRIBUTES_CALLBACK||s|b4:BOOL|u4:ULONG uAttribId|<{2*1}pu1:LPBYTE pValueStream|u4:ULONG cbStreamSize|pv:LPVOID pvParam
+PFN_CANCEL_ASYNC_RETRIEVAL_FUNC||s|b4:BOOL|h:HCRYPTASYNC hAsyncRetrieve
+PFN_CDF_PARSE_ERROR_CALLBACK||s|v:void|u4:DWORD dwErrorArea|u4:DWORD dwLocalError|pw2:WCHAR* pwszLine
+PFN_CERT_CHAIN_FIND_BY_ISSUER_CALLBACK||s|b4:BOOL|pz:PCCERT_CONTEXT pCert|&pv:void* pvFindArg
+PFN_CERT_CREATE_CONTEXT_SORT_FUNC||s|b4:BOOL|u4:DWORD cbTotalEncoded|u4:DWORD cbRemainEncoded|u4:DWORD cEntry|&pv:void* pvSort
+PFN_CERT_DLL_OPEN_STORE_PROV_FUNC||s|b4:BOOL|pc1:LPCSTR lpszStoreProvider|u4:DWORD dwEncodingType|un:HCRYPTPROV_LEGACY hCryptProv|u4:DWORD dwFlags|pv:const void* pvPara|pv:HCERTSTORE hCertStore|&pz:PCERT_STORE_PROV_INFO pStoreProvInfo
+PFN_CERT_ENUM_PHYSICAL_STORE||s|b4:BOOL|pv:const void* pvSystemStore|u4:DWORD dwFlags|pw2:LPCWSTR pwszStoreName|pz:PCERT_PHYSICAL_STORE_INFO pStoreInfo|pv:void* pvReserved|&pv:void* pvArg
+PFN_CERT_ENUM_SYSTEM_STORE||s|b4:BOOL|pv:const void* pvSystemStore|u4:DWORD dwFlags|pz:PCERT_SYSTEM_STORE_INFO pStoreInfo|pv:void* pvReserved|&pv:void* pvArg
+PFN_CERT_ENUM_SYSTEM_STORE_LOCATION||s|b4:BOOL|pw2:LPCWSTR pwszStoreLocation|u4:DWORD dwFlags|pv:void* pvReserved|&pv:void* pvArg
+PFN_CERT_IS_WEAK_HASH||s|b4:BOOL|u4:DWORD dwHashUseType|pw2:LPCWSTR pwszCNGHashAlgid|u4:DWORD dwChainFlags|pz:PCCERT_CHAIN_CONTEXT pSignerChainContext|pz:LPFILETIME pTimeStamp|pw2:LPCWSTR pwszFileName
+PFN_CERT_SERVER_OCSP_RESPONSE_UPDATE_CALLBACK||s|v:void|pz:PCCERT_CHAIN_CONTEXT pChainContext|pz:PCCERT_SERVER_OCSP_RESPONSE_CONTEXT pServerOcspResponseContext|pz:PCCRL_CONTEXT pNewCrlContext|pz:PCCRL_CONTEXT pPrevCrlContext|&pv:PVOID pvArg|u4:DWORD dwWriteOcspFileError
+PFN_CERT_STORE_PROV_CLOSE||s|v:void|&pv:HCERTSTOREPROV hStoreProv|u4:DWORD dwFlags
+PFN_CERT_STORE_PROV_CONTROL||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|u4:DWORD dwFlags|u4:DWORD dwCtrlType|pv:const void* pvCtrlPara
+PFN_CERT_STORE_PROV_DELETE_CERT||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCERT_CONTEXT pCertContext|u4:DWORD dwFlags
+PFN_CERT_STORE_PROV_DELETE_CRL||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCRL_CONTEXT pCrlContext|u4:DWORD dwFlags
+PFN_CERT_STORE_PROV_DELETE_CTL||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCTL_CONTEXT pCtlContext|u4:DWORD dwFlags
+PFN_CERT_STORE_PROV_FIND_CERT||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCERT_STORE_PROV_FIND_INFO pFindInfo|pz:PCCERT_CONTEXT pPrevCertContext|u4:DWORD dwFlags|&ppv:void** ppvStoreProvFindInfo|ppz:PCCERT_CONTEXT* ppProvCertContext
+PFN_CERT_STORE_PROV_FIND_CRL||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCERT_STORE_PROV_FIND_INFO pFindInfo|pz:PCCRL_CONTEXT pPrevCrlContext|u4:DWORD dwFlags|&ppv:void** ppvStoreProvFindInfo|ppz:PCCRL_CONTEXT* ppProvCrlContext
+PFN_CERT_STORE_PROV_FIND_CTL||s|b4:BOOL|pv:HCERTSTOREPROV hStoreProv|pz:PCCERT_STORE_PROV_FIND_INFO pFindInfo|pz:PCCTL_CONTEXT pPrevCtlContext|u4:DWORD dwFlags|&ppv:void** ppvStoreProvFindInfo|ppz:PCCTL_CONTEXT* ppProvCtlContext
+PFN_CERT_STORE_PROV_FREE_FIND_CERT||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCERT_CONTEXT pCertContext|pv:void* pvStoreProvFindInfo|u4:DWORD dwFlags
+PFN_CERT_STORE_PROV_FREE_FIND_CRL||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCRL_CONTEXT pCrlContext|pv:void* pvStoreProvFindInfo|u4:DWORD dwFlags
+PFN_CERT_STORE_PROV_FREE_FIND_CTL||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCTL_CONTEXT pCtlContext|pv:void* pvStoreProvFindInfo|u4:DWORD dwFlags
+PFN_CERT_STORE_PROV_GET_CERT_PROPERTY||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCERT_CONTEXT pCertContext|u4:DWORD dwPropId|u4:DWORD dwFlags|>{*5*1}pv:void* pvData|&pu4:DWORD* pcbData
+PFN_CERT_STORE_PROV_GET_CRL_PROPERTY||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCRL_CONTEXT pCrlContext|u4:DWORD dwPropId|u4:DWORD dwFlags|>{*5*1}pv:void* pvData|&pu4:DWORD* pcbData
+PFN_CERT_STORE_PROV_GET_CTL_PROPERTY||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCTL_CONTEXT pCtlContext|u4:DWORD dwPropId|u4:DWORD dwFlags|>{*5*1}pv:void* pvData|&pu4:DWORD* pcbData
+PFN_CERT_STORE_PROV_READ_CERT||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCERT_CONTEXT pStoreCertContext|u4:DWORD dwFlags|ppz:PCCERT_CONTEXT* ppProvCertContext
+PFN_CERT_STORE_PROV_READ_CRL||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCRL_CONTEXT pStoreCrlContext|u4:DWORD dwFlags|ppz:PCCRL_CONTEXT* ppProvCrlContext
+PFN_CERT_STORE_PROV_READ_CTL||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCTL_CONTEXT pStoreCtlContext|u4:DWORD dwFlags|ppz:PCCTL_CONTEXT* ppProvCtlContext
+PFN_CERT_STORE_PROV_SET_CERT_PROPERTY||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCERT_CONTEXT pCertContext|u4:DWORD dwPropId|u4:DWORD dwFlags|pv:const void* pvData
+PFN_CERT_STORE_PROV_SET_CRL_PROPERTY||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCRL_CONTEXT pCrlContext|u4:DWORD dwPropId|u4:DWORD dwFlags|pv:const void* pvData
+PFN_CERT_STORE_PROV_SET_CTL_PROPERTY||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCTL_CONTEXT pCtlContext|u4:DWORD dwPropId|u4:DWORD dwFlags|pv:const void* pvData
+PFN_CERT_STORE_PROV_WRITE_CERT||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCERT_CONTEXT pCertContext|u4:DWORD dwFlags
+PFN_CERT_STORE_PROV_WRITE_CRL||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCRL_CONTEXT pCrlContext|u4:DWORD dwFlags
+PFN_CERT_STORE_PROV_WRITE_CTL||s|b4:BOOL|&pv:HCERTSTOREPROV hStoreProv|pz:PCCTL_CONTEXT pCtlContext|u4:DWORD dwFlags
+PFN_CMSG_ALLOC||s|pv:void*|un:size_t cb
+PFN_CMSG_CNG_IMPORT_CONTENT_ENCRYPT_KEY||s|b4:BOOL|&pz:PCMSG_CNG_CONTENT_DECRYPT_INFO pCNGContentDecryptInfo|u4:DWORD dwFlags|pv:void* pvReserved
+PFN_CMSG_CNG_IMPORT_KEY_AGREE||s|b4:BOOL|&pz:PCMSG_CNG_CONTENT_DECRYPT_INFO pCNGContentDecryptInfo|pz:PCMSG_CTRL_KEY_AGREE_DECRYPT_PARA pKeyAgreeDecryptPara|u4:DWORD dwFlags|pv:void* pvReserved
+PFN_CMSG_CNG_IMPORT_KEY_TRANS||s|b4:BOOL|&pz:PCMSG_CNG_CONTENT_DECRYPT_INFO pCNGContentDecryptInfo|pz:PCMSG_CTRL_KEY_TRANS_DECRYPT_PARA pKeyTransDecryptPara|u4:DWORD dwFlags|pv:void* pvReserved
+PFN_CMSG_EXPORT_ENCRYPT_KEY||s|b4:BOOL|un:HCRYPTPROV hCryptProv|un:HCRYPTKEY hEncryptKey|pz:PCERT_PUBLIC_KEY_INFO pPublicKeyInfo|>{*4*1}pu1:PBYTE pbData|&pu4:PDWORD pcbData
+PFN_CMSG_EXPORT_KEY_AGREE||s|b4:BOOL|pz:PCMSG_CONTENT_ENCRYPT_INFO pContentEncryptInfo|pz:PCMSG_KEY_AGREE_RECIPIENT_ENCODE_INFO pKeyAgreeEncodeInfo|&pz:PCMSG_KEY_AGREE_ENCRYPT_INFO pKeyAgreeEncryptInfo|u4:DWORD dwFlags|pv:void* pvReserved
+PFN_CMSG_EXPORT_KEY_TRANS||s|b4:BOOL|pz:PCMSG_CONTENT_ENCRYPT_INFO pContentEncryptInfo|pz:PCMSG_KEY_TRANS_RECIPIENT_ENCODE_INFO pKeyTransEncodeInfo|&pz:PCMSG_KEY_TRANS_ENCRYPT_INFO pKeyTransEncryptInfo|u4:DWORD dwFlags|pv:void* pvReserved
+PFN_CMSG_EXPORT_MAIL_LIST||s|b4:BOOL|pz:PCMSG_CONTENT_ENCRYPT_INFO pContentEncryptInfo|pz:PCMSG_MAIL_LIST_RECIPIENT_ENCODE_INFO pMailListEncodeInfo|&pz:PCMSG_MAIL_LIST_ENCRYPT_INFO pMailListEncryptInfo|u4:DWORD dwFlags|pv:void* pvReserved
+PFN_CMSG_FREE||s|v:void|&pv:void* pv
+PFN_CMSG_GEN_CONTENT_ENCRYPT_KEY||s|b4:BOOL|&pz:PCMSG_CONTENT_ENCRYPT_INFO pContentEncryptInfo|u4:DWORD dwFlags|pv:void* pvReserved
+PFN_CMSG_GEN_ENCRYPT_KEY||s|b4:BOOL|&pun:HCRYPTPROV* phCryptProv|pz:PCRYPT_ALGORITHM_IDENTIFIER paiEncrypt|pv:PVOID pvEncryptAuxInfo|pz:PCERT_PUBLIC_KEY_INFO pPublicKeyInfo|pf:PFN_CMSG_ALLOC pfnAlloc|>pun:HCRYPTKEY* phEncryptKey|ppu1:PBYTE* ppbEncryptParameters|>pu4:PDWORD pcbEncryptParameters
+PFN_CMSG_IMPORT_ENCRYPT_KEY||s|b4:BOOL|un:HCRYPTPROV hCryptProv|u4:DWORD dwKeySpec|pz:PCRYPT_ALGORITHM_IDENTIFIER paiEncrypt|pz:PCRYPT_ALGORITHM_IDENTIFIER paiPubKey|<{5*1}pu1:PBYTE pbEncodedKey|u4:DWORD cbEncodedKey|>pun:HCRYPTKEY* phEncryptKey
+PFN_CMSG_IMPORT_KEY_AGREE||s|b4:BOOL|pz:PCRYPT_ALGORITHM_IDENTIFIER pContentEncryptionAlgorithm|pz:PCMSG_CTRL_KEY_AGREE_DECRYPT_PARA pKeyAgreeDecryptPara|u4:DWORD dwFlags|pv:void* pvReserved|>pun:HCRYPTKEY* phContentEncryptKey
+PFN_CMSG_IMPORT_KEY_TRANS||s|b4:BOOL|pz:PCRYPT_ALGORITHM_IDENTIFIER pContentEncryptionAlgorithm|pz:PCMSG_CTRL_KEY_TRANS_DECRYPT_PARA pKeyTransDecryptPara|u4:DWORD dwFlags|pv:void* pvReserved|>pun:HCRYPTKEY* phContentEncryptKey
+PFN_CMSG_IMPORT_MAIL_LIST||s|b4:BOOL|pz:PCRYPT_ALGORITHM_IDENTIFIER pContentEncryptionAlgorithm|pz:PCMSG_CTRL_MAIL_LIST_DECRYPT_PARA pMailListDecryptPara|u4:DWORD dwFlags|pv:void* pvReserved|>pun:HCRYPTKEY* phContentEncryptKey
+PFN_CMSG_STREAM_OUTPUT||s|b4:BOOL|pv:const void* pvArg|<{2*1}pu1:BYTE* pbData|u4:DWORD cbData|b4:BOOL fFinal
+PFN_CPD_ADD_CERT||c|b4:BOOL|pz:_CRYPT_PROVIDER_DATA* pProvData|u4:DWORD idxSigner|b4:BOOL fCounterSigner|u4:DWORD idxCounterSigner|pz:PCCERT_CONTEXT pCert2Add
+PFN_CPD_ADD_PRIVDATA||c|b4:BOOL|pz:_CRYPT_PROVIDER_DATA* pProvData|pz:_CRYPT_PROVIDER_PRIVDATA* pPrivData2Add
+PFN_CPD_ADD_SGNR||c|b4:BOOL|pz:_CRYPT_PROVIDER_DATA* pProvData|b4:BOOL fCounterSigner|u4:DWORD idxSigner|pz:_CRYPT_PROVIDER_SGNR* pSgnr2Add
+PFN_CPD_ADD_STORE||c|b4:BOOL|pz:_CRYPT_PROVIDER_DATA* pProvData|pv:HCERTSTORE hStore2Add
+PFN_CPD_MEM_ALLOC||c|pv:void*|u4:DWORD cbSize
+PFN_CPD_MEM_FREE||c|v:void|pv:void* pvMem2Free
+PFN_CRYPT_ALLOC||s|pv:LPVOID|un:size_t cbSize
+PFN_CRYPT_ASYNC_PARAM_FREE_FUNC||s|v:void|pc1:LPSTR pszParamOid|pv:LPVOID pvParam
+PFN_CRYPT_ASYNC_RETRIEVAL_COMPLETION_FUNC||s|v:void|&pv:LPVOID pvCompletion|u4:DWORD dwCompletionCode|pc1:LPCSTR pszUrl|pc1:LPSTR pszObjectOid|pv:LPVOID pvObject
+PFN_CRYPT_CANCEL_RETRIEVAL||s|b4:BOOL|u4:DWORD dwFlags|&pv:void* pvArg
+PFN_CRYPT_ENUM_KEYID_PROP||s|b4:BOOL|pz:const CRYPT_HASH_BLOB* pKeyIdentifier|u4:DWORD dwFlags|pv:void* pvReserved|&pv:void* pvArg|u4:DWORD cProp|<{4*4}pu4:DWORD* rgdwPropId|ppv:void** rgpvData|<{4*4}pu4:DWORD* rgcbData
+PFN_CRYPT_ENUM_OID_FUNC||s|b4:BOOL|u4:DWORD dwEncodingType|pc1:LPCSTR pszFuncName|pc1:LPCSTR pszOID|u4:DWORD cValue|<{3*4}pu4:const DWORD* rgdwValueType|ppw2:const LPCWSTR* rgpwszValueName|ppu1:const BYTE** rgpbValueData|<{3*4}pu4:const DWORD* rgcbValueData|&pv:void* pvArg
+PFN_CRYPT_ENUM_OID_INFO||s|b4:BOOL|pz:PCCRYPT_OID_INFO pInfo|&pv:void* pvArg
+PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_EX2_FUNC||s|b4:BOOL|un:NCRYPT_KEY_HANDLE hNCryptKey|u4:DWORD dwCertEncodingType|pc1:LPSTR pszPublicKeyObjId|u4:DWORD dwFlags|pv:void* pvAuxInfo|>{*6*1}pz:PCERT_PUBLIC_KEY_INFO pInfo|&pu4:DWORD* pcbInfo
+PFN_CRYPT_EXPORT_PUBLIC_KEY_INFO_FROM_BCRYPT_HANDLE_FUNC||s|b4:BOOL|pv:BCRYPT_KEY_HANDLE hBCryptKey|u4:DWORD dwCertEncodingType|pc1:LPSTR pszPublicKeyObjId|u4:DWORD dwFlags|pv:void* pvAuxInfo|>{*6*1}pz:PCERT_PUBLIC_KEY_INFO pInfo|&pu4:DWORD* pcbInfo
+PFN_CRYPT_EXTRACT_ENCODED_SIGNATURE_PARAMETERS_FUNC||s|b4:BOOL|u4:DWORD dwCertEncodingType|pz:PCRYPT_ALGORITHM_IDENTIFIER pSignatureAlgorithm|ppv:void** ppvDecodedSignPara|ppw2:LPWSTR* ppwszCNGHashAlgid
+PFN_CRYPT_FREE||s|v:void|pv:LPVOID pv
+PFN_CRYPT_GET_SIGNER_CERTIFICATE||s|pz:PCCERT_CONTEXT|&pv:void* pvGetArg|u4:DWORD dwCertEncodingType|pz:PCERT_INFO pSignerId|pv:HCERTSTORE hMsgCertStore
+PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH||s|b4:BOOL|pv:LPVOID pContext|ppz:PCERT_NAME_BLOB* rgIdentifierOrNameList|u4:DWORD dwIdentifierOrNameListCount
+PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE||s|v:void|pv:LPVOID pPluginContext|pu1:PBYTE pbData
+PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_IDENTIFIER||s|v:void|pv:LPVOID pPluginContext|pz:PCRYPT_DATA_BLOB pIdentifier
+PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FREE_PASSWORD||s|v:void|pv:LPVOID pPluginContext|pw2:PCWSTR pwszPassword
+PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_GET||s|b4:BOOL|pv:LPVOID pPluginContext|pz:PCRYPT_DATA_BLOB pIdentifier|u4:DWORD dwNameType|pz:PCERT_NAME_BLOB pNameBlob|ppu1:PBYTE* ppbContent|>pu4:DWORD* pcbContent|ppw2:PCWSTR* ppwszPassword|ppz:PCRYPT_DATA_BLOB* ppIdentifier
+PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_INITIALIZE||s|b4:BOOL|pf:PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_FLUSH pfnFlush|pv:LPVOID pContext|>pu4:DWORD* pdwExpectedObjectCount|ppz:PCRYPT_OBJECT_LOCATOR_PROVIDER_TABLE* ppFuncTable|ppv:void** ppPluginContext
+PFN_CRYPT_OBJECT_LOCATOR_PROVIDER_RELEASE||s|v:void|u4:DWORD dwReason|pv:LPVOID pPluginContext
+PFN_CRYPT_SIGN_AND_ENCODE_HASH_FUNC||s|b4:BOOL|un:NCRYPT_KEY_HANDLE hKey|u4:DWORD dwCertEncodingType|pz:PCRYPT_ALGORITHM_IDENTIFIER pSignatureAlgorithm|pv:void* pvDecodedSignPara|pw2:LPCWSTR pwszCNGPubKeyAlgid|pw2:LPCWSTR pwszCNGHashAlgid|<{7*1}pu1:BYTE* pbComputedHash|u4:DWORD cbComputedHash|>{*9*1}pu1:BYTE* pbSignature|&pu4:DWORD* pcbSignature
+PFN_CRYPT_VERIFY_ENCODED_SIGNATURE_FUNC||s|b4:BOOL|u4:DWORD dwCertEncodingType|pz:PCERT_PUBLIC_KEY_INFO pPubKeyInfo|pz:PCRYPT_ALGORITHM_IDENTIFIER pSignatureAlgorithm|pv:void* pvDecodedSignPara|pw2:LPCWSTR pwszCNGPubKeyAlgid|pw2:LPCWSTR pwszCNGHashAlgid|<{7*1}pu1:BYTE* pbComputedHash|u4:DWORD cbComputedHash|<{9*1}pu1:BYTE* pbSignature|u4:DWORD cbSignature
+PFN_D3D10_CREATE_DEVICE1||s|i4:HRESULT|pz:IDXGIAdapter* a1|i4:D3D10_DRIVER_TYPE a2|h:HMODULE hModule|u4:UINT uMsg|i4:D3D10_FEATURE_LEVEL1 a5|u4:UINT a6|ppz:ID3D10Device1** a7
+PFN_D3D10_CREATE_DEVICE_AND_SWAP_CHAIN1||s|i4:HRESULT|pz:IDXGIAdapter* a1|i4:D3D10_DRIVER_TYPE a2|h:HMODULE hModule|u4:UINT uMsg|i4:D3D10_FEATURE_LEVEL1 a5|u4:UINT a6|pz:DXGI_SWAP_CHAIN_DESC* a7|ppz:IDXGISwapChain** a8|ppz:ID3D10Device1** a9
+PFN_D3D11_CREATE_DEVICE||s|i4:HRESULT|pz:IDXGIAdapter* a1|i4:D3D_DRIVER_TYPE a2|h:HMODULE hModule|u4:UINT uMsg|<{5*4}pi4:const D3D_FEATURE_LEVEL* a5|u4:UINT FeatureLevels|u4:UINT a7|ppz:ID3D11Device** a8|>pi4:D3D_FEATURE_LEVEL* a9|ppz:ID3D11DeviceContext** a10
+PFN_D3D11_CREATE_DEVICE_AND_SWAP_CHAIN||s|i4:HRESULT|pz:IDXGIAdapter* a1|i4:D3D_DRIVER_TYPE a2|h:HMODULE hModule|u4:UINT uMsg|<{5*4}pi4:const D3D_FEATURE_LEVEL* a5|u4:UINT FeatureLevels|u4:UINT a7|pz:const DXGI_SWAP_CHAIN_DESC* a8|ppz:IDXGISwapChain** a9|ppz:ID3D11Device** a10|>pi4:D3D_FEATURE_LEVEL* a11|ppz:ID3D11DeviceContext** a12
+PFN_D3D12_CREATE_DEVICE||s|i4:HRESULT|pz:IUnknown* a1|i4:D3D_FEATURE_LEVEL a2|pz:const IID* a3|ppv:void** a4
+PFN_D3D12_CREATE_ROOT_SIGNATURE_DESERIALIZER||s|i4:HRESULT|<{1*1}pv:LPCVOID pSrcData|un:SIZE_T SrcDataSizeInBytes|pz:const IID* pRootSignatureDeserializerInterface|>ppv:void** ppRootSignatureDeserializer
+PFN_D3D12_CREATE_VERSIONED_ROOT_SIGNATURE_DESERIALIZER||s|i4:HRESULT|<{1*1}pv:LPCVOID pSrcData|un:SIZE_T SrcDataSizeInBytes|pz:const IID* pRootSignatureDeserializerInterface|>ppv:void** ppRootSignatureDeserializer
+PFN_D3D12_CREATE_VERSIONED_ROOT_SIGNATURE_DESERIALIZER_FROM_SUBOBJECT_IN_LIBRARY||s|i4:HRESULT|<{1*1}pv:LPCVOID pSrcData|un:SIZE_T SrcDataSizeInBytes|pw2:LPCWSTR RootSignatureSubobjectName|pz:const IID* pRootSignatureDeserializerInterface|>ppv:void** ppRootSignatureDeserializer
+PFN_D3D12_GET_DEBUG_INTERFACE||s|i4:HRESULT|pz:const IID* a1|ppv:void** a2
+PFN_D3D12_GET_INTERFACE||s|i4:HRESULT|pz:const IID* a1|pz:const IID* a2|ppv:void** a3
+PFN_D3D12_SERIALIZE_ROOT_SIGNATURE||s|i4:HRESULT|pz:const D3D12_ROOT_SIGNATURE_DESC* pRootSignature|i4:D3D_ROOT_SIGNATURE_VERSION Version|>ppz:ID3DBlob** ppBlob|ppz:ID3DBlob** ppErrorBlob
+PFN_D3D12_SERIALIZE_VERSIONED_ROOT_SIGNATURE||s|i4:HRESULT|pz:const D3D12_VERSIONED_ROOT_SIGNATURE_DESC* pRootSignature|>ppz:ID3DBlob** ppBlob|ppz:ID3DBlob** ppErrorBlob
+PFN_DESTRUCTION_CALLBACK||s|v:void|pv:void* pData
+PFN_DEVICE_CALLBACK||s|b4:BOOL|pv:LPVOID pvParam|pz:const BLUETOOTH_DEVICE_INFO_STRUCT* pDevice
+PFN_DIAL_HANDLER||s|u4:DWORD|h:HWND hWnd|pc1:LPCSTR a2|u4:DWORD dwTime|pu4:LPDWORD a4
+PFN_EXPORT_PRIV_KEY_FUNC||s|b4:BOOL|un:HCRYPTPROV hCryptProv|u4:DWORD dwKeySpec|pc1:LPSTR pszPrivateKeyObjId|u4:DWORD dwFlags|pv:void* pvAuxInfo|>{*6*1}pz:CRYPT_PRIVATE_KEY_INFO* pPrivateKeyInfo|&pu4:DWORD* pcbPrivateKeyInfo
+PFN_FREEDEFUSAGE||c|b4:BOOL|pc1:const char* pszUsageOID|pz:_CRYPT_PROVIDER_DEFUSAGE* psDefUsage
+PFN_FREE_ENCODED_OBJECT_FUNC||s|v:void|pc1:LPCSTR pszObjectOid|&pz:PCRYPT_BLOB_ARRAY pObject|&pv:LPVOID pvFreeContext
+PFN_IMPORT_PRIV_KEY_FUNC||s|b4:BOOL|un:HCRYPTPROV hCryptProv|pz:CRYPT_PRIVATE_KEY_INFO* pPrivateKeyInfo|u4:DWORD dwFlags|pv:void* pvAuxInfo
+PFN_IMPORT_PUBLIC_KEY_INFO_EX2_FUNC||s|b4:BOOL|u4:DWORD dwCertEncodingType|pz:PCERT_PUBLIC_KEY_INFO pInfo|u4:DWORD dwFlags|pv:void* pvAuxInfo|>ppv:BCRYPT_KEY_HANDLE* phKey
+PFN_NCRYPT_ALLOC||s|pv:LPVOID|un:SIZE_T cbSize
+PFN_NCRYPT_FREE||s|v:void|pv:LPVOID pv
+PFN_PROVIDER_CERTCHKPOLICY_CALL||c|b4:BOOL|pz:_CRYPT_PROVIDER_DATA* pProvData|u4:DWORD idxSigner|b4:BOOL fCounterSignerChain|u4:DWORD idxCounterSigner
+PFN_PROVIDER_CERTTRUST_CALL||c|i4:HRESULT|&pz:_CRYPT_PROVIDER_DATA* pProvData
+PFN_PROVIDER_CLEANUP_CALL||c|i4:HRESULT|&pz:_CRYPT_PROVIDER_DATA* pProvData
+PFN_PROVIDER_FINALPOLICY_CALL||c|i4:HRESULT|&pz:_CRYPT_PROVIDER_DATA* pProvData
+PFN_PROVIDER_INIT_CALL||c|i4:HRESULT|&pz:_CRYPT_PROVIDER_DATA* pProvData
+PFN_PROVIDER_OBJTRUST_CALL||c|i4:HRESULT|&pz:_CRYPT_PROVIDER_DATA* pProvData
+PFN_PROVIDER_SIGTRUST_CALL||c|i4:HRESULT|&pz:_CRYPT_PROVIDER_DATA* pProvData
+PFN_PROVIDER_TESTFINALPOLICY_CALL||c|i4:HRESULT|&pz:_CRYPT_PROVIDER_DATA* pProvData
+PFN_PROVUI_CALL||c|b4:BOOL|h:HWND hWndSecurityDialog|pz:_CRYPT_PROVIDER_DATA* pProvData
+PFN_SC_NOTIFY_CALLBACK||s|v:void|pv:PVOID pParameter
+PFN_WTD_GENERIC_CHAIN_POLICY_CALLBACK||s|i4:HRESULT|pz:PCRYPT_PROVIDER_DATA pProvData|u4:DWORD dwStepError|u4:DWORD dwRegPolicySettings|u4:DWORD cSigner|ppz:PWTD_GENERIC_CHAIN_POLICY_SIGNER_INFO* rgpSigner|pv:void* pvPolicyArg
+PFTASKDIALOGCALLBACK||s|i4:HRESULT|h:HWND hwnd|u4:UINT msg|un:WPARAM wParam|in:LPARAM lParam|in:LONG_PTR lpRefData
+PFUNCTION_TABLE_ACCESS_ROUTINE64||s|pv:PVOID|h:HANDLE ahProcess|u8:DWORD64 AddrBase
+PGET_MODULE_BASE_ROUTINE64||s|u8:DWORD64|h:HANDLE hProcess|u8:DWORD64 Address
+PGET_MODULE_HANDLE_EXA||s|b4:BOOL|u4:DWORD dwFlags|pc1:LPCSTR lpModuleName|ph:HMODULE* phModule
+PGET_MODULE_HANDLE_EXW||s|b4:BOOL|u4:DWORD dwFlags|pw2:LPCWSTR lpModuleName|ph:HMODULE* phModule
+PGET_SYSTEM_WOW64_DIRECTORY_A||s|u4:UINT|>{1*1}pc1:LPSTR lpBuffer|u4:UINT uSize
+PGET_SYSTEM_WOW64_DIRECTORY_W||s|u4:UINT|>{1*2}pw2:LPWSTR lpBuffer|u4:UINT uSize
+PGET_TARGET_ATTRIBUTE_VALUE64||s|b4:BOOL|h:HANDLE hProcess|u4:DWORD Attribute|u8:DWORD64 AttributeData|>pu8:DWORD64* AttributeValue
+PHANDLER_ROUTINE||s|b4:BOOL|u4:DWORD CtrlType
+PIMAGE_TLS_CALLBACK||s|v:void|pv:PVOID DllHandle|u4:DWORD Reason|pv:PVOID Reserved
+PINIT_ONCE_FN||s|b4:BOOL|&pz:PINIT_ONCE InitOnce|&pv:PVOID Parameter|ppv:PVOID* Context
+PIO_APC_ROUTINE||s|v:void|pv:PVOID ApcContext|pz:PIO_STATUS_BLOCK IoStatusBlock|u4:ULONG Reserved
+PIO_IRP_EXT_PROCESS_TRACKED_OFFSET_CALLBACK||c|v:void|pz:_IO_IRP_EXT_TRACK_OFFSET_HEADER* SourceContext|&pz:_IO_IRP_EXT_TRACK_OFFSET_HEADER* TargetContext|i8:LONGLONG RelativeOffset
+PIPFORWARD_CHANGE_CALLBACK||s|v:void|pv:PVOID CallerContext|pz:PMIB_IPFORWARD_ROW2 Row|i4:MIB_NOTIFICATION_TYPE NotificationType
+PIPINTERFACE_CHANGE_CALLBACK||s|v:void|pv:PVOID CallerContext|pz:PMIB_IPINTERFACE_ROW Row|i4:MIB_NOTIFICATION_TYPE NotificationType
+PMPRADMINACCEPTNEWCONNECTION||s|b4:BOOL|pz:RAS_CONNECTION_0* a1|pz:RAS_CONNECTION_1* a2
+PMPRADMINACCEPTNEWCONNECTION2||s|b4:BOOL|pz:RAS_CONNECTION_0* a1|pz:RAS_CONNECTION_1* a2|pz:RAS_CONNECTION_2* a3
+PMPRADMINACCEPTNEWCONNECTION3||s|b4:BOOL|pz:RAS_CONNECTION_0* a1|pz:RAS_CONNECTION_1* a2|pz:RAS_CONNECTION_2* a3|pz:RAS_CONNECTION_3* a4
+PMPRADMINACCEPTNEWCONNECTIONEX||s|b4:BOOL|pz:RAS_CONNECTION_EX* a1
+PMPRADMINACCEPTNEWLINK||s|b4:BOOL|pz:RAS_PORT_0* a1|pz:RAS_PORT_1* a2
+PMPRADMINACCEPTREAUTHENTICATION||s|b4:BOOL|pz:RAS_CONNECTION_0* a1|pz:RAS_CONNECTION_1* a2|pz:RAS_CONNECTION_2* a3|pz:RAS_CONNECTION_3* a4
+PMPRADMINACCEPTREAUTHENTICATIONEX||s|b4:BOOL|pz:RAS_CONNECTION_EX* a1
+PMPRADMINACCEPTTUNNELENDPOINTCHANGEEX||s|b4:BOOL|pz:RAS_CONNECTION_EX* a1
+PMPRADMINCONNECTIONHANGUPNOTIFICATION||s|v:void|pz:RAS_CONNECTION_0* a1|pz:RAS_CONNECTION_1* a2
+PMPRADMINCONNECTIONHANGUPNOTIFICATION2||s|v:void|pz:RAS_CONNECTION_0* a1|pz:RAS_CONNECTION_1* a2|pz:RAS_CONNECTION_2* a3
+PMPRADMINCONNECTIONHANGUPNOTIFICATION3||s|v:void|pz:RAS_CONNECTION_0* a1|pz:RAS_CONNECTION_1* a2|pz:RAS_CONNECTION_2* a3|z:RAS_CONNECTION_3 a4
+PMPRADMINCONNECTIONHANGUPNOTIFICATIONEX||s|v:void|pz:RAS_CONNECTION_EX* a1
+PMPRADMINGETIPADDRESSFORUSER||s|u4:DWORD|pw2:WCHAR* a1|pw2:WCHAR* a2|pu4:DWORD* a3|pb4:BOOL* a4
+PMPRADMINGETIPV6ADDRESSFORUSER||s|u4:DWORD|pw2:WCHAR* a1|pw2:WCHAR* a2|pz:IN6_ADDR* a3|pb4:BOOL* a4
+PMPRADMINLINKHANGUPNOTIFICATION||s|v:void|pz:RAS_PORT_0* a1|pz:RAS_PORT_1* a2
+PMPRADMINRASVALIDATEPREAUTHENTICATEDCONNECTIONEX||s|u4:DWORD|pz:AUTH_VALIDATION_EX* a1
+PMPRADMINRELEASEIPADRESS||s|v:void|pw2:WCHAR* a1|pw2:WCHAR* a2|pu4:DWORD* a3
+PMPRADMINRELEASEIPV6ADDRESSFORUSER||s|v:void|pw2:WCHAR* a1|pw2:WCHAR* a2|pz:IN6_ADDR* a3
+PMPRADMINTERMINATEDLL||s|u4:DWORD
+PM_CLOSE_PROC||s|u4:DWORD
+PM_COLLECT_PROC||s|u4:DWORD|pw2:LPWSTR pValueName|&ppv:void** ppData|&pu4:DWORD* pcbTotalBytes|>pu4:DWORD* pNumObjectTypes
+PM_OPEN_PROC||s|u4:DWORD|pw2:LPWSTR pContext
+PNETWORK_CONNECTIVITY_HINT_CHANGE_CALLBACK||s|v:void|pv:PVOID CallerContext|z:NL_NETWORK_CONNECTIVITY_HINT ConnectivityHint
+PPS_POST_PROCESS_INIT_ROUTINE||s|v:void
+PQUERYACTCTXW_FUNC||s|b4:BOOL|u4:DWORD dwFlags|h:HANDLE hActCtx|pv:PVOID pvSubInstance|u4:ULONG ulInfoClass|>{5*1}pv:PVOID pvBuffer|un:SIZE_T cbBuffer|>pun:SIZE_T* pcbWrittenOrRequired
+PREAD_PROCESS_MEMORY_ROUTINE64||s|b4:BOOL|h:HANDLE hProcess|u8:DWORD64 qwBaseAddress|>{3*1}pv:PVOID lpBuffer|u4:DWORD nSize|>pu4:LPDWORD lpNumberOfBytesRead
+PREGISTERCLASSNAMEW||s|b1:BOOLEAN|pw2:LPCWSTR a1
+PROC||s|in:INT_PTR
+PROPENUMPROCA||s|b4:BOOL|h:HWND hWnd|pc1:LPCSTR a2|h:HANDLE a3
+PROPENUMPROCEXA||s|b4:BOOL|h:HWND hWnd|pc1:LPSTR a2|h:HANDLE a3|un:ULONG_PTR a4
+PROPENUMPROCEXW|PROPENUMPROCEX|s|b4:BOOL|h:HWND hWnd|pw2:LPWSTR a2|h:HANDLE a3|un:ULONG_PTR a4
+PROPENUMPROCW|PROPENUMPROC|s|b4:BOOL|h:HWND hWnd|pw2:LPCWSTR a2|h:HANDLE a3
+PRPC_RUNDOWN||s|v:void|pv:void* AssociationContext
+PSECURE_MEMORY_CACHE_CALLBACK||s|b1:BOOLEAN|<{1*1}pv:PVOID Addr|un:SIZE_T Range
+PSP_DETSIG_CMPPROC||s|u4:DWORD|pv:HDEVINFO DeviceInfoSet|pz:PSP_DEVINFO_DATA NewDeviceData|pz:PSP_DEVINFO_DATA ExistingDeviceData|pv:PVOID CompareContext
+PSP_FILE_CALLBACK_A||s|u4:UINT|pv:PVOID Context|u4:UINT Notification|un:UINT_PTR Param1|un:UINT_PTR Param2
+PSP_FILE_CALLBACK_W||s|u4:UINT|pv:PVOID Context|u4:UINT Notification|un:UINT_PTR Param1|un:UINT_PTR Param2
+PSTABLE_UNICAST_IPADDRESS_TABLE_CALLBACK||s|v:void|pv:PVOID CallerContext|pz:PMIB_UNICASTIPADDRESS_TABLE AddressTable
+PSYMBOLSERVERBYINDEXPROC||s|b4:BOOL|pc1:PCSTR a1|pc1:PCSTR a2|pc1:PCSTR a3|pc1:PSTR a4
+PSYMBOLSERVERBYINDEXPROCA||s|b4:BOOL|pc1:PCSTR a1|pc1:PCSTR a2|pc1:PCSTR a3|pc1:PSTR a4
+PSYMBOLSERVERBYINDEXPROCW||s|b4:BOOL|pw2:PCWSTR a1|pw2:PCWSTR a2|pw2:PCWSTR a3|pw2:PWSTR a4
+PSYMBOLSERVERCALLBACKPROC||s|b4:BOOL|un:UINT_PTR action|u8:ULONG64 data|u8:ULONG64 context
+PSYMBOLSERVERCLOSEPROC||s|b4:BOOL
+PSYMBOLSERVERDELTANAME||s|b4:BOOL|pc1:PCSTR a1|pv:PVOID lpParameter|u4:DWORD dwTime|u4:DWORD a4|pv:PVOID a5|u4:DWORD a6|u4:DWORD a7|pc1:PSTR a8|un:size_t a9
+PSYMBOLSERVERDELTANAMEW||s|b4:BOOL|pw2:PCWSTR a1|pv:PVOID lpParameter|u4:DWORD dwTime|u4:DWORD a4|pv:PVOID a5|u4:DWORD a6|u4:DWORD a7|pw2:PWSTR a8|un:size_t a9
+PSYMBOLSERVERGETINDEXSTRING||s|b4:BOOL|pv:PVOID lpParameter|u4:DWORD dwTime|u4:DWORD a3|pc1:PSTR a4|un:size_t a5
+PSYMBOLSERVERGETINDEXSTRINGW||s|b4:BOOL|pv:PVOID lpParameter|u4:DWORD dwTime|u4:DWORD a3|pw2:PWSTR a4|un:size_t a5
+PSYMBOLSERVERGETOPTIONDATAPROC||s|b4:BOOL|un:UINT_PTR idEvent|pu8:PULONG64 a2
+PSYMBOLSERVERGETOPTIONSPROC||s|un:UINT_PTR
+PSYMBOLSERVERGETSUPPLEMENT||s|b4:BOOL|pc1:PCSTR a1|pc1:PCSTR a2|pc1:PCSTR a3|pc1:PSTR a4|un:size_t a5
+PSYMBOLSERVERGETSUPPLEMENTW||s|b4:BOOL|pw2:PCWSTR a1|pw2:PCWSTR a2|pw2:PCWSTR a3|pw2:PWSTR a4|un:size_t a5
+PSYMBOLSERVERGETVERSION||s|b4:BOOL|pz:LPAPI_VERSION a1
+PSYMBOLSERVERISSTORE||s|b4:BOOL|pc1:PCSTR a1
+PSYMBOLSERVERISSTOREW||s|b4:BOOL|pw2:PCWSTR a1
+PSYMBOLSERVERMESSAGEPROC||s|b4:BOOL|un:UINT_PTR action|u8:ULONG64 data|u8:ULONG64 context
+PSYMBOLSERVEROPENPROC||s|b4:BOOL
+PSYMBOLSERVERPINGPROC||s|b4:BOOL|pc1:PCSTR a1
+PSYMBOLSERVERPINGPROCA||s|b4:BOOL|pc1:PCSTR a1
+PSYMBOLSERVERPINGPROCW||s|b4:BOOL|pw2:PCWSTR a1
+PSYMBOLSERVERPINGPROCWEX||s|b4:BOOL|pw2:PCWSTR a1
+PSYMBOLSERVERPROC||s|b4:BOOL|pc1:PCSTR a1|pc1:PCSTR a2|pv:PVOID lpParameter|u4:DWORD dwTime|u4:DWORD a5|pc1:PSTR a6
+PSYMBOLSERVERPROCA||s|b4:BOOL|pc1:PCSTR a1|pc1:PCSTR a2|pv:PVOID lpParameter|u4:DWORD dwTime|u4:DWORD a5|pc1:PSTR a6
+PSYMBOLSERVERPROCW||s|b4:BOOL|pw2:PCWSTR a1|pw2:PCWSTR a2|pv:PVOID lpParameter|u4:DWORD dwTime|u4:DWORD a5|pw2:PWSTR a6
+PSYMBOLSERVERSETHTTPAUTHHEADER||s|b4:BOOL|pw2:PCWSTR pszAuthHeader
+PSYMBOLSERVERSETOPTIONSPROC||s|b4:BOOL|un:UINT_PTR idEvent|u8:ULONG64 a2
+PSYMBOLSERVERSETOPTIONSWPROC||s|b4:BOOL|un:UINT_PTR idEvent|u8:ULONG64 a2
+PSYMBOLSERVERSTOREFILE||s|b4:BOOL|pc1:PCSTR a1|pc1:PCSTR a2|pv:PVOID lpParameter|u4:DWORD dwTime|u4:DWORD a5|pc1:PSTR a6|un:size_t a7|u4:DWORD a8
+PSYMBOLSERVERSTOREFILEW||s|b4:BOOL|pw2:PCWSTR a1|pw2:PCWSTR a2|pv:PVOID lpParameter|u4:DWORD dwTime|u4:DWORD a5|pw2:PWSTR a6|un:size_t a7|u4:DWORD a8
+PSYMBOLSERVERSTORESUPPLEMENT||s|b4:BOOL|pc1:PCSTR a1|pc1:PCSTR a2|pc1:PCSTR a3|pc1:PSTR a4|un:size_t a5|u4:DWORD dwTime
+PSYMBOLSERVERSTORESUPPLEMENTW||s|b4:BOOL|pw2:PCWSTR a1|pw2:PCWSTR a2|pw2:PCWSTR a3|pw2:PWSTR a4|un:size_t a5|u4:DWORD dwTime
+PSYMBOLSERVERVERSION||s|u4:DWORD
+PSYMBOLSERVERWEXPROC||s|b4:BOOL|pw2:PCWSTR a1|pw2:PCWSTR a2|pv:PVOID lpParameter|u4:DWORD dwTime|u4:DWORD a5|pw2:PWSTR a6|pz:PSYMSRV_EXTENDED_OUTPUT_DATA a7
+PSYMBOL_FUNCENTRY_CALLBACK||s|pv:PVOID|h:HANDLE hProcess|u4:DWORD AddrBase|pv:PVOID UserContext
+PSYMBOL_FUNCENTRY_CALLBACK64||s|pv:PVOID|h:HANDLE hProcess|u8:ULONG64 AddrBase|u8:ULONG64 UserContext
+PSYMBOL_REGISTERED_CALLBACK64||s|b4:BOOL|h:HANDLE hProcess|u4:ULONG ActionCode|u8:ULONG64 CallbackData|u8:ULONG64 UserContext
+PSYM_ENUMERATESYMBOLS_CALLBACK||s|b4:BOOL|pz:PSYMBOL_INFO pSymInfo|u4:ULONG SymbolSize|pv:PVOID UserContext
+PSYM_ENUMERATESYMBOLS_CALLBACKW||s|b4:BOOL|pz:PSYMBOL_INFOW pSymInfo|u4:ULONG SymbolSize|pv:PVOID UserContext
+PSYM_ENUMLINES_CALLBACK||s|b4:BOOL|pz:PSRCCODEINFO LineInfo|pv:PVOID UserContext
+PSYM_ENUMLINES_CALLBACKW||s|b4:BOOL|pz:PSRCCODEINFOW LineInfo|pv:PVOID UserContext
+PSYM_ENUMMODULES_CALLBACK64||s|b4:BOOL|pc1:PCSTR ModuleName|u8:DWORD64 BaseOfDll|pv:PVOID UserContext
+PSYM_ENUMMODULES_CALLBACKW64||s|b4:BOOL|pw2:PCWSTR ModuleName|u8:DWORD64 BaseOfDll|pv:PVOID UserContext
+PSYM_ENUMPROCESSES_CALLBACK||s|b4:BOOL|h:HANDLE hProcess|pv:PVOID UserContext
+PSYM_ENUMSOURCEFILES_CALLBACK||s|b4:BOOL|pz:PSOURCEFILE pSourceFile|pv:PVOID UserContext
+PSYM_ENUMSOURCEFILES_CALLBACKW||s|b4:BOOL|pz:PSOURCEFILEW pSourceFile|pv:PVOID UserContext
+PSYM_ENUMSYMBOLS_CALLBACK64||s|b4:BOOL|pc1:PCSTR SymbolName|u8:DWORD64 SymbolAddress|u4:ULONG SymbolSize|pv:PVOID UserContext
+PSYM_ENUMSYMBOLS_CALLBACK64W||s|b4:BOOL|pw2:PCWSTR SymbolName|u8:DWORD64 SymbolAddress|u4:ULONG SymbolSize|pv:PVOID UserContext
+PTEREDO_PORT_CHANGE_CALLBACK||s|v:void|pv:PVOID CallerContext|u2:USHORT Port|i4:MIB_NOTIFICATION_TYPE NotificationType
+PTERMINATION_HANDLER||c|v:void|b1:BOOLEAN _abnormal_termination|pv:PVOID EstablisherFrame
+PTHREAD_START_ROUTINE|LPTHREAD_START_ROUTINE|s|u4:DWORD|pv:LPVOID lpThreadParameter
+PTIMERAPCROUTINE||s|v:void|pv:LPVOID lpArgToCompletionRoutine|u4:DWORD dwTimerLowValue|u4:DWORD dwTimerHighValue
+PTOP_LEVEL_EXCEPTION_FILTER|LPTOP_LEVEL_EXCEPTION_FILTER|s|i4:LONG|pz:_EXCEPTION_POINTERS* ExceptionInfo
+PTP_WIN32_IO_CALLBACK||s|v:void|&pz:PTP_CALLBACK_INSTANCE Instance|&pv:PVOID Context|&pv:PVOID Overlapped|u4:ULONG IoResult|un:ULONG_PTR NumberOfBytesTransferred|&pz:PTP_IO Io
+PTRANSLATE_ADDRESS_ROUTINE64||s|u8:DWORD64|h:HANDLE hProcess|h:HANDLE hThread|pz:LPADDRESS64 lpaddr
+PUNICAST_IPADDRESS_CHANGE_CALLBACK||s|v:void|pv:PVOID CallerContext|pz:PMIB_UNICASTIPADDRESS_ROW Row|i4:MIB_NOTIFICATION_TYPE NotificationType
+PVECTORED_EXCEPTION_HANDLER||s|i4:LONG|pz:_EXCEPTION_POINTERS* ExceptionInfo
+PWINSTATIONQUERYINFORMATIONW||s|b1:BOOLEAN|h:HANDLE a1|u4:ULONG a2|i4:WINSTATIONINFOCLASS a3|pv:PVOID lpParameter|u4:ULONG a5|pu4:PULONG a6
+PWRSCHEMESENUMPROC_V1||s|b1:BOOLEAN|u4:UINT Index|u4:DWORD NameSize|<{1*1}pw2:LPTSTR Name|u4:DWORD DescriptionSize|<{3*1}pw2:LPTSTR Description|pz:PPOWER_POLICY Policy|in:LPARAM Context
+PWRSCHEMESENUMPROC_V2|PWRSCHEMESENUMPROC|s|b1:BOOLEAN|u4:UINT Index|u4:DWORD NameSize|<{1*1}pw2:LPWSTR Name|u4:DWORD DescriptionSize|<{3*1}pw2:LPWSTR Description|pz:PPOWER_POLICY Policy|in:LPARAM Context
+QUERYHANDLER|PQUERYHANDLER|c|u4:DWORD|pv:LPVOID keycontext|pz:PVALCONTEXT val_list|u4:DWORD num_vals|pv:LPVOID outputbuffer|pu4:DWORD* total_outlen|u4:DWORD input_blen
+QUERY_CONTEXT_ATTRIBUTES_EX_FN_A||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|u4:unsigned long a2|pv:void* a3|u4:unsigned long a4
+QUERY_CONTEXT_ATTRIBUTES_EX_FN_W||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|u4:unsigned long a2|pv:void* a3|u4:unsigned long a4
+QUERY_CONTEXT_ATTRIBUTES_FN_A||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|u4:unsigned long a2|pv:void* a3
+QUERY_CONTEXT_ATTRIBUTES_FN_W||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|u4:unsigned long a2|pv:void* a3
+QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_A||s|i4:SECURITY_STATUS|pz:PCredHandle a1|u4:unsigned long a2|pv:void* a3|u4:unsigned long a4
+QUERY_CREDENTIALS_ATTRIBUTES_EX_FN_W||s|i4:SECURITY_STATUS|pz:PCredHandle a1|u4:unsigned long a2|pv:void* a3|u4:unsigned long a4
+QUERY_CREDENTIALS_ATTRIBUTES_FN_A||s|i4:SECURITY_STATUS|pz:PCredHandle a1|u4:unsigned long a2|pv:void* a3
+QUERY_CREDENTIALS_ATTRIBUTES_FN_W||s|i4:SECURITY_STATUS|pz:PCredHandle a1|u4:unsigned long a2|pv:void* a3
+QUERY_SECURITY_CONTEXT_TOKEN_FN||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|ppv:void** a2
+QUERY_SECURITY_PACKAGE_INFO_FN_A||s|i4:SECURITY_STATUS|pc1:SEC_CHAR* a1|ppz:PSecPkgInfoA* a2
+QUERY_SECURITY_PACKAGE_INFO_FN_W||s|i4:SECURITY_STATUS|pw2:SEC_WCHAR* a1|ppz:PSecPkgInfoW* a2
+RASADFUNCA||s|b4:BOOL|pc1:LPSTR a1|pc1:LPSTR a2|pz:tagRASADPARAMS* a3|pu4:LPDWORD a4
+RASADFUNCW||s|b4:BOOL|pw2:LPWSTR a1|pw2:LPWSTR a2|pz:tagRASADPARAMS* a3|pu4:LPDWORD a4
+RASDIALFUNC||s|v:void|u4:UINT uMsg|i4:tagRASCONNSTATE a2|u4:DWORD dwTime
+RASDIALFUNC1||s|v:void|h:HRASCONN a1|u4:UINT uMsg|i4:tagRASCONNSTATE a3|u4:DWORD dwTime|u4:DWORD a5
+RASDIALFUNC2||s|u4:DWORD|un:ULONG_PTR a1|u4:DWORD dwTime|h:HRASCONN a3|u4:UINT uMsg|i4:tagRASCONNSTATE a5|u4:DWORD a6|u4:DWORD a7
+RASPBDLGFUNCA||s|v:void|un:ULONG_PTR a1|u4:DWORD dwTime|pc1:LPSTR a3|pv:LPVOID lpParameter
+RASPBDLGFUNCW||s|v:void|un:ULONG_PTR a1|u4:DWORD dwTime|pw2:LPWSTR a3|pv:LPVOID lpParameter
+REGISTERWORDENUMPROCA||s|i4:int|pc1:LPCSTR lpszReading|u4:DWORD dwTime|pc1:LPCSTR lpszString|pv:LPVOID lpParameter
+REGISTERWORDENUMPROCW||s|i4:int|pw2:LPCWSTR lpszReading|u4:DWORD dwTime|pw2:LPCWSTR lpszString|pv:LPVOID lpParameter
+REVERT_SECURITY_CONTEXT_FN||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1
+RM_WRITE_STATUS_CALLBACK||c|v:void|u4:UINT nPercentComplete
+RPCLT_PDU_FILTER_FUNC||c|v:void|pv:void* Buffer|u4:unsigned int BufferLength|i4:int fDatagram
+RPCNOTIFICATION_ROUTINE|PFN_RPCNOTIFICATION_ROUTINE|s|v:void|pz:_RPC_ASYNC_STATE* pAsync|pv:void* Context|i4:RPC_ASYNC_EVENT Event
+RPC_ADDRESS_CHANGE_FN||s|v:void|pv:void* arg
+RPC_AUTH_KEY_RETRIEVAL_FN||s|v:void|pv:void* Arg|pu2:RPC_WSTR ServerPrincName|u4:unsigned long KeyVer|ppv:void** Key|>pi4:RPC_STATUS* Status
+RPC_BLOCKING_FN||c|i4:RPC_STATUS|pv:void* hWnd|pv:void* Context|pv:void* hSyncEvent
+RPC_CLIENT_ALLOC||s|pv:void*|un:size_t Size
+RPC_CLIENT_FREE||s|v:void|pv:void* Ptr
+RPC_DISPATCH_FUNCTION||s|v:void|pz:PRPC_MESSAGE Message
+RPC_FORWARD_FUNCTION||s|i4:RPC_STATUS|pz:UUID* InterfaceId|pz:RPC_VERSION* InterfaceVersion|pz:UUID* ObjectId|pu1:unsigned char* Rpcpro|ppv:void** ppDestEndpoint
+RPC_HTTP_PROXY_FREE_STRING||s|v:void|pu2:RPC_WSTR String
+RPC_IF_CALLBACK_FN||s|i4:RPC_STATUS|pv:RPC_IF_HANDLE InterfaceUuid|pv:void* Context
+RPC_INTERFACE_GROUP_IDLE_CALLBACK_FN||s|v:void|pv:RPC_INTERFACE_GROUP IfGroup|pv:void* IdleCallbackContext|u4:unsigned long IsGroupIdle
+RPC_MGMT_AUTHORIZATION_FN||s|i4:int|pv:RPC_BINDING_HANDLE ClientBinding|u4:unsigned long RequestedMgmtOperation|>pi4:RPC_STATUS* Status
+RPC_NEW_HTTP_PROXY_CHANNEL||s|i4:RPC_STATUS|i4:RPC_HTTP_REDIRECTOR_STAGE RedirectorStage|pu2:RPC_WSTR ServerName|pu2:RPC_WSTR ServerPort|pu2:RPC_WSTR RemoteUser|pu2:RPC_WSTR AuthType|&pv:void* ResourceUuid|&pv:void* SessionId|pv:void* Interface|pv:void* Reserved|u4:unsigned long Flags|ppu2:RPC_WSTR* NewServerName|ppu2:RPC_WSTR* NewServerPort
+RPC_OBJECT_INQ_FN||s|v:void|pz:UUID* ObjectUuid|>pz:UUID* TypeUuid|>pi4:RPC_STATUS* Status
+RPC_SECURITY_CALLBACK_FN||s|v:void|pv:void* Context
+RPC_SETFILTER_FUNC||c|v:void|pf:RPCLT_PDU_FILTER_FUNC pfnFilter
+RTL_UMS_SCHEDULER_ENTRY_POINT|PRTL_UMS_SCHEDULER_ENTRY_POINT PUMS_SCHEDULER_ENTRY_POINT|s|v:void|i4:RTL_UMS_SCHEDULER_REASON Reason|un:ULONG_PTR ActivationPayload|pv:PVOID SchedulerParam
+RasCustomDeleteEntryNotifyFn||s|u4:DWORD|pw2:LPCWSTR lpszPhonebook|pw2:LPCWSTR lpszEntry|u4:DWORD dwFlags
+RasCustomDialDlgFn||s|b4:BOOL|h:HINSTANCE hInstDll|u4:DWORD dwFlags|pw2:LPWSTR lpszPhonebook|pw2:LPWSTR lpszEntry|pw2:LPWSTR lpszPhoneNumber|pz:tagRASDIALDLG* lpInfo|pv:PVOID pvInfo
+RasCustomDialFn||s|u4:DWORD|h:HINSTANCE hInstDll|pz:tagRASDIALEXTENSIONS* lpRasDialExtensions|pw2:LPCWSTR lpszPhonebook|pz:tagRASDIALPARAMSW* lpRasDialParams|u4:DWORD dwNotifierType|pv:LPVOID lpvNotifier|ph:HRASCONN* lphRasConn|u4:DWORD dwFlags
+RasCustomEntryDlgFn||s|b4:BOOL|h:HINSTANCE hInstDll|pw2:LPWSTR lpszPhonebook|pw2:LPWSTR lpszEntry|pz:tagRASENTRYDLGW* lpInfo|u4:DWORD dwFlags
+RasCustomHangUpFn||s|u4:DWORD|h:HRASCONN hRasConn
+RasCustomScriptExecuteFn||s|u4:DWORD|h:HANDLE hPort|pw2:LPCWSTR lpszPhonebook|pw2:LPCWSTR lpszEntryName|pf:PFNRASGETBUFFER pfnRasGetBuffer|pf:PFNRASFREEBUFFER pfnRasFreeBuffer|pf:PFNRASSENDBUFFER pfnRasSendBuffer|pf:PFNRASRECEIVEBUFFER pfnRasReceiveBuffer|pf:PFNRASRETRIEVEBUFFER pfnRasRetrieveBuffer|h:HWND hWnd|pz:tagRASDIALPARAMSW* pRasDialParams|pv:PVOID pvReserved
+SC_NOTIFICATION_CALLBACK|PSC_NOTIFICATION_CALLBACK|s|v:void|u4:DWORD dwNotify|pv:PVOID pCallbackContext
+SEC_GET_KEY_FN||s|v:void|pv:void* Arg|pv:void* Principal|u4:unsigned long KeyVer|ppv:void** Key|pi4:SECURITY_STATUS* Status
+SENDASYNCPROC||s|v:void|h:HWND hWnd|u4:UINT uMsg|un:ULONG_PTR a3|in:LRESULT a4
+SERVER_ROUTINE||s|i4:long
+SERVICE_MAIN_FUNCTIONA||s|v:void|u4:DWORD dwNumServicesArgs|ppw2:LPTSTR* lpServiceArgVectors
+SERVICE_MAIN_FUNCTIONW||s|v:void|u4:DWORD dwNumServicesArgs|ppw2:LPWSTR* lpServiceArgVectors
+SET_CONTEXT_ATTRIBUTES_FN_A||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|u4:unsigned long a2|pv:void* a3|u4:unsigned long a4
+SET_CONTEXT_ATTRIBUTES_FN_W||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|u4:unsigned long a2|pv:void* a3|u4:unsigned long a4
+SET_CREDENTIALS_ATTRIBUTES_FN_A||s|i4:SECURITY_STATUS|pz:PCredHandle a1|u4:unsigned long a2|pv:void* a3|u4:unsigned long a4
+SET_CREDENTIALS_ATTRIBUTES_FN_W||s|i4:SECURITY_STATUS|pz:PCredHandle a1|u4:unsigned long a2|pv:void* a3|u4:unsigned long a4
+SSL_CRACK_CERTIFICATE_FN||s|b4:BOOL|pu1:PUCHAR pbCertificate|u4:DWORD cbCertificate|b4:BOOL VerifySignature|ppz:PX509Certificate* ppCertificate
+SSL_EMPTY_CACHE_FN_A||s|b4:BOOL|pc1:LPSTR pszTargetName|u4:DWORD dwFlags
+SSL_EMPTY_CACHE_FN_W||s|b4:BOOL|pw2:LPWSTR pszTargetName|u4:DWORD dwFlags
+SSL_FREE_CERTIFICATE_FN||s|v:void|pz:PX509Certificate pCertificate
+STUB_THUNK||s|v:void|pz:PMIDL_STUB_MESSAGE a1
+SUBCLASSPROC||s|in:LRESULT|h:HWND hWnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam|un:UINT_PTR uIdSubclass|un:DWORD_PTR dwRefData
+SYMADDSOURCESTREAM||s|b4:BOOL|h:HANDLE a1|u8:ULONG64 a2|pc1:PCSTR a3|pu1:PBYTE a4|un:size_t a5
+SYMADDSOURCESTREAMA||s|b4:BOOL|h:HANDLE a1|u8:ULONG64 a2|pc1:PCSTR a3|pu1:PBYTE a4|un:size_t a5
+SslDeserializeCertificateStoreFn||s|i4:SECURITY_STATUS|z:CERT_BLOB SerializedCertificateStore|ppz:PCCERT_CONTEXT* ppCertContext
+SslGetExtensionsFn||s|i4:SECURITY_STATUS|<{1*1}pu1:const BYTE* clientHello|u4:DWORD clientHelloByteSize|&pz:SCH_EXTENSION_DATA* genericExtensions|u1:BYTE genericExtensionsCount|>pu4:DWORD* bytesToRead|i4:SchGetExtensionsOptions flags
+SslGetServerIdentityFn||s|i4:SECURITY_STATUS|<{1*1}pu1:PBYTE ClientHello|u4:DWORD ClientHelloSize|ppu1:PBYTE* ServerIdentity|>pu4:PDWORD ServerIdentitySize|u4:DWORD Flags
+TIMECALLBACK|LPTIMECALLBACK|s|v:void|u4:UINT uTimerID|u4:UINT uMsg|un:DWORD_PTR dwUser|un:DWORD_PTR dw1|un:DWORD_PTR dw2
+TIMEFMT_ENUMPROCA||s|b4:BOOL|pc1:LPSTR a1
+TIMEFMT_ENUMPROCEX||s|b4:BOOL|pw2:LPWSTR a1|in:LPARAM lParam
+TIMEFMT_ENUMPROCW||s|b4:BOOL|pw2:LPWSTR a1
+TIMERPROC||s|v:void|h:HWND hWnd|u4:UINT uMsg|un:UINT_PTR idEvent|u4:DWORD dwTime
+TP_CLEANUP_GROUP_CANCEL_CALLBACK|PTP_CLEANUP_GROUP_CANCEL_CALLBACK|s|v:void|&pv:PVOID ObjectContext|&pv:PVOID CleanupContext
+TP_SIMPLE_CALLBACK|PTP_SIMPLE_CALLBACK|s|v:void|&pz:PTP_CALLBACK_INSTANCE Instance|&pv:PVOID Context
+TP_TIMER_CALLBACK|PTP_TIMER_CALLBACK|s|v:void|&pz:PTP_CALLBACK_INSTANCE Instance|&pv:PVOID Context|&pz:PTP_TIMER Timer
+TP_WAIT_CALLBACK|PTP_WAIT_CALLBACK|s|v:void|&pz:PTP_CALLBACK_INSTANCE Instance|&pv:PVOID Context|&pz:PTP_WAIT Wait|u4:TP_WAIT_RESULT WaitResult
+TP_WORK_CALLBACK|PTP_WORK_CALLBACK|s|v:void|&pz:PTP_CALLBACK_INSTANCE Instance|&pv:PVOID Context|&pz:PTP_WORK Work
+UILANGUAGE_ENUMPROCA||s|b4:BOOL|pc1:LPSTR a1|in:LONG_PTR a2
+UILANGUAGE_ENUMPROCW||s|b4:BOOL|pw2:LPWSTR a1|in:LONG_PTR a2
+USER_MARSHAL_FREEING_ROUTINE||s|v:void|pu4:unsigned long* a1|pv:void* a2
+USER_MARSHAL_MARSHALLING_ROUTINE||s|pu1:unsigned char*|pu4:unsigned long* a1|pu1:unsigned char* a2|pv:void* a3
+USER_MARSHAL_SIZING_ROUTINE||s|u4:unsigned long|pu4:unsigned long* a1|u4:unsigned long a2|pv:void* a3
+USER_MARSHAL_UNMARSHALLING_ROUTINE||s|pu1:unsigned char*|pu4:unsigned long* a1|pu1:unsigned char* a2|pv:void* a3
+VERIFY_SIGNATURE_FN||s|i4:SECURITY_STATUS|pz:PCtxtHandle a1|pz:PSecBufferDesc a2|u4:unsigned long a3|pu4:unsigned long* a4
+WAITORTIMERCALLBACKFUNC|WAITORTIMERCALLBACK|s|v:void|pv:PVOID lpParameter|b1:BOOLEAN timerOrWaitFired
+WFD_OPEN_SESSION_COMPLETE_CALLBACK||s|v:void|h:HANDLE hSessionHandle|pv:PVOID pvContext|z:GUID guidSessionInterface|u4:DWORD dwError|u4:DWORD dwReasonCode
+WINEVENTPROC||s|v:void|h:HWINEVENTHOOK hWinEventHook|u4:DWORD event|h:HWND hwnd|i4:LONG idObject|i4:LONG idChild|u4:DWORD idEventThread|u4:DWORD dwmsEventTime
+WLAN_NOTIFICATION_CALLBACK||s|v:void|pz:PWLAN_NOTIFICATION_DATA a1|pv:PVOID lpParameter
+WMIDPREQUEST||s|u4:ULONG|i4:WMIDPREQUESTCODE RequestCode|pv:PVOID RequestContext|&pu4:ULONG* BufferSize|&pv:PVOID Buffer
+WNDENUMPROC||s|b4:BOOL|h:HWND hWnd|in:LPARAM lParam
+WNDPROC||s|in:LRESULT|h:HWND hWnd|u4:UINT uMsg|un:WPARAM wParam|in:LPARAM lParam
+WORKERCALLBACKFUNC||s|v:void|pv:PVOID lpParameter
+XMIT_HELPER_ROUTINE||s|v:void|pz:PMIDL_STUB_MESSAGE a1
+YIELDPROC||s|u4:UINT|u4:MCIDEVICEID mciId|u4:DWORD dwYieldData
+_CRT_ALLOC_HOOK||c|i4:int|i4:int a1|pv:void* a2|un:size_t a3|i4:int a4|i4:long a5|pu1:const unsigned char* a6|i4:int a7
+_CRT_DUMP_CLIENT||c|v:void|pv:void* a1|un:size_t a2
+_CRT_REPORT_HOOK||c|i4:int|i4:int a1|pc1:char* a2|pi4:int* a3
+_CRT_REPORT_HOOKW||c|i4:int|i4:int a1|pw2:wchar_t* a2|pi4:int* a3
+_CoreCrtNonSecureSearchSortCompareFunction||c|i4:int|pv:const void* a1|pv:const void* a2
+_CoreCrtSecureSearchSortCompareFunction||c|i4:int|pv:void* a1|pv:const void* a2|pv:const void* a3
+_GetDllProcAddrProcType||c|i4:int
+_PIFV||c|i4:int
+_PNH||c|i4:int|un:size_t a1
+_PVFI||c|v:void|i4:int a1
+_PVFV||c|v:void
+_UserMathErrorFunctionPointer||c|i4:int|pz:_exception* a1
+_beginthread_proc_type||c|v:void|pv:void* a1
+_beginthreadex_proc_type||s|u4:unsigned|pv:void* a1
+_crt_signal_t||c|v:void|i4:int a1
+_invalid_parameter_handler||c|v:void|pw2:const wchar_t* a1|pw2:const wchar_t* a2|pw2:const wchar_t* a3|u4:unsigned int a4|un:uintptr_t a5
+_onexit_t||c|i4:int
+_purecall_handler||c|v:void
+_tls_callback_type||s|v:void|pv:void* a1|u4:unsigned long a2|pv:void* a3
+pCryptSIPCreateIndirectData||s|b4:BOOL|pz:SIP_SUBJECTINFO* pSubjectInfo|pu4:DWORD* pcbIndirectData|pz:SIP_INDIRECT_DATA* pIndirectData
+pCryptSIPGetCaps||s|b4:BOOL|pz:SIP_SUBJECTINFO* pSubjInfo|&pz:SIP_CAP_SET* pCaps
+pCryptSIPGetSealedDigest||s|b4:BOOL|pz:SIP_SUBJECTINFO* pSubjectInfo|pu1:const BYTE* pSig|u4:DWORD dwSig|>{*4*1}pu1:BYTE* pbDigest|&pu4:DWORD* pcbDigest
+pCryptSIPGetSignedDataMsg||s|b4:BOOL|pz:SIP_SUBJECTINFO* pSubjectInfo|pu4:DWORD* pdwEncodingType|u4:DWORD dwIndex|pu4:DWORD* pcbSignedDataMsg|pu1:BYTE* pbSignedDataMsg
+pCryptSIPPutSignedDataMsg||s|b4:BOOL|pz:SIP_SUBJECTINFO* pSubjectInfo|u4:DWORD dwEncodingType|pu4:DWORD* pdwIndex|u4:DWORD cbSignedDataMsg|pu1:BYTE* pbSignedDataMsg
+pCryptSIPRemoveSignedDataMsg||s|b4:BOOL|pz:SIP_SUBJECTINFO* pSubjectInfo|u4:DWORD dwIndex
+pCryptSIPVerifyIndirectData||s|b4:BOOL|pz:SIP_SUBJECTINFO* pSubjectInfo|pz:SIP_INDIRECT_DATA* pIndirectData
+pD3DCompile||s|i4:HRESULT|pv:LPCVOID pSrcData|un:SIZE_T SrcDataSize|pc1:LPCSTR pFileName|pz:const D3D_SHADER_MACRO* pDefines|pz:ID3DInclude* pInclude|pc1:LPCSTR pEntrypoint|pc1:LPCSTR pTarget|u4:UINT Flags1|u4:UINT Flags2|ppz:ID3DBlob** ppCode|ppz:ID3DBlob** ppErrorMsgs
+pD3DDisassemble||s|i4:HRESULT|<{1*1}pv:LPCVOID pSrcData|un:SIZE_T SrcDataSize|u4:UINT Flags|pc1:LPCSTR szComments|>ppz:ID3DBlob** ppDisassembly
+pD3DPreprocess||s|i4:HRESULT|pv:LPCVOID pSrcData|un:SIZE_T SrcDataSize|pc1:LPCSTR pFileName|pz:const D3D_SHADER_MACRO* pDefines|pz:ID3DInclude* pInclude|ppz:ID3DBlob** ppCodeText|ppz:ID3DBlob** ppErrorMsgs
+pfnInternetDeInitializeAutoProxyDll||s|b4:BOOL|pc1:LPSTR lpszMime|u4:DWORD dwReserved
+pfnInternetGetProxyInfo||s|b4:BOOL|pc1:LPCSTR lpszUrl|u4:DWORD dwUrlLength|pc1:LPSTR lpszUrlHostName|u4:DWORD dwUrlHostNameLength|ppc1:LPSTR* lplpszProxyHostName|pu4:LPDWORD lpdwProxyHostNameLength
+pfnInternetInitializeAutoProxyDll||s|b4:BOOL|u4:DWORD dwVersion|pc1:LPSTR lpszDownloadedTempFile|pc1:LPSTR lpszMime|pz:AutoProxyHelperFunctions* lpAutoProxyCallbacks|pz:LPAUTO_PROXY_SCRIPT_BUFFER lpAutoProxyScriptBuffer
+pfnIsFileSupported||s|b4:BOOL|h:HANDLE hFile|pz:GUID* pgSubject
+pfnIsFileSupportedName||s|b4:BOOL|pw2:WCHAR* pwszFileName|pz:GUID* pgSubject
+terminate_function||c|v:void
+terminate_handler||c|v:void
+unexpected_handler||c|v:void

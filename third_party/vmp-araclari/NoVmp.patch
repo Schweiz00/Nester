@@ -1,0 +1,53 @@
+diff --git a/NoVmp/main.cpp b/NoVmp/main.cpp
+index 1e7a028..e792c9d 100644
+--- a/NoVmp/main.cpp
++++ b/NoVmp/main.cpp
+@@ -104,6 +104,7 @@ int main( int argc, const char** argv )
+ 	//
+ 	bool compile = false;
+ 	bool optimize = true;
++	bool dump = false;
+ 	std::vector<uint32_t> target_vms;
+ 	for ( int i = 2; i < argc; )
+ 	{
+@@ -139,6 +140,12 @@ int main( int argc, const char** argv )
+ 			i++;
+ 			compile = true;
+ 		}
++		else if ( !strcmp( argv[ i ], "-dump" ) )
++		{
++			// Nester: print the lifted routine as text as well (the .vtil files are binary)
++			i++;
++			dump = true;
++		}
+ 		else
+ 		{
+ 			error( "Unknown parameter: %s", argv[ i ] );
+@@ -235,7 +242,16 @@ int main( int argc, const char** argv )
+ 
+ 		// If noopt set, return.
+ 		//
+-		if ( !optimize ) return rtn;
++		if ( !optimize )
++		{
++			if ( dump )
++			{
++				std::lock_guard _g{ logger_state };
++				log<CON_GRN>( "\nLifted virtual-machine at %p\n", vr->jmp_rva );
++				vtil::debug::dump( rtn );
++			}
++			return rtn;
++		}
+ 
+ 		// Apply optimizations.
+ 		//
+@@ -285,6 +301,9 @@ int main( int argc, const char** argv )
+ 					}
+ 				}
+ 			}
++
++			if ( dump )
++				vtil::debug::dump( rtn );
+ 		}
+ 
+ 		// Save optimized routine.

@@ -1,0 +1,50 @@
+diff --git a/VMPAttack/main.cpp b/VMPAttack/main.cpp
+index 86908c1..6b16e69 100644
+--- a/VMPAttack/main.cpp
++++ b/VMPAttack/main.cpp
+@@ -1,4 +1,5 @@
+ #ifdef _WIN32
++#define NOMINMAX  // Nester: windows.h min/max makrolari VTIL basliklarini bozuyor
+ #include <windows.h>
+ #endif
+ #include <cstdint>
+@@ -31,6 +32,15 @@ namespace vmpattack
+ 
+     extern "C" int main( int argc, const char* args[])
+     {
++        if ( argc < 2 )
++        {
++            log<CON_RED>( "Usage: VMPAttack <unpacked image> [-dump]\r\n" );
++            return 1;
++        }
++
++        // Nester: -dump prints each optimized routine as text as well (the .vtil files are binary)
++        const bool dump = argc > 2 && !strcmp( args[ 2 ], "-dump" );
++
+         std::filesystem::path input_file_path = { args[1] };
+ 
+         // Create an output directory.
+@@ -73,7 +83,7 @@ namespace vmpattack
+                 log<CON_GRN>( "\t** Lifting success\r\n" );
+                 lifted_routines.push_back( *routine );
+ 
+-                std::string save_path = output_path / vtil::format::str( "0x%llx.vtil", scan_result.rva );
++                std::string save_path = ( output_path / vtil::format::str( "0x%llx.vtil", scan_result.rva ) ).string();
+                 vtil::save_routine( *routine, save_path );
+ 
+                 log<CON_GRN>( "\t** Unoptimized Saved to %s\r\n", save_path );
+@@ -82,11 +92,10 @@ namespace vmpattack
+ 
+                 log<CON_GRN>( "\t** Optimization success\r\n" );
+ 
+-#ifdef _DEBUG
+-                vtil::debug::dump( *routine );
+-#endif
++                if ( dump )
++                    vtil::debug::dump( *routine );
+ 
+-                std::string optimized_save_path = output_path / vtil::format::str( "0x%llx-Optimized.vtil", scan_result.rva );
++                std::string optimized_save_path = ( output_path / vtil::format::str( "0x%llx-Optimized.vtil", scan_result.rva ) ).string();
+                 vtil::save_routine( *routine, optimized_save_path );
+ 
+                 log<CON_GRN>( "\t** Optimized Saved to %s\r\n", save_path );

@@ -1,0 +1,20 @@
+diff --git a/VMPDump/winpe/nt_headers.hpp b/VMPDump/winpe/nt_headers.hpp
+index 373ccd6..669fb3a 100644
+--- a/VMPDump/winpe/nt_headers.hpp
++++ b/VMPDump/winpe/nt_headers.hpp
+@@ -1,5 +1,6 @@
+ #pragma once
+ #include "common.hpp"
++#include <bit>
+ 
+ #pragma pack(push, WIN_STRUCT_PACKING)
+ namespace win
+@@ -180,7 +181,7 @@ namespace win
+ 		};
+ 		
+ 		inline uint32_t get_alignment() { return alignment ? 1 << ( alignment - 1 ) : 0x10; }
+-		inline void set_alignment( uint32_t a ) { alignment = a == 0x10 ? 0x0 : __builtin_ctz( a ) + 1; }
++		inline void set_alignment( uint32_t a ) { alignment = a == 0x10 ? 0x0 : std::countr_zero( a ) + 1; }
+ 	};
+ 
+ 	// NT versioning

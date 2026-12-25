@@ -1,0 +1,15 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+// Reference (SpecAbstract modules/nfd_pe.cpp:908, 2103)
+
+meta("protector", "12311134");
+
+function detect() {
+    // NFD: PE32, not .NET; section name "Xiao"
+    if (!PE.is64() && !PE.isNet() && PE.isSectionNamePresent("Xiao")) {
+        sOptions = "TEST";
+        bDetected = true;
+    }
+
+    return result();
+}

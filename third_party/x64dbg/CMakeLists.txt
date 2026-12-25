@@ -1,0 +1,52 @@
+# x64dbg'nin hata ayiklama motoru: kopru (bridge), hata ayiklayici (dbg) ve TitanEngine. GPLv3 / LGPLv3; bkz. LICENSE, ../KAYNAKLAR.txt.
+# Hata ayiklayan ile ayiklanan ayni bitte olmak zorundadir: bu klasor 64 ve 32 bit icin ayri ayri derlenir (ayikla/CMakeLists.txt).
+# Kullanilan her sey kaynagindan derlenir; hazir DLL ya da .lib yoktur.
+if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+  set(X_BIT 64)
+else()
+  set(X_BIT 32)
+endif()
+set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "")
+set(CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO "/INCREMENTAL:NO /OPT:REF /OPT:ICF")
+set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "/INCREMENTAL:NO /OPT:REF /OPT:ICF")
+add_compile_options(/w /MP /bigobj)
+add_compile_definitions(_CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_DEPRECATE _WINSOCK_DEPRECATED_NO_WARNINGS)
+
+file(GLOB X_JANSSON jansson/*.c)
+add_library(x_jansson STATIC ${X_JANSSON})
+target_include_directories(x_jansson PRIVATE jansson dbg/jansson)
+target_compile_definitions(x_jansson PRIVATE HAVE_STDINT_H)
+
+add_library(x_zydis STATIC zydis/Zydis/Zydis.c zydis/zydis_wrapper.cpp)
+target_compile_definitions(x_zydis PUBLIC ZYCORE_STATIC_BUILD ZYDIS_STATIC_BUILD)
+target_include_directories(x_zydis PUBLIC zydis PRIVATE zydis/Zydis)
+
+file(GLOB X_DISTORM titan/distorm/src/*.c)
+file(GLOB X_SCYLLA titan/scylla_wrapper/*.cpp)
+file(GLOB X_TITAN titan/TitanEngine/*.cpp)
+add_library(x_distorm STATIC ${X_DISTORM})
+target_include_directories(x_distorm PUBLIC titan/distorm/include)
+add_library(x_scylla STATIC ${X_SCYLLA})
+target_include_directories(x_scylla PUBLIC titan/scylla_wrapper/include)
+target_link_libraries(x_scylla PUBLIC x_distorm)
+add_library(x_titan SHARED ${X_TITAN} titan/TitanEngine/TitanEngine.def)
+set_target_properties(x_titan PROPERTIES OUTPUT_NAME TitanEngine)
+target_link_libraries(x_titan PRIVATE x_scylla psapi ntdll)
+
+file(GLOB X_BRIDGE bridge/*.cpp bridge/*.c)
+add_library(x_bridge SHARED ${X_BRIDGE})
+set_target_properties(x_bridge PROPERTIES OUTPUT_NAME x${X_BIT}bridge)
+target_compile_definitions(x_bridge PRIVATE BUILD_BRIDGE)
+
+file(GLOB X_DBG dbg/*.cpp dbg/*.c dbg/analysis/*.cpp dbg/commands/*.cpp dbg/msdia/*.cpp dbg/WinInet-Downloader/*.cpp)
+add_library(x_dbg SHARED ${X_DBG} btparser/btparser/lexer.cpp)
+set_target_properties(x_dbg PROPERTIES OUTPUT_NAME x${X_BIT}dbg)
+target_compile_definitions(x_dbg PRIVATE BUILD_DBG NOMINMAX)
+# dia2.h ve cvconst.h Visual Studio ile gelen DIA SDK'dan
+string(REGEX REPLACE "/VC/Tools/MSVC/.*" "/DIA SDK/include" X_DIA "${CMAKE_CXX_COMPILER}")
+if(NOT EXISTS "${X_DIA}/dia2.h")
+  message(FATAL_ERROR "DIA SDK bulunamadi: ${X_DIA}")
+endif()
+target_include_directories(x_dbg PRIVATE . dbg dbg/analysis dbg/commands "${X_DIA}")
+target_link_libraries(x_dbg PRIVATE x_ek x_zydis x_bridge x_jansson x_titan psapi shlwapi ws2_32 wininet iphlpapi dbghelp ntdll delayimp)
+target_link_options(x_dbg PRIVATE /DELAYLOAD:TitanEngine.dll /IGNORE:4217,4286)

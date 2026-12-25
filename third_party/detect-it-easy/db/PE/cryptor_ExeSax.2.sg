@@ -1,0 +1,25 @@
+// Detect It Easy: detection rule file
+// Author: BJNFNE <bjnfne@web.de>
+
+// https://www.all-for-rus.narod.ru/files/pack/exesax_0.9.1.rar (pass: "all-for-rus.narod.ru")
+meta("cryptor", "ExeSax");
+
+function detect() {
+    if (PE.is64()) return; // Doesn't support x64
+
+    var lastSection = PE.section[PE.getNumberOfSections() - 1];
+
+    // Older builds use a dedicated section; others put the decoder at the entry point.
+    if ((lastSection && lastSection.Name === ".ExeSax" && PE.isSignaturePresent(lastSection.FileOffset, lastSection.FileSize, "9090909090")) ||
+        PE.compareEP("5251BA5D450000B828364100") ||
+        PE.compareEP("5250BA5D450000B928364100") ||
+        PE.compareEP("5350BB5D450000B928364100") ||
+        PE.compareEP("5351BB01120000BA00524100") ||
+        PE.compareEP("5250BA01120000B900524100") ||
+        PE.compareEP("5150B901120000BB00524100")) {
+        sVersion = "0.9.1";
+        bDetected = true;
+    }
+
+    return result();
+}

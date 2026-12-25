@@ -1,0 +1,23 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+// Reference (SpecAbstract modules/nfd_pe.cpp:670, 4556)
+
+meta("cryptor", "Biohazard Crypter");
+
+function detect() {
+    // NFD: PE32; import hashes (getImportHash64, getImportHash32)
+    if (!PE.is64()) {
+        var nHash64 = PE.getImportHash64(),
+            nHash32 = PE.getImportHash32(),
+            bHash = false;
+
+        if (nHash64 == 0x341d510008 && nHash32 == 0x4c51ceec) {
+            sOptions = "TEST";
+            bHash = true;
+        }
+
+        bDetected = bHash;
+    }
+
+    return result();
+}

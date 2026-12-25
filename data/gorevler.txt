@@ -1,0 +1,508 @@
+# API çağrılarının Türkçe karşılığı: fonksiyonların ne yaptığı bu cümlelerden yazılır.
+# adlar (A/W eki yazılmaz) | önem 0-3 | cümle
+#   önem: 0 ayrıntı, 1 olağan, 2 önemli, 3 dikkat çekici
+#   {N:a|b}      N. parametre biliniyorsa a (@ yerine değeri yazılır), bilinmiyorsa b
+#   {Nc:a|b}     aynısı; sayı karakter olarak yazılır
+#   {N?X/Y:a|b}  N. parametrede X ya da Y geçiyorsa a, geçmiyorsa b
+#   ^            önemi 3'e çıkarır
+#
+# --- dosya ---
+CreateFile,CreateFile2,NtCreateFile,CreateFileTransacted|2|{0?PhysicalDrive:diske doğrudan erişmek için ^|}{0:@ |bir }{0?pipe:borusunu|{0?.sys/PhysicalDrive:aygıtını|{0:dosyasını|dosyayı}}} {1?GENERIC_WRITE/FILE_WRITE/FILE_APPEND/GENERIC_ALL:yazmak için |{1?GENERIC_READ/FILE_READ:okumak için |}}{4?CREATE_:oluşturur|açar}
+NtOpenFile,OpenFile|1|bir dosyayı açar
+ReadFile,ReadFileEx,NtReadFile|1|dosyadan {2:@ bayt|veri} okur
+WriteFile,WriteFileEx,NtWriteFile|2|dosyaya {1:@ yazar|{2:@ bayt yazar|veri yazar}}
+DeleteFile,_unlink,_wunlink,remove,_wremove,NtDeleteFile|2|{0:@ dosyasını|bir dosyayı} siler
+CopyFile,CopyFileEx,CopyFile2|2|{0:@ dosyasını|bir dosyayı} {1:@ yoluna|başka bir yere} kopyalar
+MoveFile,rename,_wrename|2|{0:@ dosyasını|bir dosyayı} {1:@ yoluna|başka bir yere} taşır
+MoveFileEx,MoveFileWithProgress|2|{2?DELAY_UNTIL_REBOOT:bir dosyanın yeniden başlatmada silinmesini ya da taşınmasını ister^|{0:@ dosyasını|bir dosyayı} {1:@ yoluna|başka bir yere} taşır}
+ReplaceFile|2|{0:@ dosyasını|bir dosyayı} başka bir dosyayla değiştirir
+FindFirstFile,FindFirstFileEx,_findfirst64,_wfindfirst64,_findfirst64i32,_wfindfirst64i32|2|{0:@ kalıbına uyan dosyaları|dosyaları} arar
+FindNextFile,_findnext64,_wfindnext64,_findnext64i32,_wfindnext64i32|0|sıradaki dosyaya geçer
+FindClose,_findclose|0|dosya aramasını bitirir
+GetTempPath,GetTempPath2|1|geçici dosya klasörünü öğrenir
+GetTempFileName|1|geçici bir dosya adı üretir
+GetFileAttributes,GetFileAttributesEx,PathFileExists,_access,_waccess|1|{0:@ dosyası|bir dosya} var mı diye bakar
+SetFileAttributes|2|{0:@ dosyasının|bir dosyanın} özelliklerini değiştirir{1?HIDDEN: (gizler)^|}
+CreateDirectory,CreateDirectoryEx,_mkdir,_wmkdir,SHCreateDirectory,SHCreateDirectoryEx|1|{0:@ klasörünü|bir klasör} oluşturur
+RemoveDirectory,_rmdir,_wrmdir|2|{0:@ klasörünü|bir klasörü} siler
+SHFileOperation|2|dosyaları toplu olarak kopyalar, taşır ya da siler
+SHGetFolderPath,SHGetFolderPathAndSubDir|1|{1?STARTUP:başlangıç klasörünün^|özel bir Windows klasörünün} yolunu öğrenir
+SHGetSpecialFolderPath|1|{2?STARTUP:başlangıç klasörünün^|özel bir Windows klasörünün} yolunu öğrenir
+SHGetKnownFolderPath,SHGetSpecialFolderLocation|1|özel bir Windows klasörünün yolunu öğrenir
+GetFileSize,GetFileSizeEx,_filelength,_filelengthi64|1|dosya boyunu öğrenir
+SetFilePointer,SetFilePointerEx,fseek,_fseeki64|0|dosyada konum değiştirir
+SetEndOfFile|1|dosyanın boyunu değiştirir
+SetFileTime|2|dosyanın tarihlerini değiştirir
+GetFileTime|1|dosyanın tarihlerini okur
+SetFileInformationByHandle,NtSetInformationFile|2|{1?Disposition/4:dosyayı silinecek diye işaretler|dosya bilgisini değiştirir}
+GetFileInformationByHandle,GetFileInformationByHandleEx,NtQueryInformationFile,NtQueryAttributesFile,_stat64,_wstat64,_fstat64,_stat64i32,_fstat64i32,_wstat64i32|1|dosya bilgisini okur
+GetFullPathName,GetLongPathName,GetShortPathName,GetFinalPathNameByHandle|0|dosyanın tam yolunu bulur
+FlushFileBuffers,fflush|0|yazılanları diske işler
+LockFile,LockFileEx,UnlockFile,UnlockFileEx|1|dosyanın bir bölümünü kilitler ya da açar
+GetDriveType|1|sürücünün türüne bakar
+GetLogicalDrives,GetLogicalDriveStrings|2|bilgisayardaki sürücüleri listeler
+GetDiskFreeSpace,GetDiskFreeSpaceEx|1|diskteki boş yeri öğrenir
+GetVolumeInformation,GetVolumeInformationByHandle|2|diskin seri numarasını ve türünü okur
+FindFirstVolume,FindNextVolume|1|disk birimlerini listeler
+DeviceIoControl,NtDeviceIoControlFile|2|bir aygıta {1:@ |}komutu gönderir
+ReadDirectoryChanges,FindFirstChangeNotification|2|klasördeki değişiklikleri izler
+SetCurrentDirectory,_chdir,_wchdir|1|çalışma klasörünü değiştirir
+GetCurrentDirectory,_getcwd,_wgetcwd|1|çalışma klasörünü öğrenir
+GetOpenFileName|1|dosya açma penceresi gösterir
+GetSaveFileName|1|dosya kaydetme penceresi gösterir
+fopen,_wfopen,_fsopen,_wfsopen|2|{0:@ dosyasını|bir dosyayı} {1?w:yazmak için |{1?a:sonuna eklemek için |okumak için }}açar
+fopen_s,_wfopen_s|2|{1:@ dosyasını|bir dosyayı} {2?w:yazmak için |{2?a:sonuna eklemek için |okumak için }}açar
+_open,_wopen,_sopen,_wsopen|1|{0:@ dosyasını|bir dosyayı} açar
+fread,fread_s,_read|1|dosyadan veri okur
+fwrite,_write|1|dosyaya veri yazar
+fgets,fgetws,fgetc,getc,fgetwc|1|dosyadan satır ya da karakter okur
+fputs,fputws,fputc,putc,fputwc|1|dosyaya yazı yazar
+fclose,_close|0|dosyayı kapatır
+ftell,_ftelli64,rewind,feof,ferror,setvbuf,ungetc|0|dosyadaki konuma ya da duruma bakar
+PathCombine,PathAppend,PathCchCombine,PathCchAppend|0|dosya yolunu birleştirir
+PathFindFileName,PathFindExtension,PathRemoveFileSpec,PathStripPath|0|dosya yolunu parçalara ayırır
+CreateSymbolicLink,CreateHardLink|2|{0:@ adında |}dosya bağlantısı oluşturur
+EncryptFile|3|{0:@ dosyasını|bir dosyayı} şifreler
+SetVolumeLabel,FormatEx|3|disk birimini değiştirir
+#
+# --- kayıt defteri ---
+RegOpenKeyEx,RegOpenKey|2|{1?\Run:başlangıçta çalışacak programların tutulduğu ^|}{0?HKEY:{0:@ altında |}|}{1:@ kayıt anahtarını|bir kayıt anahtarını} açar
+RegCreateKeyEx,RegCreateKey|2|{1?\Run:başlangıçta çalışacak programların tutulduğu ^|}{0?HKEY:{0:@ altında |}|}{1:@ kayıt anahtarını|bir kayıt anahtarı} oluşturur ya da açar
+RegSetValueEx,RegSetValue,NtSetValueKey|2|{1:@ kayıt değerini|bir kayıt değerini} yazar
+RegSetKeyValue,SHSetValue|2|{1:@ anahtarındaki |}{2:@ kayıt değerini|bir kayıt değerini} yazar
+RegQueryValueEx,RegQueryValue,NtQueryValueKey|1|{1:@ kayıt değerini|bir kayıt değerini} okur
+RegGetValue,SHGetValue|1|{1:@ anahtarındaki |}{2:@ kayıt değerini|bir kayıt değerini} okur
+RegDeleteValue,NtDeleteValueKey|2|{1:@ kayıt değerini|bir kayıt değerini} siler
+RegDeleteKey,RegDeleteKeyEx,RegDeleteTree,SHDeleteKey,NtDeleteKey|2|{1:@ kayıt anahtarını|bir kayıt anahtarını} siler
+RegEnumKeyEx,RegEnumKey,NtEnumerateKey|1|alt kayıt anahtarlarını listeler
+RegEnumValue,NtEnumerateValueKey|1|kayıt değerlerini listeler
+RegQueryInfoKey,NtQueryKey|1|kayıt anahtarının bilgisini okur
+RegCloseKey|0|kayıt anahtarını kapatır
+NtOpenKey,NtOpenKeyEx,NtCreateKey|1|bir kayıt anahtarını açar
+RegNotifyChangeKeyValue|2|kayıt defterindeki değişiklikleri izler
+RegConnectRegistry|3|başka bir bilgisayarın kayıt defterine bağlanır
+RegSaveKey,RegSaveKeyEx|3|kayıt anahtarını dosyaya döker
+RegLoadKey,RegRestoreKey|3|dosyadaki kayıt verisini yükler
+GetPrivateProfileString,GetPrivateProfileInt,GetPrivateProfileSection|1|ayar dosyasından {1:@ değerini |}okur
+WritePrivateProfileString|1|ayar dosyasına {1:@ değerini |}yazar
+#
+# --- ağ ---
+WSAStartup|1|ağ kitaplığını başlatır
+WSACleanup|0|ağ kitaplığını kapatır
+WSAGetLastError|0|ağ hatasını okur
+socket,WSASocket|2|{1?STREAM/1:TCP soketi|{1?DGRAM/2:UDP soketi|{1?RAW/3:ham ağ soketi^|ağ soketi}}} oluşturur
+connect,WSAConnect,ConnectEx,WSAConnectByName|2|sunucuya bağlanır
+bind|2|bir ağ kapısını (port) kendine ayırır
+listen|2|gelen bağlantıları dinler
+accept,WSAAccept,AcceptEx|2|gelen bağlantıyı kabul eder
+send,WSASend,sendto,WSASendTo,TransmitFile|2|ağ üzerinden {1:@ verisini |veri }gönderir
+recv,WSARecv,recvfrom,WSARecvFrom|2|ağdan veri alır
+closesocket,shutdown|0|ağ bağlantısını kapatır
+ioctlsocket,WSAIoctl,setsockopt,getsockopt,WSAEventSelect,WSAAsyncSelect|0|soketin ayarını değiştirir
+select,WSAPoll,WSAWaitForMultipleEvents,WSAEnumNetworkEvents|1|ağdan veri gelmesini bekler
+gethostbyname,getaddrinfo,GetAddrInfo,GetAddrInfoEx|2|{0:@ adresinin|bir sunucu adının} IP adresini bulur
+gethostbyaddr,getnameinfo|1|IP adresinin sunucu adını bulur
+gethostname|2|bilgisayarın ağdaki adını öğrenir
+freeaddrinfo,FreeAddrInfo|0|adres bilgisini bırakır
+inet_addr,InetPton,inet_pton|1|{0:@ IP adresini|{1:@ IP adresini|IP adresini}} sayıya çevirir
+inet_ntoa,InetNtop,inet_ntop|1|IP adresini yazıya çevirir
+htons,htonl,ntohs,ntohl|0|{0:@ sayısını |sayıyı }ağ sırasına çevirir
+InternetOpen|1|{0:@ kimliğiyle |}internet oturumu açar
+InternetOpenUrl|2|{1:@ adresini|bir internet adresini} açar
+InternetConnect|2|{1:@ sunucusuna|bir sunucuya}{2: (port @)|} bağlanır
+HttpOpenRequest|2|{1:@ türünde |}{2:@ için |}HTTP isteği hazırlar
+HttpSendRequest,HttpSendRequestEx|2|HTTP isteğini gönderir
+HttpAddRequestHeaders|1|HTTP isteğine {1:@ başlığını|başlık} ekler
+HttpQueryInfo|1|sunucunun yanıt bilgisini okur
+InternetReadFile,InternetReadFileEx|2|internetten veri indirir
+InternetWriteFile|2|sunucuya veri gönderir
+InternetCloseHandle,WinHttpCloseHandle|0|internet bağlantısını kapatır
+InternetSetOption,WinHttpSetOption,WinHttpSetTimeouts,InternetQueryOption,WinHttpQueryOption|0|bağlantı ayarını değiştirir
+InternetCrackUrl,WinHttpCrackUrl|1|{0:@ adresini|internet adresini} parçalara ayırır
+InternetGetConnectedState,InternetCheckConnection|2|internet bağlantısı var mı diye bakar
+FtpPutFile|3|{1:@ dosyasını|bir dosyayı} FTP ile gönderir
+FtpGetFile|2|{1:@ dosyasını|bir dosyayı} FTP ile indirir
+URLDownloadToFile,URLDownloadToCacheFile|3|{1:@ adresinden|internetten} {2:@ dosyasına |}dosya indirir
+WinHttpOpen|1|{0:@ kimliğiyle |}internet oturumu açar
+WinHttpConnect|2|{1:@ sunucusuna|bir sunucuya}{2: (port @)|} bağlanır
+WinHttpOpenRequest|2|{1:@ türünde |}{2:@ için |}HTTP isteği hazırlar
+WinHttpSendRequest|2|HTTP isteğini gönderir
+WinHttpReceiveResponse|1|sunucunun yanıtını bekler
+WinHttpQueryDataAvailable|0|gelen veri var mı diye bakar
+WinHttpQueryHeaders|1|sunucunun yanıt bilgisini okur
+WinHttpReadData|2|internetten veri indirir
+WinHttpWriteData|2|sunucuya veri gönderir
+WinHttpWebSocketCompleteUpgrade,WinHttpWebSocketSend,WinHttpWebSocketReceive|2|WebSocket ile haberleşir
+DnsQuery,DnsQueryEx,DnsQuery_|2|{0:@ için |}DNS sorgusu yapar
+IcmpSendEcho,IcmpSendEcho2|2|ping gönderir
+GetAdaptersInfo,GetAdaptersAddresses,GetIfTable|2|ağ kartlarını ve MAC adreslerini listeler
+GetTcpTable,GetExtendedTcpTable,GetTcpTable2,GetExtendedUdpTable,GetUdpTable|2|açık ağ bağlantılarını listeler
+SendARP|2|yerel ağdaki bir cihazın MAC adresini sorar
+NetShareEnum,WNetEnumResource,WNetOpenEnum,NetServerEnum|3|ağdaki paylaşımları ve bilgisayarları listeler
+WNetAddConnection,WNetAddConnection2,NetUseAdd|3|ağ paylaşımına bağlanır
+#
+# --- süreç, iş parçacığı ---
+CreateProcess,CreateProcessAsUser,CreateProcessWithLogon,CreateProcessWithToken,CreateProcessInternal|2|{1:@ komutunu|{0:@ programını|başka bir programı}} çalıştırır{5?SUSPENDED/|4: (duraklatılmış olarak)^|}
+ShellExecute|2|{1?runas:yönetici olarak ^|}{2:@ |bir programı ya da dosyayı }{3:@ ile |}çalıştırır
+ShellExecuteEx|2|bir programı ya da dosyayı çalıştırır
+WinExec,system,_wsystem,_popen,_wpopen|3|{0:@ komutunu|bir komutu} çalıştırır
+_spawnl,_spawnv,_execl,_execv,_wspawnl,_wspawnv,_wexecl,_wexecv|2|başka bir programı çalıştırır
+OpenProcess,NtOpenProcess|2|başka bir süreci açar
+TerminateProcess,NtTerminateProcess|2|{0?GetCurrentProcess/-1/0xFFFFFFFF:kendini|bir süreci} sonlandırır
+CreateToolhelp32Snapshot|2|{0?PROCESS/2:çalışan süreçlerin|{0?MODULE/8:yüklü modüllerin|{0?THREAD/4:iş parçacıklarının|sistemin}}} listesini alır
+Process32First,Process32Next|1|süreç listesinde gezer
+Module32First,Module32Next,EnumProcessModules,EnumProcessModulesEx|1|yüklü modülleri gezer
+Thread32First,Thread32Next|1|iş parçacığı listesinde gezer
+EnumProcesses,WTSEnumerateProcesses|2|çalışan süreçleri listeler
+CreateThread,_beginthreadex|2|{2:@ fonksiyonunu ayrı bir iş parçacığında|yeni bir iş parçacığı} başlatır
+_beginthread|2|{0:@ fonksiyonunu ayrı bir iş parçacığında|yeni bir iş parçacığı} başlatır
+SuspendThread,NtSuspendThread|2|bir iş parçacığını duraklatır
+ResumeThread,NtResumeThread|2|duran bir iş parçacığını sürdürür
+OpenThread|1|bir iş parçacığını açar
+ExitThread,_endthreadex,_endthread|1|iş parçacığını bitirir
+TerminateThread|2|bir iş parçacığını zorla bitirir
+GetThreadContext,Wow64GetThreadContext,NtGetContextThread|2|iş parçacığının yazmaçlarını okur
+ExitProcess,exit,_exit,quick_exit,_cexit,_c_exit|1|programı {0:@ koduyla |}kapatır
+GetExitCodeProcess,GetExitCodeThread|1|çıkış kodunu okur
+GetCurrentProcess,GetCurrentThread,GetCurrentProcessId,GetCurrentThreadId,GetProcessId,GetThreadId|0|kendi kimliğini öğrenir
+QueryFullProcessImageName,GetProcessImageFileName|1|bir sürecin dosya yolunu öğrenir
+SetPriorityClass,SetThreadPriority|1|çalışma önceliğini değiştirir
+SetProcessAffinityMask,SetThreadAffinityMask|1|çalışacağı işlemci çekirdeklerini seçer
+CreatePipe|1|süreçler arası boru oluşturur
+CreateNamedPipe|2|{0:@ adlı |}adlandırılmış boru oluşturur
+ConnectNamedPipe|1|boruya bağlanan olmasını bekler
+CallNamedPipe,WaitNamedPipe,PeekNamedPipe,TransactNamedPipe|1|boru üzerinden haberleşir
+CreateJobObject,AssignProcessToJobObject,SetInformationJobObject|1|süreci bir iş grubuna alır
+TlsAlloc,TlsGetValue,TlsSetValue,TlsFree,FlsAlloc,FlsGetValue,FlsSetValue,FlsFree|0|iş parçacığına özel veri tutar
+QueueUserWorkItem,CreateThreadpoolWork,SubmitThreadpoolWork,CreateThreadpoolTimer,SetThreadpoolTimer,CreateTimerQueueTimer|1|işi arka plan havuzuna verir
+ConvertThreadToFiber,CreateFiber,SwitchToFiber|2|fiber ile çalışma akışını değiştirir
+SetErrorMode|1|hata pencerelerinin çıkmasını kapatır
+SetProcessMitigationPolicy|2|sürecin koruma ayarlarını değiştirir
+IsWow64Process,IsWow64Process2|1|32 bit çalışıp çalışmadığına bakar
+Wow64DisableWow64FsRedirection|1|64 bit sistem klasörüne doğrudan erişir
+#
+# --- başka sürece müdahale ---
+WriteProcessMemory,NtWriteVirtualMemory|3|başka bir sürecin belleğine yazar
+ReadProcessMemory,NtReadVirtualMemory|2|başka bir sürecin belleğini okur
+VirtualAllocEx,VirtualAllocExNuma|3|başka bir süreçte {2:@ bayt |}bellek ayırır{4?EXECUTE: (çalıştırılabilir)|}
+VirtualProtectEx|3|başka bir süreçteki bellek iznini değiştirir
+VirtualFreeEx|2|başka bir süreçteki belleği bırakır
+VirtualQueryEx|2|başka bir sürecin bellek haritasına bakar
+CreateRemoteThread,CreateRemoteThreadEx,RtlCreateUserThread,NtCreateThreadEx|3|başka bir süreçte iş parçacığı başlatır
+QueueUserAPC,QueueUserAPC2,NtQueueApcThread,NtQueueApcThreadEx|3|bir iş parçacığına çalıştırılacak kod sıralar (APC)
+SetThreadContext,Wow64SetThreadContext,NtSetContextThread|3|bir iş parçacığının yazmaçlarını değiştirir
+NtUnmapViewOfSection|3|bir sürecin bellek görüntüsünü kaldırır
+NtMapViewOfSection,MapViewOfFile2,MapViewOfFile3|3|belleği başka bir sürece eşler
+NtCreateSection|2|paylaşılan bellek bölümü oluşturur
+SetWindowsHookEx,SetWindowsHook|3|{0?KEYBOARD:klavye|{0?MOUSE:fare|{0?GETMESSAGE/CALLWND:pencere iletisi|Windows}}} kancası kurar
+CallNextHookEx|0|kancayı sıradakine iletir
+UnhookWindowsHookEx|1|kancayı kaldırır
+SetWinEventHook|2|pencere olaylarını izler
+#
+# --- bellek ---
+VirtualAlloc,VirtualAlloc2,NtAllocateVirtualMemory|1|{1:@ bayt |}bellek ayırır{3?EXECUTE: (çalıştırılabilir)^|}
+VirtualProtect,NtProtectVirtualMemory|2|bellek iznini {2:@ olarak |}değiştirir{2?EXECUTE:^|}
+VirtualFree,NtFreeVirtualMemory|0|belleği bırakır
+VirtualQuery,NtQueryVirtualMemory|1|bellek bölgesinin bilgisine bakar
+VirtualLock|1|belleğin diske yazılmasını önler
+CreateFileMapping,CreateFileMappingFromApp|1|{5:@ adlı |}paylaşılan bellek oluşturur
+OpenFileMapping|1|{2:@ adlı |}paylaşılan belleği açar
+MapViewOfFile,MapViewOfFileEx|1|dosyayı belleğe eşler
+UnmapViewOfFile|0|eşlenen dosyayı bırakır
+HeapAlloc,HeapReAlloc,HeapFree,HeapSize,HeapCreate,HeapDestroy,HeapValidate,GetProcessHeap,RtlAllocateHeap,RtlFreeHeap,RtlReAllocateHeap,GlobalAlloc,GlobalFree,GlobalLock,GlobalUnlock,GlobalSize,LocalAlloc,LocalFree,LocalReAlloc,malloc,calloc,realloc,free,_aligned_malloc,_aligned_free,_msize,operator new,operator delete,operator new[],operator delete[],CoTaskMemAlloc,CoTaskMemFree|0|bellek ayırır ya da bırakır
+memcpy,memmove,memcpy_s,memmove_s,wmemcpy,RtlMoveMemory,RtlCopyMemory|0|veri kopyalar
+memset,RtlZeroMemory,RtlFillMemory,SecureZeroMemory,RtlSecureZeroMemory|0|belleği doldurur
+memcmp,RtlCompareMemory|0|veri karşılaştırır
+FlushInstructionCache|2|yazdığı kodu çalıştırılmaya hazırlar^
+#
+# --- modül ---
+LoadLibrary,LoadLibraryEx,LdrLoadDll|1|{0:@ kütüphanesini|bir kütüphaneyi} yükler
+GetProcAddress,LdrGetProcedureAddress,LdrGetProcedureAddressEx|1|{1:@ fonksiyonunun|bir API fonksiyonunun} adresini bulur
+GetModuleHandle,GetModuleHandleEx,LdrGetDllHandle,LdrGetDllHandleEx|0|{0:@ modülünü|kendi modülünü} bulur
+FreeLibrary,FreeLibraryAndExitThread|0|kütüphaneyi bırakır
+GetModuleFileName|1|{0?hModule/hInst/hMod:bir modülün dosya yolunu öğrenir|kendi dosya yolunu öğrenir}
+GetModuleFileNameEx,GetModuleBaseName,GetModuleInformation|1|bir modülün bilgisini okur
+DisableThreadLibraryCalls|0|iş parçacığı bildirimlerini kapatır
+SetDllDirectory,AddDllDirectory,SetDefaultDllDirectories|1|kütüphane arama yolunu değiştirir
+#
+# --- servis ---
+OpenSCManager|1|servis yöneticisine bağlanır
+CreateService|3|{1:@ adlı |}Windows servisi kurar
+OpenService|1|{1:@ servisini|bir servisi} açar
+StartService|2|bir servisi başlatır
+ControlService,ControlServiceEx|2|bir servise komut gönderir{1?STOP/1: (durdurur)|}
+DeleteService|3|bir servisi siler
+ChangeServiceConfig,ChangeServiceConfig2|2|servis ayarlarını değiştirir
+QueryServiceStatus,QueryServiceStatusEx,QueryServiceConfig|1|servisin durumuna bakar
+EnumServicesStatus,EnumServicesStatusEx|2|servisleri listeler
+StartServiceCtrlDispatcher|2|servis olarak çalışmaya başlar
+RegisterServiceCtrlHandler,RegisterServiceCtrlHandlerEx|2|servis denetim fonksiyonunu kaydeder
+SetServiceStatus|1|servisin durumunu bildirir
+CloseServiceHandle|0|servis tutamacını kapatır
+RegisterEventSource,ReportEvent,DeregisterEventSource|1|Windows olay günlüğüne yazar
+ClearEventLog,EvtClearLog|3|Windows olay günlüğünü siler
+#
+# --- pencere ---
+RegisterClass,RegisterClassEx|1|pencere sınıfını kaydeder
+CreateWindowEx,CreateWindow|2|{2:@ başlıklı |}pencere oluşturur
+DestroyWindow|1|pencereyi kapatır
+ShowWindow,ShowWindowAsync|1|pencereyi {1?SW_HIDE:gizler^|gösterir}
+UpdateWindow,InvalidateRect,RedrawWindow|0|pencereyi yeniden çizdirir
+MoveWindow,SetWindowPos|1|pencerenin yerini ya da boyunu değiştirir
+MessageBox,MessageBoxEx,MessageBoxTimeout,MessageBoxIndirect|2|{1:@ iletisini|bir ileti kutusu} gösterir
+DialogBoxParam,DialogBoxIndirectParam,CreateDialogParam,CreateDialogIndirectParam|2|iletişim penceresi açar
+EndDialog|1|iletişim penceresini kapatır
+GetMessage,PeekMessage|1|pencere iletilerini bekler
+TranslateMessage,DispatchMessage,TranslateAccelerator,IsDialogMessage|0|pencere iletisini dağıtır
+DefWindowProc,DefDlgProc,CallWindowProc,DefFrameProc,DefMDIChildProc|0|kalan iletileri Windows'a bırakır
+PostQuitMessage|1|pencere döngüsünü bitirir
+SendMessage,PostMessage,SendMessageTimeout,SendNotifyMessage,SendDlgItemMessage,PostThreadMessage|1|pencereye {1:@ iletisi|ileti} gönderir
+SetWindowText,SetDlgItemText|1|pencere yazısını {1:@ olarak |}değiştirir
+GetWindowText,GetDlgItemText,GetWindowTextLength|1|pencere yazısını okur
+GetDlgItem,GetDlgItemInt,SetDlgItemInt|0|penceredeki bir öğeye ulaşır
+FindWindow,FindWindowEx|2|{0:@ sınıfındaki |}{1:@ başlıklı |}pencereyi arar
+EnumWindows,EnumChildWindows,EnumThreadWindows,EnumDesktopWindows|2|açık pencereleri listeler
+GetForegroundWindow|2|öndeki pencereyi bulur
+SetForegroundWindow,BringWindowToTop,SetActiveWindow|1|bir pencereyi öne getirir
+SetLayeredWindowAttributes,UpdateLayeredWindow|2|pencerenin saydamlığını değiştirir
+SetWindowDisplayAffinity|3|pencerenin ekran görüntüsünde çıkmasını önler
+SetWindowLong,SetWindowLongPtr,GetWindowLong,GetWindowLongPtr,SetClassLong,SetClassLongPtr|0|pencerenin bir özelliğini okur ya da değiştirir
+GetWindowRect,GetClientRect,ClientToScreen,ScreenToClient,GetWindow,GetParent,GetDesktopWindow,IsWindow,IsWindowVisible,IsIconic,GetClassName|0|pencerenin bilgisine bakar
+SetTimer|1|{2:@ ms aralıklı |}zamanlayıcı kurar
+KillTimer|0|zamanlayıcıyı durdurur
+Shell_NotifyIcon|1|bildirim alanında simge gösterir
+TrackPopupMenu,TrackPopupMenuEx|1|açılır menü gösterir
+CreateMenu,CreatePopupMenu,AppendMenu,InsertMenu,InsertMenuItem,SetMenu|0|menü hazırlar
+LoadIcon,LoadIconWithScaleDown,LoadCursor,LoadImage,LoadBitmap,SetCursor,LoadAccelerators|0|simge ya da imleç yükler
+InitCommonControls,InitCommonControlsEx|0|ortak arayüz öğelerini hazırlar
+DragAcceptFiles,DragQueryFile|1|pencereye bırakılan dosyaları alır
+DwmSetWindowAttribute,DwmExtendFrameIntoClientArea,DwmGetColorizationColor|1|pencere görünümünü ayarlar
+SetProcessDPIAware,SetProcessDpiAwareness,SetProcessDpiAwarenessContext|0|yüksek çözünürlük desteğini açar
+ExitWindowsEx,InitiateSystemShutdown,InitiateSystemShutdownEx,InitiateShutdown,NtShutdownSystem|3|bilgisayarı kapatır ya da yeniden başlatır
+LockWorkStation|2|bilgisayarı kilitler
+SystemParametersInfo|1|{0?DESKWALLPAPER:masaüstü duvar kâğıdını değiştirir^|Windows arayüz ayarını okur ya da değiştirir}
+CreateDesktop,OpenDesktop,SwitchDesktop,OpenInputDesktop|3|ayrı bir masaüstü kullanır
+#
+# --- çizim, ekran ---
+BeginPaint,EndPaint|0|pencereyi çizer
+TextOut,ExtTextOut|1|pencereye {3:@ |}yazı çizer
+DrawText,DrawTextEx|1|pencereye {1:@ |}yazı çizer
+BitBlt,StretchBlt,AlphaBlend,TransparentBlt|2|görüntü kopyalar
+PrintWindow|2|bir pencerenin görüntüsünü alır
+GetDIBits,GetBitmapBits|2|görüntünün piksellerini okur
+SetDIBitsToDevice,StretchDIBits,SetDIBits|1|pikselleri ekrana çizer
+CreateCompatibleBitmap,CreateDIBSection,CreateBitmap,CreateCompatibleDC|1|bellekte görüntü oluşturur
+GetDC,GetDCEx,GetWindowDC,CreateDC|1|{0?DISPLAY:ekranın|çizim yapılacak yüzeyi} alır
+ReleaseDC,DeleteDC,DeleteObject,SelectObject,CreateSolidBrush,CreatePen,CreateFont,CreateFontIndirect,SetBkMode,SetBkColor,SetTextColor,GetStockObject,GetDeviceCaps,FillRect,Rectangle,LineTo,MoveToEx,Ellipse,RoundRect,FrameRect,GetTextExtentPoint32,GetTextMetrics|0|çizim yapar
+GdiplusStartup|1|GDI+ görüntü kitaplığını başlatır
+GdipSaveImageToFile|2|görüntüyü dosyaya kaydeder
+GdipSaveImageToStream|2|görüntüyü belleğe kaydeder
+GdipCreateBitmapFromFile,GdipLoadImageFromFile,GdipLoadImageFromStream,GdipCreateBitmapFromStream|1|görüntü dosyası yükler
+D3D11CreateDevice,D3D11CreateDeviceAndSwapChain,D3D12CreateDevice,Direct3DCreate9,Direct3DCreate9Ex,CreateDXGIFactory,CreateDXGIFactory1,CreateDXGIFactory2|2|Direct3D ekran kartı bağlantısı kurar
+EnumDisplayMonitors,GetMonitorInfo,EnumDisplayDevices,EnumDisplaySettings,MonitorFromWindow,MonitorFromPoint|1|ekranların bilgisini okur
+ChangeDisplaySettings,ChangeDisplaySettingsEx|2|ekran çözünürlüğünü değiştirir
+#
+# --- klavye, fare, pano ---
+GetAsyncKeyState|3|{0:@ tuşu|bir tuş} basılı mı diye bakar
+GetKeyState|1|{0:@ tuşu|bir tuş} basılı mı diye bakar
+GetKeyboardState|2|bütün tuşların durumunu okur
+RegisterRawInputDevices|3|klavye ya da fareyi doğrudan dinlemeye başlar
+GetRawInputData,GetRawInputBuffer|2|klavye ya da farenin ham verisini okur
+SendInput|2|klavye ya da fare hareketi üretir
+keybd_event|2|tuşa basılmış gibi yapar
+mouse_event|2|fareye basılmış gibi yapar
+MapVirtualKey,MapVirtualKeyEx,ToUnicode,ToUnicodeEx,ToAscii,ToAsciiEx,VkKeyScan,GetKeyNameText|2|tuş kodunu karaktere çevirir
+GetCursorPos|1|farenin yerini okur
+SetCursorPos|2|fareyi hareket ettirir
+ClipCursor|2|fareyi bir alana hapseder
+BlockInput|3|klavye ve fareyi kilitler
+RegisterHotKey|1|kısayol tuşu kaydeder
+GetLastInputInfo|3|kullanıcının ne zamandır hareketsiz olduğuna bakar
+OpenClipboard|1|panoyu açar
+GetClipboardData|2|panodaki veriyi okur
+SetClipboardData|2|panoya veri koyar
+EmptyClipboard|1|panoyu boşaltır
+CloseClipboard,IsClipboardFormatAvailable,RegisterClipboardFormat|0|pano ile çalışır
+AddClipboardFormatListener,SetClipboardViewer|3|panoya kopyalananları izler
+#
+# --- şifreleme ---
+CryptAcquireContext|1|Windows şifreleme sağlayıcısını açar
+CryptReleaseContext,CryptDestroyHash,CryptDestroyKey,BCryptCloseAlgorithmProvider,BCryptDestroyKey,BCryptDestroyHash|0|şifreleme nesnesini bırakır
+CryptCreateHash|2|{1:@ |}özeti hesaplamaya başlar
+BCryptCreateHash|1|özet hesaplamaya başlar
+CryptHashData,BCryptHashData|1|veriyi özete katar
+CryptGetHashParam,BCryptFinishHash,BCryptHash|1|hesaplanan özeti alır
+CryptDeriveKey|2|{1:@ |}şifre anahtarı türetir
+CryptGenKey|2|{1:@ |}şifre anahtarı üretir
+CryptImportKey,BCryptImportKey,BCryptImportKeyPair,BCryptGenerateSymmetricKey,CryptImportPublicKeyInfo|2|şifre anahtarını yükler
+CryptExportKey,BCryptExportKey|2|şifre anahtarını dışarı verir
+CryptSetKeyParam,BCryptSetProperty,BCryptGetProperty,CryptGetKeyParam|0|şifreleme ayarını okur ya da değiştirir
+CryptEncrypt,BCryptEncrypt,NCryptEncrypt|3|veriyi şifreler
+CryptDecrypt,BCryptDecrypt,NCryptDecrypt|3|şifreli veriyi çözer
+CryptGenRandom,BCryptGenRandom,RtlGenRandom,SystemFunction036,ProcessPrng|1|güvenli rastgele sayı üretir
+BCryptOpenAlgorithmProvider|2|{1:@ algoritmasını|bir şifreleme algoritmasını} açar
+BCryptDeriveKeyPBKDF2|2|paroladan şifre anahtarı türetir
+CryptProtectData,CryptProtectMemory|2|veriyi bu kullanıcıya bağlı olarak şifreler
+CryptUnprotectData,CryptUnprotectMemory|3|kullanıcıya bağlı şifreli veriyi çözer
+CryptStringToBinary|2|{2?BASE64/1:Base64 |}metni veriye çevirir
+CryptBinaryToString|2|veriyi {2?BASE64/1:Base64 |}metne çevirir
+CryptSignHash,BCryptSignHash,CryptVerifySignature,BCryptVerifySignature|2|dijital imza ile çalışır
+CertOpenStore,CertOpenSystemStore,CertFindCertificateInStore,CertEnumCertificatesInStore,CertCloseStore,CertFreeCertificateContext|1|sertifikalarla çalışır
+CertAddCertificateContextToStore,CertAddEncodedCertificateToStore|3|Windows'a sertifika ekler
+WinVerifyTrust,CryptQueryObject|2|bir dosyanın dijital imzasını denetler
+RtlDecompressBuffer,RtlDecompressBufferEx,Decompress|2|sıkıştırılmış veriyi açar
+RtlCompressBuffer,Compress|2|veriyi sıkıştırır
+#
+# --- yetki ---
+OpenProcessToken,OpenThreadToken|1|sürecin yetki bilgisini açar
+LookupPrivilegeValue|2|{1:@ yetkisini|bir yetkiyi} bulur{1?Debug:^|}
+AdjustTokenPrivileges,RtlAdjustPrivilege|3|kendi yetkilerini açar ya da kapatır
+GetTokenInformation|1|yetki bilgisini okur
+CheckTokenMembership,IsUserAnAdmin|2|yönetici mi diye bakar
+AllocateAndInitializeSid,InitializeSid,EqualSid,FreeSid,ConvertSidToStringSid,ConvertStringSidToSid,LookupAccountSid,LookupAccountName|1|kullanıcı kimliğiyle çalışır
+DuplicateToken,DuplicateTokenEx|3|bir kullanıcının yetkisini kopyalar
+ImpersonateLoggedOnUser,ImpersonateSelf,SetThreadToken,ImpersonateNamedPipeClient|3|başka bir kullanıcının yetkisiyle çalışır
+RevertToSelf|1|kendi yetkisine döner
+LogonUser,LogonUserEx|3|bir kullanıcı adına oturum açar
+SetSecurityInfo,SetNamedSecurityInfo,SetFileSecurity,SetKernelObjectSecurity,RegSetKeySecurity|2|erişim izinlerini değiştirir
+InitializeSecurityDescriptor,SetSecurityDescriptorDacl,SetEntriesInAcl,ConvertStringSecurityDescriptorToSecurityDescriptor|1|erişim izinlerini hazırlar
+CredEnumerate,CredRead|3|Windows'ta kayıtlı parolaları okur
+VaultEnumerateItems,VaultGetItem|3|Windows kasasındaki parolaları okur
+LsaRetrievePrivateData,LsaEnumerateLogonSessions,LsaOpenPolicy|3|Windows güvenlik verisini okur
+NetUserAdd,NetLocalGroupAddMembers|3|Windows'a kullanıcı ekler ya da yetkisini değiştirir
+#
+# --- kullanıcı ve sistem bilgisi ---
+GetUserName,GetUserNameEx|2|kullanıcı adını öğrenir
+GetComputerName,GetComputerNameEx|2|bilgisayar adını öğrenir
+GetSystemInfo,GetNativeSystemInfo|1|işlemci bilgisini okur
+GetVersion,GetVersionEx,RtlGetVersion,RtlGetNtVersionNumbers,VerifyVersionInfo,IsWindowsVersionOrGreater|1|Windows sürümünü öğrenir
+GlobalMemoryStatus,GlobalMemoryStatusEx,GetPhysicallyInstalledSystemMemory|1|bellek miktarını öğrenir
+GetSystemMetrics,GetSystemMetricsForDpi|0|ekran ölçülerini okur
+GetEnvironmentVariable,getenv,_wgetenv,_dupenv_s|1|{0:@ ortam değişkenini|bir ortam değişkenini} okur
+SetEnvironmentVariable,_putenv,_putenv_s|1|{0:@ ortam değişkenini|bir ortam değişkenini} değiştirir
+ExpandEnvironmentStrings|1|{0:@ içindeki |}ortam değişkenlerini açar
+GetEnvironmentStrings,FreeEnvironmentStrings|0|ortam değişkenlerini okur
+GetSystemDirectory,GetWindowsDirectory,GetSystemWindowsDirectory|1|Windows klasörünü öğrenir
+GetLocaleInfo,GetLocaleInfoEx,GetUserDefaultLCID,GetSystemDefaultLCID,GetUserDefaultLangID,GetSystemDefaultLangID,GetUserDefaultLocaleName|1|bölge ayarını öğrenir
+GetUserDefaultUILanguage,GetSystemDefaultUILanguage,GetKeyboardLayout,GetKeyboardLayoutList|2|kullanıcının dilini öğrenir
+GetCommandLine,CommandLineToArgv|1|komut satırını okur
+GetStartupInfo|0|başlangıç bilgisini okur
+NetUserEnum,NetUserGetInfo,NetLocalGroupEnum,NetLocalGroupGetMembers,NetWkstaGetInfo|2|Windows kullanıcılarını listeler
+NtQuerySystemInformation|2|sistem bilgisini sorgular
+IsProcessorFeaturePresent|0|işlemci özelliğine bakar
+GetSystemPowerStatus,SetThreadExecutionState|1|güç durumuyla ilgilenir
+GetCurrentHwProfile|2|donanım kimliğini okur
+WTSQuerySessionInformation,WTSGetActiveConsoleSessionId,WTSEnumerateSessions,ProcessIdToSessionId|1|oturum bilgisini okur
+#
+# --- hata ayıklayıcı ---
+IsDebuggerPresent|3|hata ayıklayıcı var mı diye bakar
+CheckRemoteDebuggerPresent|3|hata ayıklayıcı var mı diye bakar
+NtQueryInformationProcess|2|{1?DebugPort/7/0x1E/30/0x1F/31:hata ayıklayıcı var mı diye bakar^|süreç bilgisini sorgular}
+NtSetInformationThread|2|{1?HideFromDebugger/17/0x11:iş parçacığını hata ayıklayıcıdan gizler^|iş parçacığı ayarını değiştirir}
+NtQueryInformationThread,NtQueryObject|1|çekirdekten nesne bilgisi sorar
+OutputDebugString|1|hata ayıklayıcıya {0:@ iletisini|ileti} gönderir
+DebugBreak,__debugbreak,DbgBreakPoint|2|hata ayıklayıcıda durur
+DebugActiveProcess,WaitForDebugEvent,WaitForDebugEventEx,ContinueDebugEvent,DebugActiveProcessStop|3|başka bir programın hatalarını ayıklar
+#
+# --- zaman ---
+Sleep,SleepEx|1|{0:@ ms|bir süre} bekler
+NtDelayExecution,_Thrd_sleep,_Thrd_sleep_for|1|bir süre bekler
+GetSystemTime,GetLocalTime,GetSystemTimeAsFileTime,GetSystemTimePreciseAsFileTime,time,_time64,_time32,_Xtime_get_ticks|1|tarih ve saati okur
+GetTickCount,GetTickCount64,timeGetTime,clock,NtQuerySystemTime|1|geçen süreyi ölçer
+QueryPerformanceCounter,QueryPerformanceFrequency,_Query_perf_counter,_Query_perf_frequency,NtQueryPerformanceCounter|1|hassas süre ölçer
+FileTimeToSystemTime,SystemTimeToFileTime,FileTimeToLocalFileTime,LocalFileTimeToFileTime,SystemTimeToTzSpecificLocalTime,localtime,_localtime64,_localtime64_s,gmtime,_gmtime64,_gmtime64_s,mktime,_mktime64,strftime,wcsftime,GetDateFormat,GetTimeFormat|0|tarihi çevirir
+SetSystemTime,SetLocalTime|3|bilgisayarın saatini değiştirir
+GetTimeZoneInformation|1|saat dilimini öğrenir
+#
+# --- eşzamanlama ---
+CreateMutex,CreateMutexEx|2|{2:@ adlı |}kilit nesnesi (mutex) oluşturur
+OpenMutex|2|{2:@ adlı |}kilit nesnesi (mutex) var mı diye bakar
+ReleaseMutex|0|kilidi bırakır
+CreateEvent,CreateEventEx,OpenEvent|1|{3:@ adlı |}olay nesnesi oluşturur
+SetEvent,ResetEvent,PulseEvent|0|olayı bildirir
+CreateSemaphore,CreateSemaphoreEx,ReleaseSemaphore|1|sayaçlı kilit (semaphore) kullanır
+WaitForSingleObject,WaitForSingleObjectEx,NtWaitForSingleObject|1|{1?INFINITE/0xFFFFFFFF:bir işin bitmesini bekler|{1:bir işin bitmesini en çok @ ms bekler|bir işin bitmesini bekler}}
+WaitForMultipleObjects,WaitForMultipleObjectsEx,MsgWaitForMultipleObjects,MsgWaitForMultipleObjectsEx,WaitForInputIdle,NtWaitForMultipleObjects|1|birkaç işin bitmesini bekler
+InitializeCriticalSection,InitializeCriticalSectionEx,InitializeCriticalSectionAndSpinCount,EnterCriticalSection,LeaveCriticalSection,TryEnterCriticalSection,DeleteCriticalSection,InitializeSRWLock,AcquireSRWLockExclusive,ReleaseSRWLockExclusive,AcquireSRWLockShared,ReleaseSRWLockShared,TryAcquireSRWLockExclusive,InitOnceExecuteOnce,InitOnceBeginInitialize,InitOnceComplete,_Mtx_init,_Mtx_lock,_Mtx_unlock,_Mtx_destroy,_Cnd_wait,_Cnd_signal,_Cnd_broadcast,SleepConditionVariableSRW,SleepConditionVariableCS,WakeConditionVariable,WakeAllConditionVariable,InitializeConditionVariable|0|iş parçacıklarını sıraya sokar
+#
+# --- kaynak ---
+FindResource,FindResourceEx|1|{1:@ |}gömülü kaynağını bulur
+LoadResource|1|gömülü kaynağı yükler
+LockResource,SizeofResource,FreeResource|0|gömülü kaynağa ulaşır
+EnumResourceNames,EnumResourceTypes|1|gömülü kaynakları listeler
+BeginUpdateResource,UpdateResource,EndUpdateResource|3|bir programın gömülü kaynağını değiştirir
+LoadString|1|kaynaktan yazı okur
+GetFileVersionInfo,GetFileVersionInfoSize,GetFileVersionInfoEx,VerQueryValue|1|bir dosyanın sürüm bilgisini okur
+#
+# --- COM ---
+CoInitialize,CoInitializeEx,OleInitialize|1|COM'u başlatır
+CoUninitialize,OleUninitialize|0|COM'u kapatır
+CoCreateInstance,CoCreateInstanceEx,CoGetClassObject,CoGetObject|2|COM nesnesi oluşturur
+CoInitializeSecurity,CoSetProxyBlanket|1|COM güvenlik ayarını yapar
+CLSIDFromString,CLSIDFromProgID,IIDFromString|1|{0:@ |}COM kimliğini bulur
+SysAllocString,SysAllocStringLen,SysFreeString,SysStringLen,VariantInit,VariantClear,VariantCopy,VariantChangeType,SafeArrayCreate,SafeArrayDestroy,SafeArrayGetElement,SafeArrayPutElement,SafeArrayAccessData,SafeArrayUnaccessData|0|COM verisi hazırlar
+#
+# --- konsol ---
+printf,wprintf,puts,_putws,putchar,putwchar,printf_s,wprintf_s,_cprintf|1|ekrana {0:@ |yazı }yazar
+fprintf,fwprintf,vfprintf,fprintf_s|1|{1:@ |yazı }yazar
+__stdio_common_vfprintf,__stdio_common_vfwprintf,__stdio_common_vfprintf_s|1|ekrana {2:@ |yazı }yazar
+scanf,wscanf,scanf_s,gets,gets_s,_getws,getchar,getwchar,_getch,_getwch,_getche,__stdio_common_vfscanf|1|klavyeden giriş okur
+WriteConsole,WriteConsoleOutput,WriteConsoleOutputCharacter|1|konsola {1:@ |}yazar
+ReadConsole,ReadConsoleInput|1|konsoldan okur
+AllocConsole|1|konsol penceresi açar
+FreeConsole|2|konsol penceresini kapatır
+AttachConsole|1|başka bir programın konsoluna bağlanır
+SetConsoleTitle|1|konsol başlığını {0:@ olarak |}değiştirir
+SetConsoleCtrlHandler|1|konsolun kapatılmasını yakalar
+SetConsoleTextAttribute,SetConsoleCursorPosition,SetConsoleMode,GetConsoleMode,SetConsoleOutputCP,SetConsoleCP,GetConsoleScreenBufferInfo,GetStdHandle,SetStdHandle,GetConsoleWindow,__acrt_iob_func,GetConsoleCP,GetConsoleOutputCP|0|konsolu ayarlar
+#
+# --- hata yakalama ---
+SetUnhandledExceptionFilter|1|yakalanmayan hatalar için işleyici kurar
+UnhandledExceptionFilter|1|yakalanmayan hatayı bildirir
+AddVectoredExceptionHandler,AddVectoredContinueHandler|2|hataları herkesten önce yakalayan işleyici kurar
+RemoveVectoredExceptionHandler|1|hata işleyicisini kaldırır
+RaiseException,NtRaiseException,RtlRaiseException|2|bilerek istisna oluşturur
+_CxxThrowException|1|C++ istisnası fırlatır
+GetLastError,SetLastError,_errno,_set_errno,RtlNtStatusToDosError|0|hata koduna bakar
+FormatMessage|0|hatanın açıklamasını alır
+MiniDumpWriteDump|3|bir sürecin belleğini dosyaya döker
+abort,terminate,std::terminate,_invoke_watson,_invalid_parameter_noinfo_noreturn,__fastfail|1|programı hata ile bitirir
+IsDBCSLeadByte,signal,raise|0|işaret (signal) ile çalışır
+SymInitialize,SymFromAddr,SymGetLineFromAddr64,StackWalk64,RtlCaptureStackBackTrace,CaptureStackBackTrace|1|çağrı yığınını çözer
+#
+# --- metin ---
+strcmp,strncmp,_stricmp,_strnicmp,lstrcmp,lstrcmpi,wcscmp,wcsncmp,_wcsicmp,_wcsnicmp,StrCmp,StrCmpI,StrCmpN,StrCmpNI,strcoll,CompareString,CompareStringEx,CompareStringOrdinal|1|{1:metni @ ile|iki metni} karşılaştırır
+strstr,wcsstr,StrStr,StrStrI,_mbsstr|1|metinde {1:@ |bir parça }arar
+strchr,wcschr,strrchr,wcsrchr,memchr,wmemchr,StrChr,StrRChr|1|metinde {1c:@ karakterini|bir karakter} arar
+strpbrk,wcspbrk,strspn,strcspn|1|metinde belirli karakterleri arar
+strlen,wcslen,strnlen,wcsnlen,lstrlen|0|metnin boyunu ölçer
+strcpy,strncpy,strcpy_s,strncpy_s,wcscpy,wcsncpy,wcscpy_s,wcsncpy_s,lstrcpy,lstrcpyn,StringCchCopy,strdup,_strdup,_wcsdup,strcat,strncat,strcat_s,strncat_s,wcscat,wcsncat,wcscat_s,lstrcat,StringCchCat|0|metin kopyalar ya da birleştirir
+sprintf,_snprintf,snprintf,sprintf_s,_snprintf_s,swprintf,_snwprintf,swprintf_s,wsprintf,wvsprintf,vsprintf,vsnprintf,_vsnprintf,vswprintf,_vsnwprintf|1|{1:@ biçiminde |}metin hazırlar
+__stdio_common_vsprintf,__stdio_common_vswprintf,__stdio_common_vsprintf_s,__stdio_common_vsnprintf_s,__stdio_common_vswprintf_s,__stdio_common_vsnwprintf_s|1|{3:@ biçiminde |}metin hazırlar
+sscanf,swscanf,sscanf_s,__stdio_common_vsscanf,__stdio_common_vswscanf|1|metinden değer okur
+strtok,strtok_s,wcstok,wcstok_s|1|metni parçalara ayırır
+atoi,atol,_atoi64,_wtoi,_wtol,_wtoi64,strtol,strtoul,strtoll,strtoull,_strtoi64,_strtoui64,wcstol,wcstoul,wcstoull,StrToInt,StrToIntEx,atof,strtod,wcstod|1|metni sayıya çevirir
+_itoa,_ltoa,_ultoa,_i64toa,_ui64toa,_itow,_ultow,_itoa_s|1|sayıyı metne çevirir
+MultiByteToWideChar,WideCharToMultiByte,mbstowcs,wcstombs,mbstowcs_s,wcstombs_s,RtlUnicodeStringToAnsiString,RtlAnsiStringToUnicodeString|0|metnin karakter kodlamasını çevirir
+tolower,toupper,towlower,towupper,_strlwr,_strupr,_wcslwr,_wcsupr,CharUpper,CharLower,CharUpperBuff,CharLowerBuff,LCMapString,LCMapStringEx|0|büyük/küçük harf çevirir
+isalpha,isdigit,isspace,isalnum,isupper,islower,isprint,ispunct,isxdigit,iswalpha,iswdigit,iswspace,iswalnum,GetStringType,_isctype,__pctype_func|0|karakterin türüne bakar
+CharNext,CharPrev,RtlInitUnicodeString,RtlInitAnsiString,RtlFreeUnicodeString,RtlFreeAnsiString,setlocale,_wsetlocale,localeconv|0|metinle çalışır
+regcomp,regexec|1|metinde kalıp arar
+#
+# --- matematik ---
+rand,rand_s|1|rastgele sayı üretir
+srand|0|rastgele sayı üretecini başlatır
+sin,cos,tan,asin,acos,atan,atan2,sinh,cosh,tanh,sqrt,pow,exp,log,log10,log2,floor,ceil,fmod,round,trunc,cbrt,hypot,sinf,cosf,tanf,sqrtf,powf,expf,logf,log10f,floorf,ceilf,fmodf,atan2f,atanf,acosf,asinf,ldexp,frexp,modf|0|matematik işlemi yapar
+qsort,qsort_s,bsearch|1|listeyi sıralar ya da içinde arar
+#
+# --- ses, yazıcı ---
+PlaySound,sndPlaySound|1|{0:@ |}sesini çalar
+waveInOpen,waveInStart|3|mikrofondan ses kaydeder
+waveOutOpen,waveOutWrite,mciSendString,mciSendCommand|1|ses çalar
+capCreateCaptureWindow|3|kameraya bağlanır
+Beep,MessageBeep|1|bip sesi çıkarır
+StartDoc,OpenPrinter,WritePrinter,PrintDlg|1|yazıcıya gönderir
+#
+# --- C çalışma zamanı ---
+CloseHandle,NtClose,DuplicateHandle,SetHandleInformation,GetHandleInformation|0|tutamacı kapatır
+atexit,_onexit,_register_onexit_function,_crt_atexit,_execute_onexit_table,_initialize_onexit_table,_initterm,_initterm_e,_set_app_type,__set_app_type,_configthreadlocale,_set_fmode,__p__commode,_seh_filter_exe,_seh_filter_dll,_initialize_narrow_environment,_initialize_wide_environment,_configure_narrow_argv,_configure_wide_argv,_get_initial_narrow_environment,_get_initial_wide_environment,__p___argc,__p___argv,__p___wargv,_register_thread_local_exe_atexit_callback,_set_new_mode,_controlfp_s,__setusermatherr,__std_exception_copy,__std_exception_destroy,__CxxFrameHandler3,__CxxFrameHandler4,__C_specific_handler,_except_handler4_common,__current_exception,__current_exception_context,__vcrt_InitializeCriticalSectionEx,InitializeSListHead,RtlCaptureContext,RtlLookupFunctionEntry,RtlVirtualUnwind,RtlUnwind,RtlUnwindEx,EncodePointer,DecodePointer,RtlPcToFileHeader,InterlockedFlushSList,InterlockedPushEntrySList|0|C çalışma zamanını hazırlar

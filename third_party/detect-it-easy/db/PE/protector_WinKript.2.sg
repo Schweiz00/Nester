@@ -1,0 +1,16 @@
+// Detect It Easy: detection rule file
+// Author: BJNFNE <bjnfne@web.de>
+
+// https://www.gbppr.net/cracking/playtools/exe-protectors/win/winkript.zip
+meta("protector", "WinKript");
+
+function detect() {
+    var lastSection = PE.section[PE.getNumberOfSections() - 1];
+
+    if (PE.compareEP("33C08BB8........8B90........85FF74..33C950EB..8A0439C0C8..34..880439413BCA72..58") && lastSection && lastSection.Name === ".wkt0" && PE.isSignaturePresent(lastSection.FileOffset, lastSection.FileSize, "001040")) {
+        sVersion = "1.0";
+        bDetected = true;
+    }
+
+    return result();
+}

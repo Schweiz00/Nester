@@ -1,0 +1,24 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+// Reference (SpecAbstract modules/nfd_pe.cpp:676, 4596)
+
+meta("protector", "Fakus Cryptor");
+
+function detect() {
+    // NFD: PE32; import hashes (getImportHash64, getImportHash32)
+    if (!PE.is64()) {
+        var nHash64 = PE.getImportHash64(),
+            nHash32 = PE.getImportHash32(),
+            bHash = false;
+
+        if (nHash64 == 0x1c5896cc05 && nHash32 == 0x660aa806) {
+            sVersion = "1.4";
+            sOptions = "TEST";
+            bHash = true;
+        }
+
+        bDetected = bHash;
+    }
+
+    return result();
+}

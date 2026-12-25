@@ -1,0 +1,30 @@
+// Detect It Easy: detection rule file
+// Author: horsicq <horsicq@gmail.com>
+
+meta("cryptor", "Lightning Crypter");
+
+function detect() {
+    if (!PE.is64()) {
+        var nHash64 = PE.getImportHash64(),
+            nHash32 = PE.getImportHash32(),
+            bHash = false;
+
+        // Lightning Crypter ScanTime
+        if (nHash64 == 0x24bfbff151 && nHash32 == 0xea84dab2) {
+            sVersion = "1.0";
+            sOptions = "ScanTime";
+            bHash = true;
+        }
+
+        // Lightning Crypter Private
+        else if (nHash64 == 0x25a8480de5 && nHash32 == 0x208c1618) {
+            sVersion = "1.0";
+            sOptions = "Private";
+            bHash = true;
+        }
+
+        bDetected = bHash;
+    }
+
+    return result();
+}

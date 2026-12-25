@@ -1,0 +1,14 @@
+; Nester: kanca DLL C kitapligi kullanmaz; bu islevleri ntdll.dll verir, Windows SDK icindeki ntdll.lib ise onlari icermez.
+; Ozgun projedeki hazir ntdllp kitapliginin yerine bu listeden derleme sirasinda kitaplik yapilir
+LIBRARY ntdll.dll
+EXPORTS
+memcpy
+memset
+memcmp
+memmove
+wcslen
+wcscat
+wcscpy
+wcscmp
+_wcsicmp
+strlen

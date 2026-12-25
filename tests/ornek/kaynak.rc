@@ -1,0 +1,12 @@
+#include <windows.h>
+#include "kaynak.h"
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+S_ANA ICON "../../gui/nester.ico"
+GIZLI RCDATA { "sakli veri\0" }
+STRINGTABLE { M_SELAM "Hoş geldin" M_HATA "Dosya açılamadı" }
+P_AYAR DIALOGEX 0, 0, 200, 90
+CAPTION "Ayarlar"
+FONT 9, "Segoe UI"
+{ DEFPUSHBUTTON "Tamam", IDOK, 140, 70, 50, 14 }
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+STRINGTABLE { M_SELAM "Welcome" M_HATA "Cannot open the file" }

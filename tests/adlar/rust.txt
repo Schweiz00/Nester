@@ -1,0 +1,105 @@
+# Rust adları ve açılmış hâlleri. Örnekler Ghidra'nın RustDemanglerV0Test ve RustDemanglerLegacyTest dosyalarından (Apache 2.0); ömür adları ('a) bilerek yazılmaz
+_RC4f128	f128
+_RNqCs4fqI2P2rA04_11utf8_identsu30____7hkackfecea1cbdathfdh9hlq6y	utf8_idents::საჭმელად_გემრიელი_სადილი
+_RNCNCNgCs6DXkGYLi8lr_2cc5spawn00B5_	cc::spawn::{closure#0}::{closure#0}
+_RNCINkXs25_NgCsbmNqQUJIY6D_4core5sliceINyB9_4IterhENuNgNoBb_4iter8iterator8Iterator9rpositionNCNgNpB9_6memchr7memrchrs_0E0Bb_	<core::slice::Iter<u8> as core::iter::iterator::Iterator>::rposition::<core::slice::memchr::memrchr::{closure#1}>::{closure#0}
+_RINbNbCskIICzLVDPPb_5alloc5alloc8box_freeDINbNiB4_5boxed5FnBoxuEp6OutputuEL_ECs1iopQbuBiw2_3std	alloc::alloc::box_free::<dyn alloc::boxed::FnBox<(), Output = ()>>
+_RMC0WmRm1_m9_	<u32 is 1..=9>
+_RMC0WmORm1_m2_Rm5_m6_E	<u32 is 1..=2 | 5..=6>
+_RMC0INtC8arrayvec8ArrayVechKj7b_E	<arrayvec::ArrayVec<u8, 123>>
+_RIC0Kj7b_E	::<123>
+_RIC0KpE	::<_>
+_RIC0Khb_E	::<11>
+_RIC0Koff00ff00ff00ff00ff_E	::<0xff00ff00ff00ff00ff>
+_RIC0Ks98_E	::<152>
+_RIC0Kanb_E	::<-11>
+_RIC0Kb0_E	::<false>
+_RIC0Kb1_E	::<true>
+_RIC0Kc76_E	::<'v'>
+_RIC0Kc22_E	::<'"'>
+_RIC0Kca_E	::<'\n'>
+_RIC0Kc2202_E	::<'∂'>
+_RIC0Ke616263_E	::<{*"abc"}>
+_RIC0Ke27_E	::<{*"'"}>
+_RIC0Ke090a_E	::<{*"\t\n"}>
+_RIC0Kee28882c3bc_E	::<{*"∂ü"}>
+_RIC0Kee183a1e18390e183ade1839be18394e1839ae18390e183935fe18392e18394e1839be183a0e18398e18394e1839ae183985fe183a1e18390e18393e18398e1839ae18398_E	::<{*"საჭმელად_გემრიელი_სადილი"}>
+_RIC0Kef09f908af09fa688f09fa686f09f90ae20c2a720f09f90b6f09f9192e29895f09f94a520c2a720f09fa7a1f09f929bf09f929af09f9299f09f929c_E	::<{*"🐊🦈🦆🐮 § 🐶👒☕🔥 § 🧡💛💚💙💜"}>
+_RIC0KRe616263_E	::<"abc">
+_RIC0KRe27_E	::<"'">
+_RIC0KRe090a_E	::<"\t\n">
+_RIC0KRee28882c3bc_E	::<"∂ü">
+_RIC0KRee183a1e18390e183ade1839be18394e1839ae18390e183935fe18392e18394e1839be183a0e18398e18394e1839ae183985fe183a1e18390e18393e18398e1839ae18398_E	::<"საჭმელად_გემრიელი_სადილი">
+_RIC0KRef09f908af09fa688f09fa686f09f90ae20c2a720f09f90b6f09f9192e29895f09f94a520c2a720f09fa7a1f09f929bf09f929af09f9299f09f929c_E	::<"🐊🦈🦆🐮 § 🐶👒☕🔥 § 🧡💛💚💙💜">
+_RIC0KRpE	::<{&_}>
+_RIC0KRh7b_E	::<{&123}>
+_RIC0KRb0_E	::<{&false}>
+_RIC0KRc58_E	::<{&'X'}>
+_RIC0KRRRh0_E	::<{&&&0}>
+_RIC0KRRRe_E	::<{&&""}>
+_RIC0KQAEE	::<{&mut []}>
+_RIC0KAEE	::<{[]}>
+_RIC0KAj0_EE	::<{[0]}>
+_RIC0KAh1_h2_h3_EE	::<{[1, 2, 3]}>
+_RIC0KARe61_Re62_Re63_EE	::<{["a", "b", "c"]}>
+_RIC0KAAh1_h2_EAh3_h4_EEE	::<{[[1, 2], [3, 4]]}>
+_RIC0KTEE	::<{()}>
+_RIC0KTj0_EE	::<{(0,)}>
+_RIC0KTh1_b0_EE	::<{(1, false)}>
+_RIC0KTRe616263_c78_RAh1_h2_h3_EEE	::<{("abc", 'x', &[1, 2, 3])}>
+_RIC0KVNvINtNtC4core6option6OptionjE4NoneUE	::<{core::option::Option::<usize>::None}>
+_RIC0KVNvINtNtC4core6option6OptionjE4SomeTj0_EE	::<{core::option::Option::<usize>::Some(0)}>
+_RIC0KVNtC3foo3BarS1sRe616263_2chc78_5sliceRAh1_h2_h3_EEE	::<{foo::Bar { s: "abc", ch: 'x', slice: &[1, 2, 3] }}>
+_RC3foo.llvm.9D1C9369	foo
+_RC3foo.llvm.9D1C9369@@16	foo
+_RNvC9backtrace3foo.llvm.A5310EB9	backtrace::foo
+_RNvNtNtNtNtCs92dm3009vxr_4rand4rngs7adapter9reseeding4fork23FORK_HANDLER_REGISTERED.0.0	rand::rngs::adapter::reseeding::fork::FORK_HANDLER_REGISTERED.0.0
+_RNvMsr_NtCs3ssYzQotkvD_3std4pathNtB5_7PathBuf3newCs15kBYyAo9fc_7mycrate	<std::path::PathBuf>::new
+_RNvCs15kBYyAo9fc_7mycrate7example	mycrate::example
+_RNvMs_Cs4Cv8Wi1oAIB_7mycrateNtB4_7Example3foo	<mycrate::Example>::foo
+_RNvXCs15kBYyAo9fc_7mycrateNtB2_7ExampleNtB2_5Trait3foo	<mycrate::Example as mycrate::Trait>::foo
+_RNvMCs7qp2U7fqm6G_7mycrateNtB2_7Example3foo	<mycrate::Example>::foo
+_RNvMs_Cs7qp2U7fqm6G_7mycrateNtB4_7Example3bar	<mycrate::Example>::bar
+_RNvYNtCs15kBYyAo9fc_7mycrate7ExampleNtB4_5Trait7exampleB4_	<mycrate::Example as mycrate::Trait>::example
+_RNCNvCsgStHSCytQ6I_7mycrate4main0B3_	mycrate::main::{closure#0}
+_RNCNvCsgStHSCytQ6I_7mycrate4mains_0B3_	mycrate::main::{closure#1}
+_RINvCsgStHSCytQ6I_7mycrate7examplelKj1_EB2_	mycrate::example::<i32, 1>
+_RINvCs7qp2U7fqm6G_7mycrate7exampleFG0_RL1_hRL0_tEuEB2_	mycrate::example::<fn(&u8, &u16)>
+_RINvCs7qp2U7fqm6G_7mycrate7exampleKy12345678_EB2_	mycrate::example::<305419896>
+_RNvNvMCsd9PVOYlP1UU_7mycrateINtB4_7ExamplepKpE3foo14EXAMPLE_STATIC	<mycrate::Example<_, _>>::foo::EXAMPLE_STATIC
+_RINvCs7qp2U7fqm6G_7mycrate7exampleAtj8_EB2_	mycrate::example::<[u16; 8]>
+_RINvCs7qp2U7fqm6G_7mycrate7exampleNtB2_7ExampleBw_EB2_	mycrate::example::<mycrate::Example, mycrate::Example>
+_RINvMsY_NtCseXNvpPnDBDp_3std4pathNtB6_4Path3neweECs7qp2U7fqm6G_7mycrate	<std::path::Path>::new::<str>
+_RNvNvNvCs7qp2U7fqm6G_7mycrate7EXAMPLE7___getit5___KEY	mycrate::EXAMPLE::__getit::__KEY
+_ZN151_$LT$alloc..boxed..Box$LT$alloc..boxed..FnBox$LT$A$C$$u20$Output$u3d$R$GT$$u20$$u2b$$u20$$u27$a$GT$$u20$as$u20$core..ops..function..FnOnce$LT$A$GT$$GT$9call_once17h69e8f44b3723e1caE	<alloc::boxed::Box<alloc::boxed::FnBox<A, Output=R> + 'a> as core::ops::function::FnOnce<A>>::call_once
+_ZN88_$LT$core..result..Result$LT$$u21$$C$$u20$E$GT$$u20$as$u20$std..process..Termination$GT$6report17hfc41d0da4a40b3e8E	<core::result::Result<!, E> as std::process::Termination>::report
+_ZN3foo3bar3bazE	foo::bar::baz
+_ZN7unicode12$u2202$valueE	unicode::∂value
+_ZN43_$LT$char$u20$as$u20$core..fmt..Display$GT$3fmt17h31c4c24bbd08aa24E	<char as core::fmt::Display>::fmt
+_ZN4core6option13expect_failed17h09b982639336e7eaE	core::option::expect_failed
+_ZN4core3fmt9Formatter15debug_lower_hex17heb5fb064687c1b3cE	core::fmt::Formatter::debug_lower_hex
+_ZN3std4path10Components7as_path17h3cc3e688e3107704E	std::path::Components::as_path
+_ZN5alloc5alloc18handle_alloc_error8rt_error17h4b79f8a717741b7cE	alloc::alloc::handle_alloc_error::rt_error
+_ZN3std6thread7current17h20e47a880e55afd5E	std::thread::current
+_RNvCsL39EUhRVRM_5tests4main	tests::main
+_RNvCsL39EUhRVRM_5tests6test_1	tests::test_1
+_RNvMCsL39EUhRVRM_5testsNtB2_10TestStruct8method_1	<tests::TestStruct>::method_1
+_RNvNtNtCsL39EUhRVRM_5tests5stuff6stuff26test_3	tests::stuff::stuff2::test_3
+_RNCINvNtCsekVQb2M45Qb_3std2rt10lang_startuE0CsL39EUhRVRM_5tests.llvm.3070730145566890858	std::rt::lang_start::<()>::{closure#0}
+_RNvYNtNtCsheJZGYyU57U_5alloc6string6StringNtNtCscuN2HtZYDVi_4core3fmt5Write9write_fmtCsL39EUhRVRM_5tests	<alloc::string::String as core::fmt::Write>::write_fmt
+_RNSNvYNCINvNtCsekVQb2M45Qb_3std2rt10lang_startuE0INtNtNtCscuN2HtZYDVi_4core3ops8function6FnOnceuE9call_once6vtableCsL39EUhRVRM_5tests.llvm.3070730145566890858	<std::rt::lang_start<()>::{closure#0} as core::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+_RNvXss_NtCsheJZGYyU57U_5alloc3vecINtB5_3VecAhj4_ENtNtCscuN2HtZYDVi_4core3fmt5Debug3fmtCsL39EUhRVRM_5tests	<alloc::vec::Vec<[u8; 4]> as core::fmt::Debug>::fmt
+_RNSNvYNCINvNtCsekVQb2M45Qb_3std2rt10lang_startuE0INtNtNtCscuN2HtZYDVi_4core3ops8function6FnOnceuE9call_once6vtableCsL39EUhRVRM_5tests.llvm.6912067296627029035	<std::rt::lang_start<()>::{closure#0} as core::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+_RNvXs_CsL39EUhRVRM_5testsNtB4_10TestStructNtB4_9TestTrait14trait_method_1	<tests::TestStruct as tests::TestTrait>::trait_method_1
+_RNvXs_CsL39EUhRVRM_5testsNtB4_10TestStructNtB4_9TestTrait14trait_method_2	<tests::TestStruct as tests::TestTrait>::trait_method_2
+_RNvXs_CsL39EUhRVRM_5testsNtB4_10TestStructNtB4_9TestTrait14trait_method_3	<tests::TestStruct as tests::TestTrait>::trait_method_3
+_RNvXNtCscuN2HtZYDVi_4core3fmtQNtNtCsheJZGYyU57U_5alloc6string6StringNtB2_5Write10write_charCsL39EUhRVRM_5tests	<&mut alloc::string::String as core::fmt::Write>::write_char
+_RNvXNtCscuN2HtZYDVi_4core3fmtQNtNtCsheJZGYyU57U_5alloc6string6StringNtB2_5Write9write_fmtCsL39EUhRVRM_5tests	<&mut alloc::string::String as core::fmt::Write>::write_fmt
+_RNvXNtCscuN2HtZYDVi_4core3fmtQNtNtCsheJZGYyU57U_5alloc6string6StringNtB2_5Write9write_strCsL39EUhRVRM_5tests	<&mut alloc::string::String as core::fmt::Write>::write_str
+_RNvNtCsL39EUhRVRM_5tests5stuff6test_2	tests::stuff::test_2
+_RNvMs_NtCsheJZGYyU57U_5alloc7raw_vecINtB4_6RawVechE16reserve_for_pushCsL39EUhRVRM_5tests	<alloc::raw_vec::RawVec<u8>>::reserve_for_push
+_RNvXsX_NtCscuN2HtZYDVi_4core3fmtReNtB5_7Display3fmtCsL39EUhRVRM_5tests	<&str as core::fmt::Display>::fmt
+_RNvXsV_NtCscuN2HtZYDVi_4core3fmtRAhj4_NtB5_5Debug3fmtCsL39EUhRVRM_5tests	<&[u8; 4] as core::fmt::Debug>::fmt
+_RNvXsV_NtCscuN2HtZYDVi_4core3fmtRhNtB5_5Debug3fmtCsL39EUhRVRM_5tests	<&u8 as core::fmt::Debug>::fmt
+_RNvYNtNtCsheJZGYyU57U_5alloc6string6StringNtNtCscuN2HtZYDVi_4core3fmt5Write9write_fmtCsL39EUhRVRM_5tests	<alloc::string::String as core::fmt::Write>::write_fmt
+_RNCINkXs25_NgCsbmNqQUJIY6D_4core5sliceINyB9_4IterhENuNgNoBb_4iter8iterator8Iterator9rpositionNCNgNpB9_6memchr7memrchrs_0E0Bb_	<core::slice::Iter<u8> as core::iter::iterator::Iterator>::rposition::<core::slice::memchr::memrchr::{closure#1}>::{closure#0}
