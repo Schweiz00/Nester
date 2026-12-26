@@ -18,7 +18,7 @@ file(COPY "${BIN}/Nester.exe" "${BIN}/nester-cli.exe" "${BIN}/nester_core.dll" "
           "${KOK}/data" "${KOK}/LICENSE" DESTINATION "${D}")
 file(COPY "${BIN}/data/kurallar.dat" DESTINATION "${D}/data")
 file(COPY "${BIN}/x64dbg" DESTINATION "${D}" PATTERN "*.pdb" EXCLUDE PATTERN "*.ilk" EXCLUDE PATTERN "*.lib" EXCLUDE PATTERN "*.exp" EXCLUDE
-     PATTERN "plugins" EXCLUDE)
+     PATTERN "*.log" EXCLUDE PATTERN "plugins" EXCLUDE)
 
 # Dış VMP araçlarından yalnız izin verici lisanslı vmpfix pakete girer; NoVmp, VMPAttack ve VMPDump keystone (GPL-2.0)
 # ile GPL-3.0'ı birleştirdiği için dağıtılamaz, yerelde derlenir (third_party/KAYNAKLAR.txt)

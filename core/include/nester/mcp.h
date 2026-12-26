@@ -39,7 +39,7 @@ using RunLine = std::function<bool(const std::string& line, std::string& out, bo
 NESTER_API ToolAnswer runLines(const std::string& text, const RunLine& one, const ToolCall& call, size_t most = 16000, const std::function<std::shared_ptr<Session>(std::string& err)>& session = {});
 NESTER_API std::vector<std::string> commandLines(const std::string& text);  // boş satırlar ve # ile başlayanlar atlanır
 
-NESTER_API const char* aiGuide();  // bağlanan yapay zekâya bir kez verilen yönerge
+NESTER_API const char* aiGuide();  // Neşter'in kendi sohbetindeki yapay zekâya bir kez verilen yönerge
 
 class NESTER_API McpServer {
  public:

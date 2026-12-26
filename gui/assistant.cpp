@@ -45,7 +45,20 @@ double g_lookedAt = 0;
 
 void look() { g_found = findAi(), g_looked = true, g_lookedAt = ImGui::GetTime(); }
 
-// Claude Code'un bildiği modeller; ötekilerde adı kullanıcı yazar
+// opencode'un tanıdığı modeller: bir iki saniyede okunur. Menü her açılışta tazeler, giriş yapınca yenileri gelir
+struct {
+  std::unique_ptr<AiRun> run;
+  std::vector<std::string> names;
+  std::string find, error;
+} g_models;
+
+// Neşter'i opencode'un kendi ayarına ekleme: sohbet orada sürer, araç bu pencerede çalışır
+struct {
+  std::unique_ptr<AiRun> run;
+  std::string result;
+} g_join;
+
+// Claude Code'un bildiği modeller; opencode'unkiler programdan okunur, ötekilerde adı kullanıcı yazar
 constexpr std::pair<const char*, const char*> kModels[] = {{"Opus 5.6", "claude-opus-5-6"}, {"Sonnet 5.6", "claude-sonnet-5-6"}, {"Haiku 5.5", "claude-haiku-5-5"}, {"Fable 5.2", "claude-fable-5-2"}};
 constexpr std::pair<const char*, const char*> kEfforts[] = {{"Programın seçtiği", ""}, {"Düşük", "low"}, {"Orta", "medium"}, {"Yüksek", "high"}, {"Çok yüksek", "xhigh"}, {"Maksimum", "max"}};
 bool hasEffort(const AiProgram& p) { return p.kind == AiProgram::Claude || p.kind == AiProgram::Codex; }
@@ -168,14 +181,16 @@ void connectTo(const AiProgram& p) {
 }
 
 // AI programlarının İngilizce hataları: sık görülenler Türkçe anlatılır, aslı satırın altında açılır
-enum class Trouble : u8 { Other, Blocked, Login, Limit, Busy, Net };
+enum class Trouble : u8 { Other, Blocked, Login, Free, Limit, Busy, Net, Model };
 Trouble troubleOf(std::string s) {
   for (char& c : s) c = (char)tolower((u8)c);
   const auto any = [&](std::initializer_list<const char*> list) { return std::any_of(list.begin(), list.end(), [&](const char* k) { return s.find(k) != s.npos; }); };
   if (any({"safeguards flagged", "[cyber]", "usage policy", "legal/aup"})) return Trouble::Blocked;
+  if (any({"free usage limit"})) return Trouble::Free;
   if (any({"usage limit", "limit reached", "hit your limit", "out of credits", "credit balance", "quota", "insufficient balance"})) return Trouble::Limit;
   if (any({"login", "log in", "logged", "api key", "apikey", "credential", "unauthorized", "401", "sign in", "authentication", "auth type"})) return Trouble::Login;
   if (any({"overloaded", "529", "rate limit", "rate_limit", "429", "too many requests", "503"})) return Trouble::Busy;
+  if (any({"invalid model", "model unavailable", "model not found"})) return Trouble::Model;
   if (any({"enotfound", "econnrefused", "econnreset", "etimedout", "connection error", "fetch failed", "getaddrinfo", "network"})) return Trouble::Net;
   return Trouble::Other;
 }
@@ -185,13 +200,79 @@ std::string troubleText(Trouble t, const std::string& own) {
       return "Yapay zekânın güvenlik süzgeci bu iletiyi durdurdu. Süzgeç geniş tutuluyor, bazen zararsız incelemeleri de yakalıyor; Neşter'in hatası değil. "
              "Aynı içerik sohbette kaldığı için burada sürdürürsen büyük ihtimalle yine takılır: yeni sohbette neyi, neden incelediğini açıkça yaz ya da başka model seç.";
     case Trouble::Login: return "Bu programda oturum açık değil. Giriş yap, sonra iletini yeniden yolla.";
+    case Trouble::Free:
+      return "OpenCode bu ücretsiz modeli Neşter'in penceresinden gelen isteğe vermedi; ücretsiz modeller OpenCode'un kendi içinde çalışıyor. "
+             "Neşter'i OpenCode'a ekle, sohbeti orada sürdür. Burada kalmak istersen başka bir model seç.";
     case Trouble::Limit: return "Hesabının kullanım hakkı dolmuş. Hak yenilenince ya da başka bir modelle sürdürebilirsin.";
     case Trouble::Busy: return "Yapay zekânın sunucusu şu an yoğun. Biraz bekleyip iletini yeniden yolla.";
     case Trouble::Net: return "Yapay zekânın sunucusuna ulaşılamadı. İnternet bağlantını denetleyip yeniden dene.";
+    case Trouble::Model: return "Seçili model bu programda yok. Listeden başka bir model seç.";
     default: return own;
   }
 }
 void openLink(const wchar_t* url) { ShellExecuteW(nullptr, L"open", url, nullptr, nullptr, SW_SHOWNORMAL); }
+
+std::string folded(std::string_view s) {  // yalnız harf ve rakam: "DeepSeek V4.1" ile "deepseek-v4.1" aynı
+  std::string r;
+  for (const char c : s)
+    if (isalnum((u8)c)) r += (char)tolower((u8)c);
+  return r;
+}
+
+// Aranan sözcüklerin en çoğunu taşıyan modeller: programın listesinde görünen ad ("... 1214 Free") yazılınca da bulunsun
+std::vector<const std::string*> foundModels() {
+  std::vector<std::string> words;
+  for (size_t i = 0, j; i < g_models.find.size(); i = j + 1) {
+    j = std::min(g_models.find.find(' ', i), g_models.find.size());
+    if (std::string w = folded(std::string_view(g_models.find).substr(i, j - i)); !w.empty()) words.push_back(std::move(w));
+  }
+  std::vector<const std::string*> v;
+  size_t best = words.empty() ? 0 : 1;
+  for (auto& name : g_models.names) {
+    const std::string f = folded(name);
+    const size_t n = (size_t)std::count_if(words.begin(), words.end(), [&](auto& w) { return f.find(w) != f.npos; });
+    if (n > best) v.clear(), best = n;
+    if (n == best) v.push_back(&name);
+  }
+  return v;
+}
+
+void modelList(const AiProgram& p) {
+  if (ImGui::IsWindowAppearing()) {
+    g_models.find.clear();
+    if (!g_models.run) {
+      AiRequest r;
+      r.kind = AiRequest::Models, r.folder = dataDir() + L"\\asistan";
+      g_models.run = std::make_unique<AiRun>(p, r, [] { plat::wake(); });
+    }
+    ImGui::SetKeyboardFocusHere();
+  }
+  const float w = px(400);
+  const bool enter = input("##model", "ara: deepseek, claude, free...", g_models.find, w, Face::Text, ImGuiInputTextFlags_EnterReturnsTrue);
+  const std::string& find = g_models.find;
+  const auto found = foundModels();
+  const auto pick = [](const std::string& id, const std::string& title, bool now = false) {
+    if (ImGui::MenuItem(title.c_str(), nullptr, cfg.aiModel == id) || now) cfg.aiModel = id, saveSettings(), ImGui::CloseCurrentPopup();
+  };
+  ImGui::BeginChild("modeller", {w, px(300)}, 0, ImGuiWindowFlags_NoNav);
+  if (find.empty()) pick("", p.name + "'un seçtiği");
+  for (auto* s : found) pick(*s, *s, enter && found.size() == 1);
+  // Listede olmayan bir yazım: "sağlayıcı/model#high" gibi
+  if (find.find('/') != find.npos && std::none_of(found.begin(), found.end(), [&](auto* s) { return *s == find; })) pick(find, "Yazdığımı kullan: " + find);
+  else if (g_models.run && g_models.names.empty()) dimText("Modeller okunuyor...");
+  else if (!g_models.error.empty()) dimText(("Model listesi okunamadı: " + g_models.error).c_str(), true);
+  else if (found.empty()) dimText("Eşleşen model yok");
+  ImGui::EndChild();
+}
+
+void joinButton(const AiProgram& p) {
+  if (button(g_join.run ? "Ekleniyor...##ekle" : "OpenCode'a ekle##ekle", Look::Primary, Ico::Link, 0, !g_join.run)) {
+    AiRequest r;
+    r.kind = AiRequest::Join, r.folder = dataDir() + L"\\asistan";
+    g_join.result.clear(), g_join.run = std::make_unique<AiRun>(p, r, [] { plat::wake(); });
+  }
+  if (!g_join.run && g_join.result.empty()) tip("OpenCode'un kendi \"mcp add\" komutunu çalıştırır; ayarındaki öteki değerler olduğu gibi kalır.");
+}
 
 void modelItems(const AiProgram& p) {
   if (p.kind == AiProgram::Claude) {
@@ -199,6 +280,9 @@ void modelItems(const AiProgram& p) {
     if (ImGui::MenuItem("Claude Code'un seçtiği", nullptr, cfg.aiModel.empty())) cfg.aiModel.clear(), saveSettings();
     for (auto& [title, id] : kModels)
       if (ImGui::MenuItem(title, nullptr, cfg.aiModel == id)) cfg.aiModel = id, saveSettings();
+  } else if (p.kind == AiProgram::OpenCode) {
+    dimText("Model");
+    modelList(p);
   } else {
     dimText("Model (boşsa programın kendi seçtiği)");
     input("##model", "model adı", cfg.aiModel, px(260), Face::Mono);
@@ -301,7 +385,9 @@ void item(Item& i, float x, float w, bool last) {
           tip("Son iletin yazı kutusunda kalır; neyi, neden incelediğini ekleyip yollayabilirsin");
           ImGui::SameLine();
         }
-        if (last && (t == Trouble::Blocked || t == Trouble::Limit) && chosen()) {
+        const bool join = last && t == Trouble::Free && chosen() && chosen()->kind == AiProgram::OpenCode;
+        if (join) joinButton(*chosen()), ImGui::SameLine();
+        if (last && (t == Trouble::Blocked || t == Trouble::Free || t == Trouble::Limit || t == Trouble::Model) && chosen()) {
           if (button("Model değiştir", Look::Outline, Ico::Down)) ImGui::OpenPopup("hatamodel");
           if (beginMenu("hatamodel")) modelItems(*chosen()), endMenu();
           ImGui::SameLine();
@@ -312,6 +398,12 @@ void item(Item& i, float x, float w, bool last) {
           ImGui::SameLine();
         }
         if (button(i.open ? "Özgün yazıyı gizle" : "Özgün yazı", Look::Plain)) i.open = !i.open;
+        if (join && !g_join.result.empty()) {
+          ImGui::SetCursorScreenPos({x + px(26), ImGui::GetCursorScreenPos().y + px(4)});
+          ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + w - px(26));
+          dimText(g_join.result.c_str());
+          ImGui::PopTextWrapPos();
+        }
       }
       gap(4);
       break;
@@ -473,6 +565,12 @@ void outside() {
   title("Başka bir AI programından bağlan");
   dimText("MCP destekleyen her program (Claude masaüstü, Antigravity, Cursor ve benzerleri) açık olan Neşter penceresini kullanabilir. Onun ayarına aşağıdakini ekle; sohbet o programda sürer, izinleri yine burada sen verirsin.", true);
   gap(4);
+  for (auto& p : g_found)
+    if (p.kind == AiProgram::OpenCode) {
+      joinButton(p);
+      if (!g_join.result.empty()) dimText(g_join.result.c_str(), true);
+      gap(4);
+    }
   caption("AYAR DOSYASINA");
   copyRow("json", "{\n  \"mcpServers\": {\n    \"nester\": {\n      \"command\": \"" + jsonEscape(cli) + "\",\n      \"args\": [\"mcp\"]\n    }\n  }\n}");
   caption("YA DA KOMUTLA");
@@ -586,6 +684,21 @@ void head() {
 }  // namespace
 
 void pumpAssistant() {
+  if (g_models.run && !g_models.run->running()) {
+    std::vector<std::string> v;
+    g_models.error.clear();
+    for (auto& e : g_models.run->take())
+      if (e.kind == AiEvent::Error) g_models.error = e.text;
+      else if (e.text.find('/') != e.text.npos && e.text.find(' ') == e.text.npos) v.push_back(cleanUtf8(e.text));
+    if (g_models.error.empty()) g_models.names = std::move(v);
+    g_models.run.reset();
+  }
+  if (g_join.run && !g_join.run->running()) {
+    g_join.result = "Eklendi. OpenCode'u aç, modeli orada seç ve isteğini oraya yaz; örneğin: Neşter'de açık olan programı incele. Neşter açık kalsın: adlar ve yorumlar burada görünür, izinler burada sorulur.";
+    for (auto& e : g_join.run->take())
+      if (e.kind == AiEvent::Error) g_join.result = "Eklenemedi: " + e.text.substr(0, e.text.find('\n'));
+    g_join.run.reset();
+  }
   if (!T.run) return;
   const bool over = !T.run->running();  // önce: son olaylar da alınmış olsun
   for (auto& e : T.run->take()) {
@@ -651,7 +764,7 @@ void askAssistant(u64 va) {
 std::string assistantBadge() { return bridgeAsk() ? "izin bekliyor" : T.run || (bridgeBusy() && scriptOver()) ? "çalışıyor" : T.unseen ? "yanıt" : ""; }
 void assistantStop() {
   if (T.run) T.run->stop();
-  T.run.reset();
+  T.run.reset(), g_models.run.reset(), g_join.run.reset();
 }
 
 void drawAssistant() {

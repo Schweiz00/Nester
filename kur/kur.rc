@@ -4,8 +4,8 @@
 1 ICON "../gui/nester.ico"
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION 1,0,1,0
+PRODUCTVERSION 1,0,1,0
 FILEFLAGSMASK 0x3fL
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
@@ -17,8 +17,8 @@ BEGIN
       VALUE "FileDescription", L"Neşter kurulumu"
       VALUE "ProductName", L"Neşter"
       VALUE "OriginalFilename", L"Nester-Kur.exe"
-      VALUE "FileVersion", L"1.0"
-      VALUE "ProductVersion", L"1.0"
+      VALUE "FileVersion", L"1.0.1"
+      VALUE "ProductVersion", L"1.0.1"
     END
   END
   BLOCK "VarFileInfo"

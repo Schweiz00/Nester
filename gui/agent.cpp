@@ -5,8 +5,10 @@
 #include <windows.h>
 
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <filesystem>
+#include <map>
 #include <thread>
 
 #include "app.h"
@@ -89,6 +91,56 @@ bool codexApp(AiProgram& p) {
   return !p.exe.empty();
 }
 
+using Version = std::array<int, 3>;
+Version versionIn(const std::string& s) {  // yazıdaki ilk "2.6.4"
+  Version v{};
+  for (size_t i = s.find_first_of("0123456789"); i != s.npos; i = s.find_first_of("0123456789", s.find_first_not_of("0123456789", i)))
+    if (sscanf_s(s.c_str() + i, "%d.%d.%d", &v[0], &v[1], &v[2]) == 3) return v;
+  return {};
+}
+
+// Masaüstü uygulaması sürümü klasörün adına, npm paketin dosyasına yazar; tek başına indirilmişse programın kendisine sorulur
+Version openCodeVersion(const AiProgram& p) {
+  const fs::path f = p.first.empty() ? p.exe : p.first[0], folder = f.parent_path();
+  if (const Version v = versionIn(toUtf8(folder.filename().wstring())); v != Version{}) return v;
+  std::vector<u8> d;
+  std::string err;
+  Json j;
+  if (readFile((folder.parent_path() / L"package.json").wstring(), d, err) && Json::parse({(const char*)d.data(), d.size()}, j) && j["name"].str() == "opencode-ai") return versionIn(j["version"].str());
+  static std::map<std::wstring, Version> asked;
+  const auto [i, fresh] = asked.try_emplace(f.wstring());
+  if (!fresh) return i->second;
+  AiRequest r;
+  r.kind = AiRequest::Version, r.folder = dataDir() + L"\\asistan";
+  AiRun run(p, r, [] {});
+  for (int n = 0; run.running() && n < 1000; n++) Sleep(10);
+  std::string s;
+  for (auto& e : run.take()) s += e.text + "\n";
+  return i->second = versionIn(s);
+}
+
+// opencode'un masaüstü uygulaması komut satırı programını sürüm adlı bir klasöre koyar: 2.6.4-x64-05c1634b320d
+bool openCodeApp(AiProgram& p) {
+  std::error_code ec;
+  Version best{};
+  for (auto& d : fs::directory_iterator(fs::path(env(L"APPDATA")) / L"rune-opencode.stable\\cli", ec)) {
+    const fs::path e = d.path() / L"opencode-cli.exe";
+    if (const Version v = versionIn(toUtf8(d.path().filename().wstring())); v > best && there(e)) best = v, p.exe = e.wstring();
+  }
+  return !p.exe.empty();
+}
+
+// Masaüstü uygulaması ile terminaldeki aynı sohbet veritabanını kullanır. Yenisi onu kendi biçimine çevirir, eskisi artık açamaz:
+// ikisi de kuruluysa yeni olan seçilir
+bool openCode(AiProgram& p) {
+  AiProgram app = p;
+  const bool a = openCodeApp(app), b = locate(L"opencode", p);
+  if (!a && !b) return false;
+  if (a && (!b || openCodeVersion(app) >= openCodeVersion(p))) p = app;
+  p.version = openCodeVersion(p)[0];
+  return true;
+}
+
 std::wstring quote(const std::wstring& a) {  // CommandLineToArgvW'nin okuduğu biçim
   if (!a.empty() && a.find_first_of(L" \t\n\v\"") == a.npos) return a;
   std::wstring r = L"\"";
@@ -119,6 +171,14 @@ std::string commandOf(const std::string& tool, const Json& input) {
   if (const std::string& s = input["komut"].str(); !s.empty()) return s;
   return tool + (input.null() ? "" : " " + input.dump().substr(0, 300));
 }
+std::string noColor(const std::string& s) {  // terminal için yazılmış renk kodları (ESC [ ... harf) atılır
+  std::string r;
+  for (size_t i = 0; i < s.size(); i++)
+    if (s[i] != '\x1b') r += s[i];
+    else if (i + 1 < s.size() && s[i + 1] == '[')
+      for (i += 2; i < s.size() && (s[i] < '@' || s[i] > '~');) i++;
+  return r;
+}
 
 }  // namespace
 
@@ -138,7 +198,7 @@ std::vector<AiProgram> findAi() {
   if (locate(L"claude", c)) v.push_back(c);
   if (locate(L"codex", x) || codexApp(x)) v.push_back(x);
   if (locate(L"qwen", q)) v.push_back(q);
-  if (locate(L"opencode", o)) v.push_back(o);
+  if (openCode(o)) v.push_back(o);
   return v;
 }
 
@@ -160,6 +220,7 @@ bool openLogin(const AiProgram& p) {
 
 void AiParser::line(std::string_view s, std::vector<AiEvent>& out) {
   while (!s.empty() && isspace((u8)s.back())) s.remove_suffix(1);
+  if (plain_ && !s.empty()) return out.push_back({AiEvent::Text, "", std::string(s)});
   if (s.empty() || s[0] != '{') return;  // arada düz uyarı satırları da çıkabilir
   Json j;
   if (!Json::parse(s, j)) return;
@@ -263,6 +324,8 @@ void AiParser::openCode(const Json& j, std::vector<AiEvent>& out) {
     AiEvent e{AiEvent::Usage};
     e.cached = (u64)u["cache"]["read"].num(), e.in = (u64)(u["input"].num() + u["cache"]["read"].num() + u["cache"]["write"].num()), e.out = (u64)(u["output"].num() + u["reasoning"].num());
     out.push_back(e);
+  } else if (type == "retry") {
+    out.push_back({AiEvent::Note, "", std::format("Sunucu yanıt vermedi, yeniden deneniyor ({:.0f}): {}", j["attempt"].num(), message(j["error"]))});
   } else if (type == "error") {
     out.push_back({AiEvent::Error, "", message(j["error"])});
   }
@@ -271,7 +334,7 @@ void AiParser::openCode(const Json& j, std::vector<AiEvent>& out) {
 // ---------------------------------------------------------------- süreç
 
 struct AiRun::Impl {
-  explicit Impl(AiProgram::Kind k) : parser(k) {}
+  Impl(AiProgram::Kind k, bool plain) : parser(k, plain) {}
   HANDLE process = nullptr, job = nullptr, in = nullptr, out = nullptr, err = nullptr;
   std::thread feeder, reader, errors;
   std::mutex m;
@@ -308,6 +371,7 @@ struct AiRun::Impl {
     {
       std::lock_guard l(m);
       parser.line(buf, events);
+      tail = noColor(tail);
       while (!tail.empty() && isspace((u8)tail.back())) tail.pop_back();
       if (code && !stopped && !parser.failed()) events.push_back({AiEvent::Error, "", tail.empty() ? std::format("Yapay zekâ programı {} koduyla kapandı", code) : cleanUtf8(tail.size() > 1200 ? tail.substr(tail.size() - 1200) : tail)});
     }
@@ -374,7 +438,7 @@ void prepareFolder(const std::wstring& d) {
 
 }  // namespace
 
-AiRun::AiRun(const AiProgram& p, const AiRequest& r, std::function<void()> wake) : i_(std::make_unique<Impl>(p.kind)) {
+AiRun::AiRun(const AiProgram& p, const AiRequest& r, std::function<void()> wake) : i_(std::make_unique<Impl>(p.kind, r.kind != AiRequest::Message)) {
   Impl& I = *i_;
   I.wake = std::move(wake);
   prepareFolder(r.folder);
@@ -433,6 +497,19 @@ AiRun::AiRun(const AiProgram& p, const AiRequest& r, std::function<void()> wake)
       break;
     }
     case AiProgram::OpenCode: {
+      extra.push_back({L"OPENCODE_DISABLE_AUTOUPDATE", L"1"}), extra.push_back({L"OPENCODE_DISABLE_TERMINAL_TITLE", L"1"}), extra.push_back({L"OPENCODE_DISABLE_CLAUDE_CODE", L"1"});
+      if (r.kind == AiRequest::Join) {  // 2. sürüm --global verilmezse bulunduğu klasörün ayarına yazar, 1. sürüm bu seçeneği tanımaz
+        add({L"mcp", L"add"});
+        if (p.version >= 2) add({L"--global"});
+        add({L"nester", L"--", cli, L"mcp"});
+        break;
+      }
+      // 2. sürümün komutları arka plandaki ortak sunucuya gider, o da aşağıda verilen ayarı görmez: kendi sunucusuyla çalışsın
+      if (p.version >= 2) add({L"--standalone"});
+      if (r.kind != AiRequest::Message) {
+        add({r.kind == AiRequest::Models ? L"models" : L"--version"});
+        break;
+      }
       Json command = Json::array().add(program);
       for (auto& x : args.items()) command.add(x);
       Json server = Json::object({{"type", "local"}, {"command", command}, {"enabled", true}});
@@ -442,7 +519,6 @@ AiRun::AiRun(const AiProgram& p, const AiRequest& r, std::function<void()> wake)
       Json c = Json::object({{"share", "disabled"}, {"autoupdate", false}, {"snapshot", false}, {"permission", only}});
       c.set("mcp", Json::object({{"nester", server}})).set("agent", Json::object({{"nester", agent}}));
       extra.push_back({L"OPENCODE_CONFIG_CONTENT", toWide(c.dump())});
-      extra.push_back({L"OPENCODE_DISABLE_AUTOUPDATE", L"1"}), extra.push_back({L"OPENCODE_DISABLE_TERMINAL_TITLE", L"1"}), extra.push_back({L"OPENCODE_DISABLE_CLAUDE_CODE", L"1"});
       add({L"run", L"--format", L"json", L"--agent", L"nester"});
       if (!session.empty()) add({L"-s", session});
       if (!model.empty()) add({L"-m", model});

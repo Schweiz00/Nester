@@ -4,6 +4,9 @@
 import json, os, re, subprocess, sys, time
 
 args = sys.argv[1:]
+if args[-1:] == ['models']:
+    print('opencode/big-pickle\nopencode/deepseek-v4.1-flash-free\nopenrouter/anthropic/claude-opus-5.6\nopenrouter/deepseek/deepseek-v4-pro')
+    sys.exit()
 sys.stdin.reconfigure(encoding='utf-8')
 sys.stdout.reconfigure(encoding='utf-8')
 kind = 'opencode' if 'OPENCODE_CONFIG_CONTENT' in os.environ else 'codex' if 'exec' in args else 'qwen' if '--core-tools' in args else 'claude'

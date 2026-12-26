@@ -16,6 +16,7 @@ struct AiProgram {
   std::wstring exe;
   std::vector<std::wstring> first;  // node ile çalışanlarda betik
   std::string login;                // terminalde giriş yaptıran komut
+  int version = 0;                  // opencode'un ana sürümü: 1 ile 2'nin komutları farklı
 };
 std::vector<AiProgram> findAi();                 // bu bilgisayarda kurulu olanlar
 bool openLogin(const AiProgram& p);              // giriş komutunu kendi penceresinde başlatır
@@ -28,6 +29,8 @@ struct AiEvent {
 };
 
 struct AiRequest {
+  // Yalnız Message ileti yollar; ötekiler opencode'un kendi komutlarıdır, çıktının her satırı bir Text olur. Join: Neşter'i onun ayarına araç olarak ekler
+  enum Kind : u8 { Message, Models, Version, Join } kind = Message;
   std::string prompt, session, model;  // session: sürdürülen sohbet; model: boşsa programın kendi seçtiği
   std::string effort;                  // ne kadar düşünsün; boşsa programın kendi seçtiği. Yalnız Claude Code ve Codex'te
   std::wstring folder;                 // boş çalışma klasörü
@@ -37,7 +40,7 @@ struct AiRequest {
 // Çıktı satırlarını olaylara çevirir
 class AiParser {
  public:
-  explicit AiParser(AiProgram::Kind k) : kind_(k) {}
+  AiParser(AiProgram::Kind k, bool plain) : kind_(k), plain_(plain) {}
   void line(std::string_view s, std::vector<AiEvent>& out);
   bool failed() const { return failed_; }
 
@@ -47,6 +50,7 @@ class AiParser {
   void openCode(const Json& j, std::vector<AiEvent>& out);
   void whole(const std::string& text, std::vector<AiEvent>& out);
   AiProgram::Kind kind_;
+  bool plain_;                      // çıktı olay değil, düz satırlar
   std::string streamed_, session_;  // streamed_: parça parça gelen yazı; bütünü ayrıca gelince yinelenmez
   bool failed_ = false;
 };

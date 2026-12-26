@@ -50,7 +50,7 @@ static const wchar_t* const kRemover = L"kaldir.exe";
 static const wchar_t* const kList = L"kurulum.txt";
 static const wchar_t* const kLink = L"Neşter.lnk";
 static const wchar_t* const kKey = L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Nester";
-static const wchar_t* const kVersion = L"1.0";
+static const wchar_t* const kVersion = L"1.0.1";
 
 static std::string narrow(std::wstring_view w) {
   std::string r(w.size() * 3, 0);
